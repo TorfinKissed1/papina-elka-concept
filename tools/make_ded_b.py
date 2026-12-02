@@ -3,8 +3,8 @@
 Исходник data/gen/ded-b-ref-run.png (запрос в tools/prompts/ded-b-ref-run.txt, образцом шёл логотип)
 нарисован плоскими цветами, поэтому часть вырезается так: многоугольник задаёт место, список цветов задаёт,
 какие точки внутри него часть забирает. Места, закрытые другими частями (плечо под рукой, ёлка за головой),
-дорисовываются заливкой. Контуры строит vtracer (pip install vtracer). Ноги нарисованы здесь же: в исходнике
-они слиты в одну позу и не гнутся.
+дорисовываются заливкой. Контуры строит vtracer (pip install vtracer). Ноги нарисованы отдельно, в
+tools/ded_b_legs.py: в исходнике они слиты в одну позу и не гнутся.
 
 Многоугольники подобраны под этот самый исходник. Новая генерация по тому же запросу даст другой рисунок,
 и их придётся подбирать заново, поэтому исходник надо беречь: в git папка data/ не идёт.
@@ -19,6 +19,8 @@ import re
 import numpy as np
 import vtracer
 from PIL import Image, ImageDraw, ImageFilter
+
+from ded_b_legs import leg_symbols
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "gen" / "ded-b-ref-run.png"
@@ -259,7 +261,7 @@ def cut_arm(sheet):
     # Плечо круглое: при вращении руки срез рукава не выглядывает.
     part.fill("red", sheet.circle(SHOULDER, SHOULDER_RADIUS))
     # Под краями манжеты рукав и рукавица заходят друг на друга: на стыке цветов не остаётся волосяной щели.
-    part.fill("red", sheet.polygon([(655, 468), (748, 468), (748, 500), (655, 500)]))
+    part.fill("red", sheet.polygon([(655, 468), (754, 470), (754, 500), (655, 500)]))
     part.fill("dark-red", sheet.polygon([(660, 518), (748, 518), (748, 550), (660, 550)]))
     part.take(sleeve, ["red", "dark-red"], paint="red")
     part.take(cuff, ["white", "grey"], paint="white")
@@ -311,20 +313,6 @@ def tree_body(paths, box):
             f'{painted(paths)}')
 
 
-# Ноги: бедро, голень и валенок. Начало координат кости в её верхнем суставе, кость смотрит вниз, носок вправо.
-# Длины бедра и голени (расстояния между суставами) повторены в GAIT в js/hero-ded-b.js.
-LEGS = {
-    "thigh": ((-55, -55, 55, 245), "M-48,0a48,48 0 0 1 96,0v190a48,48 0 0 1-96,0z"),
-    "shin": ((-55, -55, 55, 235), "M-48,0a48,48 0 0 1 96,0v180a48,48 0 0 1-96,0z"),
-    "foot": ((-55, -55, 175, 60), "M-48,0v8c0,24 16,42 40,42h124c26,0 46-18 46-42c0-24-20-44-46-44"
-                                  "c-26,0-52-4-70-12a48,48 0 0 0-94,48z"),
-}
-# Ноги светлые, как валенки: тёмные (как в рисунке) терялись на зелёной стене первого экрана, и шага не было
-# видно. Нога одного цвета целиком: суставы перекрываются кругами, и на сгибе нет шва. Дальняя нога темнее
-# ближней, чтобы они не сливались; её части в спрайте с окончанием -far.
-LEG_COLOURS = {"": "#ddd5c8", "-far": "#c5bcae"}
-
-
 def symbol(name, box, body):
     x0, y0, x1, y1 = box
     return f'<symbol id="ded-b-{name}" viewBox="{x0} {y0} {x1 - x0} {y1 - y0}">{body}</symbol>'
@@ -353,9 +341,7 @@ def main():
         # vtracer считает координаты от угла рамки, символ живёт в координатах исходника.
         symbols.append(symbol(name, box, f'<g transform="translate({box[0]} {box[1]})">{body}</g>'))
         print(f"{name}: контуров {len(paths)}, {len(body)} байт")
-    for side, colour in LEG_COLOURS.items():
-        for name, (box, data) in LEGS.items():
-            symbols.append(symbol(f"{name}{side}", box, f'<path fill="{colour}" d="{data}"/>'))
+    symbols += [symbol(name, box, body) for name, box, body in leg_symbols()]
 
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     temp = TARGET.with_suffix(".part")

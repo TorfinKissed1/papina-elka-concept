@@ -31,7 +31,7 @@
     quickCycle: 440,            // мс: чаще шагать не даём, даже если экран широкий, а кукла маленькая
     front: 170,                 // стопа впереди бедра в момент касания
     back: 200,                  // и позади в момент отрыва
-    thigh: 190,                 // расстояния между суставами, как в LEGS в tools/make_ded_b.py
+    thigh: 190,                 // от бедра до колена и от колена до лодыжки, как в tools/ded_b_legs.py
     shin: 180,
     hipHeight: 392,             // бедро над землёй в среднем
     bounce: 34,                 // размах подпрыгивания
@@ -40,18 +40,23 @@
   };
   const LANDED = 0.3;           // до этой фазы стопа стоит на земле, дальше летит
   const GROUND = HIP[1] + GAIT.hipHeight;
+  const TOE = [96, 10];         // сгиб носка относительно лодыжки, как в tools/ded_b_legs.py
   // Снег из-под валенка: сколько комочков в горсти, сколько она летит (мс), где стопа относительно бедра.
   const SPRAY = { flakes: 5, life: 560, foot: GAIT.front + 60 };
 
   // Суставы от дальних слоёв к ближним. at это место сустава в рисунке, origin говорит, какая точка рисунка
   // части лежит на суставе: у частей тела это сам сустав, у костей ноги начало координат уже в суставе.
   // Сустав без part только держит детей: голова кивает целиком, борода и помпон на ней качаются сами.
+  // Нога это штанина и валенок из голенища, стопы и носка: носок гнётся, когда пятка отрывается от земли.
   // У дальней ноги свои части спрайта (с окончанием -far): она темнее ближней.
   const leg = (side, shade) => ({
     key: `${side}Hip`, part: `thigh${shade}`, at: HIP, origin: [0, 0],
     children: [{
       key: `${side}Knee`, part: `shin${shade}`, at: [0, GAIT.thigh], origin: [0, 0],
-      children: [{ key: `${side}Ankle`, part: `foot${shade}`, at: [0, GAIT.shin], origin: [0, 0] }],
+      children: [{
+        key: `${side}Ankle`, part: `foot${shade}`, at: [0, GAIT.shin], origin: [0, 0],
+        children: [{ key: `${side}Toe`, part: `toe${shade}`, at: TOE, origin: [0, 0] }],
+      }],
     }],
   });
   const SKELETON = [
@@ -117,8 +122,11 @@
   const footTilt = curve([[0, 18], [0.06, 0], [0.2, 0], [LANDED, -35], [0.4, -78], [0.52, -70], [0.66, -30],
     [0.82, 8], [0.93, 20]]);
 
+  // Носок относительно стопы: загибается вверх перед отрывом, чтобы оставаться на земле, пока пятка уже поднялась.
+  const toeBend = curve([[0, 0], [0.16, 0], [0.24, 12], [LANDED, 28], [0.37, 10], [0.44, 0], [0.9, 0]]);
+
   // Точки подошвы относительно лодыжки (вперёд, вверх): пятка, подушечка, носок.
-  const SOLE = [[-30, -50], [110, -50], [160, -15]];
+  const SOLE = [[-38, -48], [96, -48], [150, -12]];
 
   // Высота лодыжки, при которой наклонённая стопа касается земли нижней точкой подошвы.
   function standHeight(tilt) {
@@ -141,6 +149,7 @@
       hip: -degrees(thighAngle),
       knee: degrees(bend),
       ankle: degrees(thighAngle - bend) - tilt,
+      toe: -toeBend(phase),
     };
   }
 
@@ -158,9 +167,11 @@
     nearHip: (phase) => legPose(phase).hip,
     nearKnee: (phase) => legPose(phase).knee,
     nearAnkle: (phase) => legPose(phase).ankle,
+    nearToe: (phase) => legPose(phase).toe,
     farHip: (phase) => legPose((phase + 0.5) % 1).hip,
     farKnee: (phase) => legPose((phase + 0.5) % 1).knee,
     farAnkle: (phase) => legPose((phase + 0.5) % 1).ankle,
+    farToe: (phase) => legPose((phase + 0.5) % 1).toe,
   };
 
   function cycleFrames(make) {
@@ -359,7 +370,9 @@
     hero.querySelectorAll('.hero__title, .hero__lead, .hero__actions').forEach((block, index) => {
       reveal(block, '0 20px', passed(block) + index * 90);
     });
-    hero.querySelectorAll('.hero__caption').forEach((caption) => reveal(caption, '0 20px', passed(caption)));
+    // Подпись к ёлке на узких экранах скрыта: анимировать нечего.
+    [...hero.querySelectorAll('.hero__caption')].filter((caption) => caption.getClientRects().length)
+      .forEach((caption) => reveal(caption, '0 20px', passed(caption)));
 
     // Ветки в углах добавляет js/ny.js, когда страница разобрана целиком: пробежка к этому времени может уже идти.
     const revealCorners = () => {
