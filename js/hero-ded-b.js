@@ -346,6 +346,8 @@
         sprays.push(kickSnow(scene, x, crest(x), landing + LANDED * cycleTime, unit));
       }
     }
+    // Убежал за край, и снизу выглядывает Дед Мороз над навигацией телефона: так он остаётся на странице.
+    across.finished.then(() => root.classList.add('ded-b-home'));
     Promise.all([across, ...sprays].map((animation) => animation.finished)).then(() => {
       loops.forEach((loop) => loop.cancel());
       scene.remove();

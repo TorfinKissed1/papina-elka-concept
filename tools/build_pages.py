@@ -8,6 +8,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PARTS = ROOT / "tools" / "pages"
+HERO_RUN_LINKS = re.compile(r'  <(?:link rel="stylesheet" href="css|script src="js)/hero-ded-b\.(?:css|js)\?v=\d+">(?:</script>)?\n')
 
 # имя страницы: (заголовок, свои стили и скрипт вместо home.css и home.js)
 PAGES = {
@@ -30,6 +31,8 @@ def main():
         page_head = page_head.replace("css/home.css", f"css/{assets}.css").replace("js/home.js", f"js/{assets}.js")
         if page_head == head:
             raise SystemExit("в index.html не нашлись ссылки на home.css и home.js")
+        # Пробежка Деда Мороза есть только на первом экране главной: на остальных страницах её файлы не нужны.
+        page_head = HERO_RUN_LINKS.sub("", page_head)
         part = PARTS / f"{name}.html"
         if not part.exists():
             print(f"{name}.html пропущена: нет tools/pages/{part.name}")

@@ -68,3 +68,16 @@
   border-radius: 50%;
   background: var(--color-surface);
 }
+
+/* Дед Мороз над нижней навигацией телефона прячется на время пробежки и выглядывает снизу, когда бегун
+   убежал за край (класс ded-b-home ставит скрипт). 47px это высота его картинки из ny.css. */
+@media (max-width: 768px) {
+  .ded-b-intro .tabbar::before {
+    background-position: 50% 47px;
+    transition: background-position 0.8s var(--ease-out);
+  }
+
+  .ded-b-intro.ded-b-home .tabbar::before {
+    background-position: 50% 100%;
+  }
+}
