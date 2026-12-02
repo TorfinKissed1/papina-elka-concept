@@ -96,8 +96,40 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--space-xs);
-  margin-right: -10px;
+  gap: var(--space-m);
+}
+
+/* Избранное и корзина: значок с подписью под ним, как принято в магазинах. */
+.header-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 44px;
+  font-size: 12px;
+  line-height: 1.2;
+  transition: color var(--transition);
+}
+
+.header-action__icon {
+  position: relative;
+  display: flex;
+}
+
+.header-action__icon .icon-button__count {
+  top: -6px;
+  right: -10px;
+}
+
+.header-action:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .header-action:hover {
+    color: var(--color-wood);
+  }
 }
 
 @media (hover: hover) {

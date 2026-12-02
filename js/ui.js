@@ -66,8 +66,18 @@
       ? variantSelectHtml(product, item, 'card__select')
       : `<p class="card__single">${esc(item.label)}</p>`;
     const note = isTree ? `<p class="card__note" data-card-note>${esc(item.note || '')}</p>` : '';
+    // На телефоне у дерева с несколькими высотами вместо списка цена «от» и переход на страницу товара:
+    // список и примечание разной длины сдвигали кнопки соседних карточек.
+    const hasVariants = product.variants.length > 1;
+    const phoneBuy = hasVariants
+      ? `<div class="card__phone-buy">
+          <span class="price card__price">от&nbsp;${PB.money(store.minPrice(product))}</span>
+          <a class="button button--wide" href="${productUrl(product)}">Выбрать высоту</a>
+        </div>`
+      : '';
+    const modifiers = `${isTree ? '' : ' card--extra'}${hasVariants ? ' card--variants' : ''}`;
     return `
-      <article class="card${isTree ? '' : ' card--extra'}" data-card="${esc(product.slug)}" data-variant="${esc(item.id)}">
+      <article class="card${modifiers}" data-card="${esc(product.slug)}" data-variant="${esc(item.id)}">
         <span class="tile card__media">
           <img class="tile__image card__image" src="${productImage(product)}" alt="${esc(product.title)}" width="1024" height="1536" loading="lazy">
         </span>
@@ -82,6 +92,7 @@
             <span class="price card__price" data-price>${variantPrice(item)}</span>
             <span data-buy>${buyButtonHtml(item)}</span>
           </div>
+          ${phoneBuy}
         </div>
       </article>`;
   }

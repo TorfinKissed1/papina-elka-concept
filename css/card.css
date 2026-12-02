@@ -361,3 +361,39 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.card__phone-buy {
+  display: none;
+}
+
+/* Телефон: название не длиннее двух строк и всегда в две строки, у дерева с высотами только цена «от»
+   и кнопка на страницу товара. Так кнопки соседних карточек стоят на одной высоте. */
+@media (max-width: 768px) {
+  .card__title {
+    display: -webkit-box;
+    min-height: calc(2 * 1em);
+    overflow: hidden;
+    font-size: 21px;
+    line-height: 1;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .card--variants .card__select,
+  .card--variants .card__note,
+  .card--variants .card__buy {
+    display: none;
+  }
+
+  .card--variants .card__phone-buy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  /* Примечание и строка «1 шт.» есть не у всех карточек ряда: на телефоне их нет ни у кого. */
+  .card__note,
+  .card__single {
+    display: none;
+  }
+}

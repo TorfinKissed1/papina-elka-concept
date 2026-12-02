@@ -1,4 +1,4 @@
-/* Новогоднее оформление: гирлянды, ветки в углах первого экрана и редкий снег. Включено всегда,
+/* Новогоднее оформление: гирлянды над заголовками и полосами, ёлочка, ветки на первом экране, редкий снег. Включено всегда,
    ?ny=0 выключает до конца сеанса (для снимков и проверки без украшений).
    Подключается в <head> без defer: класс на <html> ставится до первой отрисовки, без мигания. */
 (function () {
@@ -25,74 +25,14 @@
 
   document.documentElement.classList.add('theme-ny');
 
-  const BULB_COLORS = ['red', 'amber', 'green', 'milk'];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const GARLANDED = '.section__head > .title--size_h2, .title--size_h1:not(.catalog__title)';
+  const TREE = '<img class="ny-tree" src="img/gen/deco-tree.webp" alt="" width="361" height="591" loading="lazy">';
 
-  // Гирлянда рисуется горизонтальной; вертикальная получается заменой осей x и y.
-  const SPAN = 110;
-  const WIRE_Y = 3;
-  const SAG = 16;
-  const DEPTH = 36;
-
-  function bulb(x, y, angle, index) {
-    const color = BULB_COLORS[index % BULB_COLORS.length];
-    const group = index % 3 + 1;
-    // Отрицательная задержка: лампочки одной группы стартуют с разной фазы, мерцание идёт вразнобой.
-    const delay = (Math.random() * 5).toFixed(2);
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})">
-      <g class="ny-garland__bulb ny-garland__bulb--${color} ny-garland__bulb--group_${group}" style="animation-delay:-${delay}s">
-        <rect class="ny-garland__cap" x="-2" y="0" width="4" height="4.5" rx="1"/>
-        <path class="ny-garland__glass" d="M0 3.5C4.6 3.5 5 9 4.2 12C3.4 15.4 1.6 17 0 17C-1.6 17-3.4 15.4-4.2 12C-5 9-4.6 3.5 0 3.5Z"/>
-        <ellipse class="ny-garland__shine" cx="-1.6" cy="8.5" rx="1" ry="2.6"/>
-      </g>
-    </g>`;
-  }
-
-  function garlandSvg(length, vertical) {
-    const spans = Math.ceil(length / SPAN);
-    let wire = `M0 ${WIRE_Y}`;
-    let bulbs = '';
-    let index = 0;
-
-    for (let i = 0; i < spans; i++) {
-      const start = i * SPAN;
-      wire += ` Q${start + SPAN / 2} ${WIRE_Y + 2 * SAG} ${start + SPAN} ${WIRE_Y}`;
-      // Точки на квадратичной кривой провода; лампочка висит поперёк провода, по касательной.
-      [0.22, 0.5, 0.78].forEach((t) => {
-        const y = WIRE_Y + 4 * SAG * t * (1 - t);
-        const angle = Math.atan2(4 * SAG * (1 - 2 * t), SPAN) * 180 / Math.PI;
-        bulbs += bulb(start + t * SPAN, y, angle, index);
-        index += 1;
-      });
-    }
-
-    const total = spans * SPAN;
-    const inner = `<path class="ny-garland__wire" d="${wire}"/>${bulbs}`;
-    const width = vertical ? DEPTH : total;
-    const height = vertical ? total : DEPTH;
-    const body = vertical ? `<g transform="matrix(0 1 1 0 0 0)">${inner}</g>` : inner;
-    return `<svg class="ny-garland__svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true" focusable="false">${body}</svg>`;
-  }
-
-  function addGarland(parent, modifiers, length, vertical) {
-    const garland = document.createElement('div');
-    garland.className = ['ny-garland', ...modifiers.map((modifier) => `ny-garland--${modifier}`)].join(' ');
-    garland.setAttribute('aria-hidden', 'true');
-    garland.innerHTML = garlandSvg(length, vertical);
-    parent.append(garland);
-  }
-
-  function addGarlands() {
-    // Длина с запасом на самый большой экран: лишнее обрезает overflow, перерисовка при ресайзе не нужна.
-    const maxWidth = Math.max(window.screen.width, window.innerWidth, 1920);
-    const maxHeight = Math.max(window.screen.height, window.innerHeight, 1200) * 1.5;
-
-    const header = document.querySelector('.header');
-    if (header) {
-      addGarland(header, ['top'], maxWidth, false);
-    }
-    addGarland(document.body, ['side', 'left'], maxHeight, true);
-    addGarland(document.body, ['side', 'right'], maxHeight, true);
+  // Тонкая гирлянда над заголовками секций, ёлочка в местах с data-ny-tree.
+  function decorate() {
+    document.querySelectorAll(GARLANDED).forEach((node) => node.classList.add('ny-garlanded'));
+    document.querySelectorAll('[data-ny-tree]').forEach((host) => host.insertAdjacentHTML('beforeend', TREE));
   }
 
   function addBranches() {
@@ -211,7 +151,7 @@
 
   function init() {
     addBranches();
-    addGarlands();
+    decorate();
     startSnow();
   }
 

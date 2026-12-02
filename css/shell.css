@@ -151,10 +151,59 @@
   }
 }
 
-/* На телефоне поле узкое, поэтому подсказки раскрываются на всю ширину шапки, а не поля. */
+.site-search__back,
+.site-search__caption {
+  display: none;
+}
+
+/* Телефон: по нажатию на поле поиск занимает весь экран, страница под ним не прокручивается. */
 @media (max-width: 768px) {
   .site-search {
     position: static;
+  }
+
+  .site-search--full {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-toast) + 1);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-s) var(--gutter) 0;
+    background: var(--color-paper);
+    animation: fade-in 0.2s ease-out;
+  }
+
+  .site-search--full-closing {
+    animation: fade-out 0.2s ease-in forwards;
+  }
+
+  .site-search--full .site-search__back {
+    display: inline-flex;
+    margin-left: -10px;
+  }
+
+  .site-search--full .site-search__panel {
+    position: static;
+    grid-column: 1 / -1;
+    align-self: stretch;
+    width: auto;
+    padding: 0 0 max(var(--space-l), env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: none;
+  }
+
+  .site-search--full .site-search__caption {
+    display: block;
+    padding: var(--space-s) var(--space-s) 0;
+    font-size: var(--fs-caption);
+    color: var(--color-muted);
   }
 
   .site-search__panel {
@@ -163,6 +212,11 @@
     left: var(--gutter);
     width: auto;
   }
+}
+
+.is-search-open,
+.is-search-open body {
+  overflow: hidden;
 }
 
 /* Нижняя навигация телефона */

@@ -3,7 +3,7 @@
    Стену потом заменит видео: оно встанет первым слоем, остальные слои не меняются. */
 
 .hero {
-  --hero-height: min(100svh - (var(--header-height) + var(--header-search-height, 0px)) - 34px, 900px);
+  --hero-height: min(100svh - (var(--header-height) + var(--header-search-height, 0px)), 900px);
   --tree-height: calc(var(--hero-height) * 0.66);
   --stage-bottom: calc(var(--hero-height) * 0.28);
   --snow-height: calc(var(--hero-height) * 0.44);
@@ -190,7 +190,7 @@
 /* Телефон: название в одну строку над ёлкой, заголовок и кнопки на сугробе. */
 @media (max-width: 768px) {
   .hero {
-    --hero-height: clamp(560px, 100svh - (var(--header-height) + var(--header-search-height, 0px)) - 34px - var(--tabbar-height, 0px), 760px);
+    --hero-height: clamp(560px, 100svh - (var(--header-height) + var(--header-search-height, 0px)) - var(--tabbar-height, 0px), 760px);
     --tree-height: calc(var(--hero-height) * 0.46);
     --stage-bottom: calc(var(--hero-height) * 0.34);
     --snow-height: calc(var(--hero-height) * 0.5);
