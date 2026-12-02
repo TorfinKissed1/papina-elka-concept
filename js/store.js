@@ -162,19 +162,33 @@ window.PB = window.PB || {};
   }
 
   // Смена опции в корзине: строка с таким же выбором уже есть, тогда количество складывается.
-  function setOption(key, optionId, choiceId) {
-    loadCart();
-    const line = findLine(key);
-    if (!line || !line.opts || !choice(optionId, choiceId)) return;
-    const opts = { ...line.opts, [optionId]: choiceId };
-    const twin = findLine(lineKey(line.slug, line.variant, opts));
+  // Строка корзины меняет высоту или опции. Если такая строка уже есть, количество складывается в неё.
+  function changeLine(line, variantId, opts) {
+    const twin = findLine(lineKey(line.slug, variantId, opts));
     if (twin && twin !== line) {
       twin.qty = Math.min(MAX_QTY, twin.qty + line.qty);
       cart = cart.filter((item) => item !== line);
     } else {
+      line.variant = variantId;
       line.opts = opts;
     }
     saveCart();
+  }
+
+  function setOption(key, optionId, choiceId) {
+    loadCart();
+    const line = findLine(key);
+    if (!line || !line.opts || !choice(optionId, choiceId)) return;
+    changeLine(line, line.variant, { ...line.opts, [optionId]: choiceId });
+  }
+
+  // Высоту с ценой «от» в корзину не положить: её считают по заявке.
+  function setVariant(key, variantId) {
+    loadCart();
+    const line = findLine(key);
+    const item = line && variant(bySlug.get(line.slug), variantId);
+    if (!item || item.request) return;
+    changeLine(line, variantId, line.opts);
   }
 
   function remove(key) {
@@ -268,6 +282,7 @@ window.PB = window.PB || {};
     add,
     setQty,
     setOption,
+    setVariant,
     remove,
     clear,
     lines,

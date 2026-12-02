@@ -121,13 +121,14 @@
   view-transition-name: product-image;
 }
 
-/* Стрелки внизу слева: справа во всю высоту стоит стрелка высоты дерева. */
+/* Стрелки по бокам фото. Правая стоит левее стрелки высоты дерева, которая идёт по правому краю. */
 .gallery__arrow {
   position: absolute;
-  bottom: var(--space-s);
+  top: 50%;
   z-index: 1;
   border-radius: 50%;
   background: var(--color-surface);
+  transform: translateY(-50%);
 }
 
 .gallery__arrow--prev {
@@ -135,7 +136,7 @@
 }
 
 .gallery__arrow--next {
-  left: calc(var(--space-s) * 2 + 44px);
+  right: calc(var(--space-m) + 40px);
 }
 
 .gallery__thumbs {
@@ -162,15 +163,38 @@
   }
 }
 
-/* Просмотр фото на весь экран: тёмный фон, фото целиком, листается пальцем и стрелками. */
+/* Просмотр фото на весь экран: светлый фон, фото целиком, листается пальцем и стрелками.
+   Появляется и уходит плавно: проявлением и лёгким приближением, а не сдвигом, как обычные окна. */
 .viewer {
   width: 100vw;
   height: 100dvh;
   max-height: none;
   margin: 0;
   border-radius: 0;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.viewer[open] {
+  animation: viewer-in 0.4s var(--ease-out);
+}
+
+.viewer.dialog--closing[open] {
+  animation: viewer-out 0.3s ease-in forwards;
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes viewer-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
 }
 
 .viewer__slides {
@@ -187,6 +211,11 @@
   display: none;
 }
 
+/* Фокус при открытии ставится на ленту, а не на крестик: иначе вокруг крестика сразу кольцо. */
+.viewer__slides:focus {
+  outline: none;
+}
+
 .viewer__image {
   flex: 0 0 100%;
   width: 100%;
@@ -200,7 +229,7 @@
   position: absolute;
   z-index: 1;
   border-radius: 50%;
-  background: var(--color-surface);
+  background: var(--color-tile);
   color: var(--color-ink);
 }
 

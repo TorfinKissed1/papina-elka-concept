@@ -10,7 +10,7 @@
   // Ссылки на каталог с условием: схема параметров адреса общая с фильтром каталога (js/catalog.js).
   const GROUPS = [
     { title: 'Пихты', links: [productLink('nordmann'), productLink('nordmann-pot'), productLink('fraser'), ['Все пихты', 'catalog.html?group=firs']] },
-    { title: 'Ели', links: [productLink('blue-spruce'), productLink('russian-spruce'), ['Все ели', 'catalog.html?group=spruces']] },
+    { title: 'Ели', links: [productLink('blue-spruce'), productLink('russian-spruce'), productLink('russian-spruce-perm'), ['Все ели', 'catalog.html?group=spruces']] },
     { title: 'Сосны', links: [productLink('pine'), ['Все сосны', 'catalog.html?group=pines']] },
     { title: 'В кадке', links: [productLink('nordmann-pot'), productLink('blue-spruce'), ['Все в кадке', 'catalog.html?potted=1']] },
     { title: 'К ёлке', links: [...extras, ['Все товары', 'catalog.html?group=extras']] },

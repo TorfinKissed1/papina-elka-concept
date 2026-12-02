@@ -61,7 +61,7 @@
     viewer = viewer || mountDialog(`
       <dialog class="dialog viewer" aria-label="Фото товара">
         <button class="icon-button viewer__close" type="button" data-close aria-label="Закрыть">${icon('close')}</button>
-        <div class="viewer__slides" data-viewer-slides></div>
+        <div class="viewer__slides" data-viewer-slides tabindex="-1" autofocus></div>
         <button class="icon-button viewer__arrow viewer__arrow--prev" type="button" data-viewer-step="-1" aria-label="Предыдущее фото">${icon('arrow-left')}</button>
         <button class="icon-button viewer__arrow viewer__arrow--next" type="button" data-viewer-step="1" aria-label="Следующее фото">${icon('arrow-right')}</button>
         <p class="viewer__count" data-viewer-count></p>

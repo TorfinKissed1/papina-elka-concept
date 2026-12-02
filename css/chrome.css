@@ -981,6 +981,18 @@
   color: #fff;
 }
 
+/* Звонок над Telegram, цветом сайта. */
+.float-actions__button--phone {
+  margin-bottom: var(--space-s);
+  background: var(--color-wood);
+  color: var(--color-paper);
+}
+
+.float-actions__button--phone .float-actions__icon {
+  width: 22px;
+  height: 22px;
+}
+
 .float-actions__icon {
   width: 26px;
   height: 26px;
@@ -1018,6 +1030,10 @@
 @media (hover: hover) {
   .float-actions__button--telegram:hover {
     background: #1e96d1;
+  }
+
+  .float-actions__button--phone:hover {
+    background: var(--color-wood-dark);
   }
 
   .float-actions__button--up:hover {

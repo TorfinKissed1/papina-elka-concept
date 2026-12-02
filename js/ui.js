@@ -3,6 +3,7 @@
   const store = PB.store;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const TELEGRAM = 'https://t.me/lena2413l';
+  const PHONE = '+79990013453';
 
   // Тексты товаров приходят из данных магазина, в разметку они попадают только через esc().
   function esc(text) {
@@ -38,11 +39,13 @@
     const dots = photos.length > 1
       ? `<span class="card__dots" aria-hidden="true">${photos.map((src, index) => `<span class="card__dot${index ? '' : ' card__dot--active'}"></span>`).join('')}</span>`
       : '';
-    return `<span class="tile card__media"${photos.length > 1 ? ' data-gallery' : ''}>
+    // Фото само ссылка на товар и лежит над растянутой ссылкой названия: иначе свайп по фото доставался бы ей
+    // и фото не листались пальцем. Для клавиатуры и читалки ссылка одна, на названии.
+    return `<a class="tile card__media" href="${productUrl(product)}" tabindex="-1" aria-hidden="true"${photos.length > 1 ? ' data-gallery' : ''}>
         <span class="card__slides" data-slides>${slides}</span>
         ${dots}
         <span class="card__badge" data-card-badge${badge ? '' : ' hidden'}>${esc(badge)}</span>
-      </span>`;
+      </a>`;
   }
 
   function productUrl(product, variantId = '') {
@@ -125,7 +128,7 @@
     const text = badgeText(product, item);
     badge.textContent = text;
     badge.hidden = !text;
-    card.querySelector('.card__link').href = productUrl(product, item.id);
+    card.querySelectorAll('.card__link, .card__media').forEach((link) => { link.href = productUrl(product, item.id); });
   }
 
   /* Окна */
@@ -208,7 +211,23 @@
       </div>`).join('');
   }
 
-  // editable: корзина-окно, где меняются количество и опции; без него строка только для чтения (оформление).
+  // Высоту дерева меняют прямо в корзине. Высоты с ценой «от» в списке нет: их считают по заявке.
+  function heightSelectHtml(line) {
+    const choices = line.product.variants.filter((item) => !item.request);
+    if (choices.length < 2) return '';
+    return `<div class="cart-item__option">
+        <span class="cart-item__option-label">${esc(line.product.variantLabel)}</span>
+        ${PB.select.html({
+          title: line.product.variantLabel,
+          value: line.variant.id,
+          modifier: 'select--field select--size_s',
+          name: 'variant',
+          options: choices.map((item) => ({ value: item.id, label: item.label, meta: PB.money(item.price) })),
+        })}
+      </div>`;
+  }
+
+  // editable: корзина-окно, где меняются высота, количество и опции; без него строка только для чтения (оформление).
   function cartItemHtml(line, editable) {
     const controls = editable
       ? `<span class="stepper">
@@ -221,15 +240,18 @@
       ? `<button class="icon-button cart-item__remove" type="button" data-remove aria-label="Удалить">${icon('close', 'icon--size_s')}</button>`
       : '';
     const summary = optionsSummary(line.opts);
-    const options = editable && line.opts
-      ? `<div class="cart-item__options">${optionSelectsHtml(line.opts, line.variant)}</div>`
+    const height = editable ? heightSelectHtml(line) : '';
+    const options = editable && (line.opts || height)
+      ? `<div class="cart-item__options">${height}${line.opts ? optionSelectsHtml(line.opts, line.variant) : ''}</div>`
       : (summary ? `<span class="cart-item__meta">${esc(summary)}</span>` : '');
+    // Высота подписью, только когда её не выбирают списком выше.
+    const heightLabel = height ? '' : `<span class="cart-item__meta">${esc(line.variant.label)}</span>`;
     return `
       <li class="cart-item" data-key="${esc(line.key)}">
         <span class="tile cart-item__media"><img class="tile__image" src="${productImage(line.product)}" alt="" width="76" height="114"></span>
         <div class="cart-item__info">
           <a class="cart-item__title" href="${productUrl(line.product, line.variant.id)}">${esc(line.product.title)}</a>
-          <span class="cart-item__meta">${esc(line.variant.label)}</span>
+          ${heightLabel}
           ${options}
           <div class="cart-item__row">${controls}<span class="cart-item__price">${PB.money(line.sum)}</span></div>
         </div>
@@ -369,7 +391,7 @@
       return;
     }
     // Фото из карточки перелетает на страницу товара: имя перехода получает только нажатая карточка.
-    if (event.target.closest('.card__link')) {
+    if (event.target.closest('.card__link, .card__media')) {
       document.querySelectorAll('.card__image').forEach((image) => { image.style.viewTransitionName = ''; });
       card.querySelector('.card__image').style.viewTransitionName = 'product-image';
     }
@@ -453,6 +475,9 @@
   function initFloatActions() {
     document.body.insertAdjacentHTML('beforeend', `
       <div class="float-actions">
+        <a class="float-actions__button float-actions__button--phone" href="tel:${PHONE}" aria-label="Позвонить">
+          <svg class="float-actions__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg>
+        </a>
         <a class="float-actions__button float-actions__button--telegram" href="${TELEGRAM}" target="_blank" rel="noopener" aria-label="Написать в Telegram">
           <svg class="float-actions__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.3 3.4 11a.6.6 0 0 0 0 1.1l4.3 1.5 1.7 5.3a.6.6 0 0 0 1 .2l2.4-2.3 4.4 3.3a.6.6 0 0 0 1-.4l3.3-14.6a.6.6 0 0 0-.8-.8ZM9.8 14l-.4 3.4-1.2-3.9 9.3-6.3L9.8 14Z"/></svg>
         </a>
@@ -497,7 +522,9 @@
     cart.addEventListener('click', handleCartClick);
     cart.addEventListener('pb:select', (event) => {
       const item = event.target.closest('.cart-item');
-      if (item) store.setOption(item.dataset.key, event.target.dataset.name, event.detail.value);
+      if (!item) return;
+      if (event.target.dataset.name === 'variant') store.setVariant(item.dataset.key, event.detail.value);
+      else store.setOption(item.dataset.key, event.target.dataset.name, event.detail.value);
     });
     document.addEventListener('pb:cart', () => {
       renderCart(cart);
