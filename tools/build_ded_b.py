@@ -22,8 +22,8 @@ PAGE = ROOT / "index.html"
 VERSION = 10
 CREST_POINTS = 96
 
-HOME_CSS = '  <link rel="stylesheet" href="css/ny.css?v=7">\n'
-HOME_SCRIPT = '  <script src="js/ny.js?v=7"></script>\n'
+HOME_CSS = '  <link rel="stylesheet" href="css/ny.css?v=11">\n'
+HOME_SCRIPT = '  <script src="js/ny.js?v=11"></script>\n'
 HERO_OPEN = "    <section class=\"hero\" data-hero>\n"
 DED_LINKS = re.compile(r'  <(?:link rel="stylesheet" href="css|script src="js)/hero-ded-b\.(?:css|js)\?v=\d+">(?:</script>)?\n')
 DED_SPRITE = re.compile(r'      <svg class="sprite"[^>]*data-ded-b-sprite.*?</svg>\n', re.S)
