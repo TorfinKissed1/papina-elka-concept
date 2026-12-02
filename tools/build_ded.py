@@ -9,14 +9,16 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Скрипт стоит в <head> без defer: он прячет содержимое первого экрана до первой отрисовки.
-HEAD = """  <link rel="stylesheet" href="css/hero-ded.css?v=1">
-  <script src="js/hero-ded.js?v=1"></script>
+HEAD = """  <link rel="stylesheet" href="css/hero-ded.css?v=2">
+  <script src="js/hero-ded.js?v=2"></script>
 """
 
-# Бегун лежит между ёлкой и сугробом: сугроб закрывает валенки. Размер кадра из tools/make_ded_sprite.py.
+# Бегун и выглядывающий после пробега Дед Мороз лежат между ёлкой и сугробом: сугроб закрывает валенки
+# бегуна и прячет второго, пока тот не поднимется. Размер кадра из tools/make_ded_sprite.py.
 RUNNER = """      <div class="ded-run hero__runner" aria-hidden="true" data-ded-run>
         <img class="ded-run__frames" src="img/gen/ded-run.webp" alt="" width="2808" height="494" fetchpriority="high">
       </div>
+      <img class="hero__peek" src="img/gen/santa-peek.webp" alt="" width="780" height="398" data-ded-peek>
 """
 
 # место вставки: (что вставить, перед какой строкой index.html)

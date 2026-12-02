@@ -69,6 +69,44 @@
   animation: hero-fade-up 0.8s var(--ease-out) var(--ded-delay) both;
 }
 
+/* Добежав, Дед Мороз не пропадает: он выглядывает снизу. На компьютере из-за сугроба справа (место и
+   высоту кромки ставит скрипт), на телефоне над нижней навигацией, где он стоит и на обычной главной.
+   Поднимается, когда скрипт ставит .ded-home после пробега. */
+.hero__peek {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .ded-intro .hero__peek {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: auto;
+    height: calc(var(--tree-height) * 0.27);
+    pointer-events: none;
+    translate: 0 100%;
+    transform: translate3d(calc(var(--hero-mx, 0) * -18px), 0, 0);
+    transition: translate 0.8s var(--ease-out);
+  }
+
+  .ded-home .hero__peek {
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 47px это высота Деда Мороза над навигацией из ny.css: картинка опускается за нижний край своего места. */
+  .ded-intro .tabbar::before {
+    background-position: 50% 47px;
+    transition: background-position 0.8s var(--ease-out);
+  }
+
+  .ded-intro.ded-home .tabbar::before {
+    background-position: 50% 100%;
+  }
+}
+
 @keyframes ded-run-cycle {
   to {
     transform: translate3d(-100%, 0, 0);

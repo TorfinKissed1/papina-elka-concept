@@ -18,6 +18,10 @@
   const PATH_STEPS = 24;
   // Сколько мс ждать картинки. Не успели загрузиться: экран показывается без пробега.
   const WAIT_LIMIT = 2500;
+  // Где после пробега выглядывает Дед Мороз на компьютере: середина на этой доле ширины экрана, правее
+  // названия и ёлки. Нижняя часть картинки (варежки) уходит под кромку сугроба на эту долю высоты.
+  const PEEK_AT = 0.86;
+  const PEEK_SINK = 0.12;
   const REVEALED = '.hero__brand-letter, .hero__stage, .hero__intro, .hero__caption';
 
   const root = document.documentElement;
@@ -68,7 +72,17 @@
     };
   }
 
-  function start(hero, runner, snow) {
+  // Ставит выглядывающего Деда Мороза на кромку сугроба. На телефоне картинка скрыта: там он над навигацией.
+  function placePeek(hero, peek, snow) {
+    if (!peek.offsetWidth) return;
+    const heroBox = hero.getBoundingClientRect();
+    const center = heroBox.width * PEEK_AT;
+    const crest = crestReader(snow)(heroBox.left + center) - heroBox.top;
+    peek.style.left = `${(center - peek.offsetWidth / 2).toFixed(1)}px`;
+    peek.style.top = `${(crest - peek.offsetHeight * (1 - PEEK_SINK)).toFixed(1)}px`;
+  }
+
+  function start(hero, runner, snow, peek) {
     hero.querySelectorAll('.hero__brand-word').forEach(splitLetters);
 
     const heroBox = hero.getBoundingClientRect();
@@ -90,8 +104,17 @@
       return { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)` };
     });
     const run = runner.animate(path, { duration: ((heroBox.width + width) / speed) * 1000, fill: 'both' });
-    // За краем экрана бегун не виден, но кадры продолжали бы листаться.
-    run.finished.then(() => runner.remove());
+    // За краем экрана бегун не виден, но кадры продолжали бы листаться. Скрылся он, и снизу выглядывает
+    // Дед Мороз: так он остаётся на странице, а не убегает.
+    run.finished.then(() => {
+      runner.remove();
+      root.classList.add('ded-home');
+    });
+    if (peek) {
+      placePeek(hero, peek, snow);
+      // Кромка сугроба на другой ширине экрана лежит иначе.
+      addEventListener('resize', () => placePeek(hero, peek, snow));
+    }
     runner.classList.add('ded-run--running');
     hero.classList.add('hero--run');
   }
@@ -100,11 +123,13 @@
     const hero = document.querySelector('[data-hero]');
     const runner = hero && hero.querySelector('[data-ded-run]');
     const snow = hero && hero.querySelector('.hero__snow');
+    const peek = hero && hero.querySelector('[data-ded-peek]');
     if (!runner || !snow) return skip();
 
-    const images = Promise.all([runner.querySelector('.ded-run__frames').decode(), snow.decode()]);
+    const waited = [runner.querySelector('.ded-run__frames'), snow, peek].filter(Boolean);
+    const images = Promise.all(waited.map((image) => image.decode()));
     const timeout = new Promise((resolve, reject) => setTimeout(reject, WAIT_LIMIT));
-    Promise.race([images, timeout]).then(() => start(hero, runner, snow)).catch((error) => {
+    Promise.race([images, timeout]).then(() => start(hero, runner, snow, peek)).catch((error) => {
       skip();
       // Истёкшее ожидание приходит без ошибки, остальное это сбой: о нём надо знать.
       if (error) console.error(error);
