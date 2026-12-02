@@ -1,0 +1,70 @@
+/* Вариант первого экрана: Дед Мороз из логотипа пробегает с ёлкой по гребню сугроба, следом проявляются слово,
+   ёлка и оффер. Куклу, её размеры в единицах рисунка и все движения задаёт js/hero-ded-b.js; здесь только рост
+   куклы на экране и состояние первого экрана до пробежки.
+   Без классов на <html>, которые ставит скрипт, файл ничего не меняет: первый экран остаётся обычным. */
+
+/* Пока идёт пробежка, штатные появления первого экрана выключены: части показывает скрипт по ходу бега. */
+.ded-b-intro .hero__brand-word,
+.ded-b-intro .hero__stage,
+.ded-b-intro .hero__intro,
+.ded-b-intro .hero__caption,
+.ded-b-intro .ny-branches__corner {
+  animation: none;
+}
+
+/* До старта пробежки на экране только стена и сугроб. */
+.ded-b-intro--wait .hero__brand,
+.ded-b-intro--wait .hero__stage,
+.ded-b-intro--wait .hero__intro,
+.ded-b-intro--wait .hero__caption,
+.ded-b-intro--wait .ny-branches {
+  opacity: 0;
+}
+
+/* Буквы названия появляются по одной: строчным блокам доступен сдвиг. */
+.hero__brand-letter {
+  display: inline-block;
+}
+
+/* Сцена пробежки накрывает первый экран; в разметке она стоит перед сугробом, и снег закрывает подошвы.
+   Рост куклы привязан к ёлке первого экрана: Дед Мороз чуть ниже двухметровой ёлки на любой ширине.
+   --ded-b-figure (рост в единицах рисунка) ставит скрипт, --ded-b-unit переводит единицу рисунка в пиксели. */
+.ded-b {
+  --ded-b-height: calc(var(--tree-height) * 0.64);
+  --ded-b-unit: calc(var(--ded-b-height) / var(--ded-b-figure));
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Куклу по линии бега ведёт скрипт, от левого верхнего угла сцены. */
+.ded-b__runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.ded-b__body,
+.ded-b__joint,
+.ded-b__spray {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.ded-b__bone {
+  position: absolute;
+  overflow: visible;
+}
+
+/* Горсть снега до своего момента не видна: показывает её скрипт. */
+.ded-b__spray {
+  opacity: 0;
+}
+
+.ded-b__flake {
+  position: absolute;
+  border: 1px solid var(--color-ny-snow-edge, var(--color-line));
+  border-radius: 50%;
+  background: var(--color-surface);
+}
