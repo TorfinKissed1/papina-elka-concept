@@ -112,14 +112,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* Длинная метка варианта («Выбор покупателей») не должна наезжать на сердечко в узкой карточке. */
-.catalog__grid .card__badge {
-  max-width: calc(100% - 64px);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .catalog__empty {
   display: flex;
   flex-direction: column;

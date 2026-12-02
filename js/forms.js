@@ -42,21 +42,26 @@
     });
   }
 
+  // Правило отвечает, принято ли значение. Текста ошибки нет: неверное поле только подсвечивается рамкой.
   const RULES = {
-    name: (value) => (value.trim().length >= 2 ? '' : 'Укажите имя'),
-    phone: (value) => (phoneDigits(value).length === PHONE_LENGTH ? '' : 'Укажите корректный номер телефона'),
+    name: (value) => value.trim().length >= 2,
+    phone: (value) => phoneDigits(value).length === PHONE_LENGTH,
     // Почта необязательна: пустое поле проходит, заполненное проверяется.
-    email: (value) => (!value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()) ? '' : 'Введите корректный email'),
-    address: (value) => (value.trim().length >= 5 ? '' : 'Укажите адрес доставки'),
-    km: (value) => (/^\d{1,3}$/.test(value.trim()) && Number(value) >= 1 && Number(value) <= 150 ? '' : 'Укажите расстояние от МКАД в км'),
+    email: (value) => !value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()),
+    address: (value) => value.trim().length >= 5,
+    km: (value) => /^\d{1,3}$/.test(value.trim()) && Number(value) >= 1 && Number(value) <= 150,
   };
 
+  function markField(input, valid) {
+    input.closest('.field').classList.toggle('field--error', !valid);
+    // Подсветку рамкой экранная читалка не видит: о неверном поле ей говорит aria-invalid.
+    input.setAttribute('aria-invalid', String(!valid));
+  }
+
   function checkField(input) {
-    const field = input.closest('.field');
-    const message = RULES[input.dataset.rule](input.value);
-    field.classList.toggle('field--error', Boolean(message));
-    if (message) field.querySelector('.field__error-text').textContent = message;
-    return !message;
+    const valid = RULES[input.dataset.rule](input.value);
+    markField(input, valid);
+    return valid;
   }
 
   function checkConsent(input) {
@@ -78,7 +83,7 @@
     form.noValidate = true;
     form.querySelectorAll('[data-rule="phone"]').forEach(maskPhone);
     form.addEventListener('input', (event) => {
-      if (event.target.matches('[data-rule]')) event.target.closest('.field').classList.remove('field--error');
+      if (event.target.matches('[data-rule]')) markField(event.target, true);
     });
     form.addEventListener('change', (event) => {
       if (event.target.matches('[data-consent]')) checkConsent(event.target);
@@ -89,7 +94,6 @@
     return `<label class="field">
       <span class="field__label">${label}</span>
       <input class="field__input" name="${name}" type="${type}" data-rule="${rule}" autocomplete="${autocomplete}" inputmode="${inputmode}">
-      <span class="field__error" aria-live="polite"><span class="field__error-text"></span></span>
     </label>`;
   }
 
@@ -101,7 +105,6 @@
         <span class="check__box">${icon('check', 'icon--size_s')}</span>
         <span>Даю согласие на обработку <a class="check__link" href="privacy.html" target="_blank" rel="noopener">персональных данных</a></span>
       </label>
-      <span class="field__error consent__error" aria-live="polite"><span class="field__error-text"><span class="consent__text">Подтвердите согласие</span></span></span>
     </div>`;
   }
 
@@ -113,7 +116,6 @@
         <span class="check__box">${icon('check', 'icon--size_s')}</span>
         <span>Согласен с <a class="check__link" href="offer.html" target="_blank" rel="noopener">офертой</a> и даю согласие на обработку <a class="check__link" href="privacy.html" target="_blank" rel="noopener">персональных данных</a></span>
       </label>
-      <span class="field__error consent__error" aria-live="polite"><span class="field__error-text"><span class="consent__text">Подтвердите согласие</span></span></span>
     </div>`;
   }
 

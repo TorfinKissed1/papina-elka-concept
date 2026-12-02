@@ -418,6 +418,7 @@ input[type="search"]::-webkit-search-cancel-button {
   height: 36px;
   border-radius: 50%;
   background: var(--color-surface);
+  transition: background-color var(--transition);
 }
 
 .like__icon {
@@ -439,9 +440,11 @@ input[type="search"]::-webkit-search-cancel-button {
   transform: scale(1.08);
 }
 
+/* Наведение темнит кружок, а не красит сердечко: красный контур под курсором после снятия отметки
+   выглядел так, будто отметка осталась. */
 @media (hover: hover) {
-  .like:hover {
-    color: var(--color-berry);
+  .like:hover::before {
+    background: var(--color-tile);
   }
 }
 
@@ -478,24 +481,8 @@ input[type="search"]::-webkit-search-cancel-button {
   border-color: var(--color-ink);
 }
 
-.field__error {
-  display: grid;
-  grid-template-rows: 0fr;
-  color: var(--color-error);
-  font-size: var(--fs-caption);
-  transition: grid-template-rows var(--transition);
-}
-
-.field__error-text {
-  overflow: hidden;
-}
-
 .field--error .field__input {
   border-color: var(--color-error);
-}
-
-.field--error .field__error {
-  grid-template-rows: 1fr;
 }
 
 .check {

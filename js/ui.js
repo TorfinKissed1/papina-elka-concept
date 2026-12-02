@@ -71,7 +71,7 @@
     const phoneBuy = hasVariants
       ? `<div class="card__phone-buy">
           <span class="price card__price">от&nbsp;${PB.money(store.minPrice(product))}</span>
-          <a class="button button--wide" href="${productUrl(product)}">Выбрать высоту</a>
+          <a class="button button--wide" href="${productUrl(product)}" data-pick="${esc(product.slug)}">Выбрать высоту</a>
         </div>`
       : '';
     const modifiers = `${isTree ? '' : ' card--extra'}${hasVariants ? ' card--variants' : ''}`;
@@ -79,8 +79,8 @@
       <article class="card${modifiers}" data-card="${esc(product.slug)}" data-variant="${esc(item.id)}">
         <span class="tile card__media">
           <img class="tile__image card__image" src="${productImage(product)}" alt="${esc(product.title)}" width="1024" height="1536" loading="lazy">
+          <span class="card__badge" data-card-badge${badge ? '' : ' hidden'}>${esc(badge)}</span>
         </span>
-        <span class="card__badge" data-card-badge${badge ? '' : ' hidden'}>${esc(badge)}</span>
         ${likeHtml(product, 'card__like')}
         <h3 class="title title--size_h3 card__title"><a class="card__link" href="${productUrl(product)}">${esc(product.title)}</a></h3>
         <p class="card__text">${esc(product.short)}</p>
@@ -346,10 +346,6 @@
     store.add(product.slug, variantId, opts);
     flyToCart(image);
     if (button) markDone(button);
-    const item = store.variant(product, variantId);
-    const label = product.kind === 'tree' ? `, ${esc(item.label)}` : '';
-    // Сообщение показывается после каждого добавления: одной смены подписи кнопки покупатель не замечает.
-    toast(`${esc(product.title)}${label} в корзине`, { label: 'Корзина', run: () => openDialog(document.getElementById('cart')) });
   }
 
   // Заявку на расчёт (большие деревья) открывает forms.js; без него ведём на страницу контактов.

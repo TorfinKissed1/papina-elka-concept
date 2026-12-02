@@ -461,6 +461,8 @@
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
     overflow-x: auto;
+    /* Без него прилипание тянет первую карточку вплотную к краю экрана, мимо отступа ленты. */
+    scroll-padding-inline: var(--gutter);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }

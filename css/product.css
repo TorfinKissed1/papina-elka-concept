@@ -183,57 +183,15 @@
   font-weight: 500;
 }
 
-/* Выбор высоты кнопками */
-.pick {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-}
-
-.pick__label,
+/* Выбор высоты кнопками (блок .pick) живёт в card.css: он же стоит в окне «Выбрать высоту» на всех страницах. */
 .buy__label,
 .buy__subtitle {
   font-weight: 600;
 }
 
-.pick__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s);
-}
-
-.pick__item {
-  min-height: 44px;
-  padding: 0 var(--space-m);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-s);
-  background: var(--color-surface);
-  font-size: var(--fs-small);
-  white-space: nowrap;
-  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
-}
-
-.pick__item--active {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-
-/* Примечание бывает в одну и в две строки: запас по высоте не даёт цене прыгать при смене высоты. */
-.pick__foot {
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
-  min-height: 1.5em;
-}
-
-.pick__note {
-  color: var(--color-muted);
-  font-size: var(--fs-small);
-}
-
-.pick__badge {
-  flex-shrink: 0;
+/* Метка («Хит продаж», «Осталось мало») над названием: у товара одна, на выбранную высоту меняется. */
+.product__badge {
+  align-self: flex-start;
   padding: 3px 8px 2px;
   border-radius: var(--radius-s);
   background: var(--color-ink);
@@ -246,13 +204,18 @@
   text-transform: uppercase;
 }
 
-@media (hover: hover) {
-  .pick__item:not(.pick__item--active):hover {
-    border-color: var(--color-ink);
-  }
+/* Покупка: цена с примечанием к высоте, опции, итог, кнопки */
+.buy__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
 }
 
-/* Покупка: цена, опции, итог, кнопки */
+.buy__note {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
 .buy__options {
   display: flex;
   flex-direction: column;
@@ -434,11 +397,6 @@
 }
 
 @media (max-width: 768px) {
-  /* Узкая колонка: примечание чаще переносится на вторую строку, запас не даёт цене прыгать. */
-  .pick__foot {
-    min-height: calc(2 * 1.5em);
-  }
-
   .product {
     gap: var(--space-l);
   }
@@ -454,6 +412,16 @@
 
   .buy__button {
     flex-basis: 100%;
+  }
+
+  /* Ссылка во всю ширину под кнопками, текст по центру; черта только под словами, а не через весь экран. */
+  .buy__link {
+    align-self: stretch;
+    justify-content: center;
+    min-height: var(--control-height);
+    border-bottom: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .tabs__tab {

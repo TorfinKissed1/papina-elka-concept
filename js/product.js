@@ -91,10 +91,6 @@
     return `<div class="pick" role="group" aria-label="${esc(product.variantLabel)}">
       <p class="pick__label">${esc(product.variantLabel)}</p>
       <div class="pick__list">${buttons}</div>
-      <div class="pick__foot">
-        <p class="pick__badge" data-badge></p>
-        <p class="pick__note" data-note></p>
-      </div>
     </div>`;
   }
 
@@ -143,6 +139,7 @@
           <nav class="crumbs" aria-label="Путь по сайту">
             <a class="crumbs__link" href="catalog.html">Каталог</a><span>/</span>${crumbGroup}<span>/</span><span>${esc(product.title)}</span>
           </nav>
+          <p class="product__badge" data-badge hidden></p>
           <div class="product__head">
             <h1 class="title title--size_h1 product__title">${esc(product.title)}</h1>
             ${likeHtml(product)}
@@ -152,7 +149,10 @@
           <p class="product__text">${esc(product.text[0])}</p>
           ${offer}
           ${pickHtml(product, item)}
-          <p class="price price--size_l buy__price" data-price></p>
+          <div class="buy__head">
+            <p class="price price--size_l buy__price" data-price></p>
+            <p class="buy__note" data-note></p>
+          </div>
           ${product.options ? optionsHtml(opts, item) : ''}
           <div class="buy__total" data-total-row><span class="buy__total-label">Итого</span><span class="price price--size_l" data-total></span></div>
           <div class="buy__actions" data-actions></div>
@@ -227,12 +227,11 @@
     // Всё, что зависит от выбранной высоты и опций, перерисовывается здесь.
     function paint() {
       const note = root.querySelector('[data-note]');
-      if (note) {
-        note.textContent = item.note || '';
-        const badge = root.querySelector('[data-badge]');
-        badge.textContent = item.badge || product.badge || '';
-        badge.hidden = !badge.textContent;
-      }
+      note.textContent = item.note || '';
+      note.hidden = !note.textContent;
+      const badge = root.querySelector('[data-badge]');
+      badge.textContent = item.badge || product.badge || '';
+      badge.hidden = !badge.textContent;
       root.querySelectorAll('[data-variant]').forEach((button) => {
         const active = button.dataset.variant === item.id;
         button.classList.toggle('pick__item--active', active);

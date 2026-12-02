@@ -159,21 +159,6 @@
   }
 }
 
-/* Согласие на обработку данных: ошибка выезжает под строкой, как у полей. */
-
-.consent__error {
-  color: var(--color-error);
-}
-
-.consent__text {
-  display: block;
-  padding-top: var(--space-xs);
-}
-
-.check--error + .consent__error {
-  grid-template-rows: 1fr;
-}
-
 .check__link {
   text-decoration: underline;
   text-underline-offset: 3px;

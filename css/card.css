@@ -13,6 +13,129 @@
   object-fit: cover;
 }
 
+/* Выбор высоты кнопками: на странице ёлки и в окне «Выбрать высоту» */
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.pick__label {
+  font-weight: 600;
+}
+
+.pick__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.pick__item {
+  min-height: 44px;
+  padding: 0 var(--space-m);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-s);
+  background: var(--color-surface);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.pick__item--active {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@media (hover: hover) {
+  .pick__item:not(.pick__item--active):hover {
+    border-color: var(--color-ink);
+  }
+}
+
+/* Окно «Выбрать высоту»: товар, высоты, опции; внизу итог и кнопка. */
+
+.pick-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.pick-sheet__product {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.pick-sheet__media {
+  flex-shrink: 0;
+  width: 64px;
+  aspect-ratio: 2 / 3;
+}
+
+.pick-sheet__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.pick-sheet__price {
+  font-weight: 600;
+}
+
+.pick-sheet__note {
+  font-size: var(--fs-small);
+}
+
+.pick-sheet__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.pick-sheet__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.pick-sheet__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+/* Ручка листа нужна только на телефоне, крестик только на компьютере. */
+.pick-sheet__handle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .pick-sheet__handle {
+    display: block;
+    flex-shrink: 0;
+    padding: var(--space-s) 0 var(--space-m);
+    touch-action: none;
+  }
+
+  .pick-sheet__handle::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto;
+    border-radius: 2px;
+    background: var(--color-line);
+  }
+
+  .pick-sheet__close {
+    display: none;
+  }
+}
+
 /* Карточка товара */
 
 .card {
@@ -25,6 +148,7 @@
 }
 
 .card__media {
+  position: relative;
   aspect-ratio: 3 / 4;
   margin-bottom: var(--space-m);
 }
@@ -40,9 +164,10 @@
   z-index: 1;
 }
 
+/* Метка в нижнем углу фото: вверху справа сердечко, рядом с ним длинная метка обрезалась на узкой карточке. */
 .card__badge {
   position: absolute;
-  top: var(--space-m);
+  bottom: var(--space-m);
   left: var(--space-m);
   z-index: 1;
   padding: 3px 8px 2px;
@@ -142,11 +267,6 @@
 
   .card__media {
     margin-bottom: var(--space-s);
-  }
-
-  .card__badge {
-    top: var(--space-s);
-    left: var(--space-s);
   }
 
   .card__bottom {
@@ -346,9 +466,9 @@
   }
 }
 
-/* Метка не заходит под сердечко: длинная («Выбор покупателей») в узкой карточке сокращается многоточием. */
+/* Очень узкая карточка: метка не вылезает за фото, а сокращается многоточием. */
 .card__badge {
-  max-width: calc(100% - 2 * var(--space-m) - 44px);
+  max-width: calc(100% - 2 * var(--space-m));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -361,6 +481,15 @@
 /* Телефон: название не длиннее двух строк и всегда в две строки, у дерева с высотами только цена «от»
    и кнопка на страницу товара. Так кнопки соседних карточек стоят на одной высоте. */
 @media (max-width: 768px) {
+  /* Карточка в ленте около 160 px: метка мельче и переносится на вторую строку, а не режется многоточием. */
+  .card__badge {
+    bottom: var(--space-s);
+    left: var(--space-s);
+    max-width: calc(100% - 2 * var(--space-s));
+    font-size: 13px;
+    white-space: normal;
+  }
+
   .card__title {
     display: -webkit-box;
     min-height: calc(2 * 1em);

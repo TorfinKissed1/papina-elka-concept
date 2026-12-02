@@ -459,12 +459,33 @@
 }
 
 @media (max-width: 768px) {
-  .dialog:not(.dialog--side):not(.dialog--menu) {
+  .dialog:not(.dialog--side):not(.dialog--menu):not(.dialog--sheet) {
     width: 100vw;
     height: 100dvh;
     max-height: none;
     margin: 0;
     border-radius: 0;
+  }
+
+  /* Лист снизу: выезжает от нижнего края, закрывается свайпом за ручку и нажатием мимо, крестика нет. */
+  .dialog--sheet {
+    width: 100vw;
+    max-height: 90dvh;
+    margin: auto 0 0;
+    border-radius: var(--radius-m) var(--radius-m) 0 0;
+  }
+
+  .dialog--sheet[open] {
+    animation: sheet-in 0.3s var(--ease-out);
+  }
+
+  .dialog--sheet.dialog--closing[open] {
+    animation: sheet-out 0.25s ease-in forwards;
+  }
+
+  .dialog--sheet .dialog__head {
+    padding-block: 0 var(--space-m);
+    border-bottom: 0;
   }
 }
 
