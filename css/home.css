@@ -15,17 +15,20 @@
   color: var(--color-paper);
 }
 
-/* Название: слова расходятся от центра, между ними встаёт ёлка и закрывает их края. */
+/* Название: слова расходятся от центра, ёлка встаёт в просвет между ними и букв не закрывает.
+   Две равные колонки держат просвет ровно по центру экрана, где стоит ёлка: при flex-центровке
+   он уезжал вправо, потому что «Папина» шире «Ёлки». */
 .hero__brand {
   position: absolute;
   top: 10%;
   right: 0;
   left: 0;
-  display: flex;
-  justify-content: center;
-  gap: calc(var(--tree-height) * 0.36);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(var(--tree-height) * 0.36);
   font-family: var(--font-display);
-  font-size: min(16vw, var(--hero-height) * 0.3);
+  /* Третье ограничение: «Папина» (ширина около 2,8 кегля) влезает в половину экрана без полпросвета. */
+  font-size: min(16vw, var(--hero-height) * 0.3, (50vw - var(--tree-height) * 0.18 - 24px) / 2.8);
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: 0.01em;
@@ -41,10 +44,12 @@
 
 .hero__brand-word--first {
   --word-from: -6%;
+  justify-self: end;
 }
 
 .hero__brand-word--last {
   --word-from: 6%;
+  justify-self: start;
 }
 
 .hero__stage {
@@ -199,6 +204,8 @@
 
   .hero__brand {
     top: 8%;
+    display: flex;
+    justify-content: center;
     gap: 0.22em;
     font-size: min(17vw, var(--hero-height) * 0.12);
   }
