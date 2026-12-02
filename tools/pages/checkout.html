@@ -36,6 +36,11 @@
                         <input class="field__input" name="address" type="text" data-rule="address" autocomplete="street-address">
                         <span class="field__error" aria-live="polite"><span class="field__error-text"></span></span>
                       </label>
+                      <label class="field checkout__km" data-km-field hidden>
+                        <span class="field__label">Сколько км от МКАД</span>
+                        <input class="field__input" name="km" type="text" inputmode="numeric" maxlength="3" value="10" data-rule="km" disabled>
+                        <span class="field__error" aria-live="polite"><span class="field__error-text"></span></span>
+                      </label>
                       <div class="field">
                         <span class="field__label" id="days-label">Дата</span>
                         <div class="checkout__days" role="radiogroup" aria-labelledby="days-label" data-days></div>

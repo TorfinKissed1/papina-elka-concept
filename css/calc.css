@@ -7,8 +7,19 @@
 }
 
 .calc__intro {
+  display: flex;
   flex: 1 1 320px;
+  flex-direction: column;
   min-width: 0;
+}
+
+/* Рисованная ёлка с линейкой заполняет низ колонки, чтобы колонка не стояла пустой рядом с расчётом. */
+.calc__art {
+  align-self: flex-start;
+  width: auto;
+  max-width: 100%;
+  height: 340px;
+  margin-top: var(--space-xl);
 }
 
 .calc__lead {
@@ -214,6 +225,10 @@
 @media (max-width: 768px) {
   .calc {
     gap: var(--space-l);
+  }
+
+  .calc__art {
+    display: none;
   }
 
   .calc__result {

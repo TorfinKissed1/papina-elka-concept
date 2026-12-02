@@ -169,7 +169,12 @@
       .join('; ');
   }
 
-  function optionSelectsHtml(opts) {
+  function optionMeta(optionId, choiceId, variant) {
+    const price = store.choicePrice(optionId, choiceId, variant);
+    return price ? `+${PB.money(price)}` : '';
+  }
+
+  function optionSelectsHtml(opts, variant) {
     return PB.OPTIONS.map((option) => `
       <div class="cart-item__option">
         <span class="cart-item__option-label">${option.label}</span>
@@ -178,7 +183,7 @@
           value: opts[option.id],
           modifier: 'select--field select--size_s',
           name: option.id,
-          options: option.choices.map((item) => ({ value: item.id, label: item.label, meta: item.price ? `+${PB.money(item.price)}` : '' })),
+          options: option.choices.map((item) => ({ value: item.id, label: item.label, meta: optionMeta(option.id, item.id, variant) })),
         })}
       </div>`).join('');
   }
@@ -197,7 +202,7 @@
       : '';
     const summary = optionsSummary(line.opts);
     const options = editable && line.opts
-      ? `<div class="cart-item__options">${optionSelectsHtml(line.opts)}</div>`
+      ? `<div class="cart-item__options">${optionSelectsHtml(line.opts, line.variant)}</div>`
       : (summary ? `<span class="cart-item__meta">${esc(summary)}</span>` : '');
     return `
       <li class="cart-item" data-key="${esc(line.key)}">
@@ -217,17 +222,11 @@
   }
 
   // deliveryId не передают в корзине-окне: способ доставки выбирают при оформлении.
-  function totalsHtml(deliveryId = null) {
-    const totals = store.totals(deliveryId);
-    const free = PB.DELIVERY[0];
-    let delivery = '';
-    if (deliveryId) {
-      delivery = `<div class="totals__row"><span>Доставка</span><span>${totals.delivery ? PB.money(totals.delivery) : 'Бесплатно'}</span></div>`;
-    } else if (totals.subtotal < free.freeFrom) {
-      delivery = `<p class="totals__hint">До бесплатной доставки по Москве ${PB.money(free.freeFrom - totals.subtotal)}</p>`;
-    } else {
-      delivery = '<p class="totals__hint">Доставка по Москве бесплатно</p>';
-    }
+  function totalsHtml(deliveryId = null, km = 0) {
+    const totals = store.totals(deliveryId, km);
+    const delivery = deliveryId
+      ? `<div class="totals__row"><span>Доставка</span><span>${totals.delivery ? PB.money(totals.delivery) : 'Бесплатно'}</span></div>`
+      : `<p class="totals__hint">Доставка по Москве ${PB.money(PB.DELIVERY[0].price)}, за МКАД +${PB.money(PB.DELIVERY[1].perKm)} за км</p>`;
     return `<div class="totals">
       <div class="totals__row"><span>Товары</span><span>${PB.money(totals.subtotal)}</span></div>
       ${delivery}
@@ -416,6 +415,45 @@
     });
   }
 
+  // Ленты листаются перетаскиванием мышью; пальцем они и так прокручиваются браузером.
+  // После перетаскивания клик по карточке гасится, иначе отпущенная мышь открыла бы товар.
+  function initRailDrag() {
+    const DRAG_START = 6;
+    let drag = null;
+
+    document.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      const rail = event.target.closest('.rail');
+      if (!rail || event.target.closest('button, input, textarea, [data-select]')) return;
+      drag = { rail, x: event.clientX, left: rail.scrollLeft, moved: false };
+    });
+    document.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < DRAG_START) return;
+      drag.moved = true;
+      drag.rail.classList.add('rail--dragging');
+      drag.rail.scrollLeft = drag.left - dx;
+    });
+    document.addEventListener('pointerup', () => {
+      if (!drag) return;
+      const { rail, moved } = drag;
+      drag = null;
+      rail.classList.remove('rail--dragging');
+      if (!moved) return;
+      const swallow = (click) => {
+        click.preventDefault();
+        click.stopPropagation();
+      };
+      rail.addEventListener('click', swallow, { capture: true, once: true });
+      // Клик приходит сразу за отпусканием; если мышь отпустили мимо ленты, его не будет вовсе.
+      setTimeout(() => rail.removeEventListener('click', swallow, { capture: true }), 0);
+    });
+    document.addEventListener('dragstart', (event) => {
+      if (event.target.closest('.rail')) event.preventDefault();
+    });
+  }
+
   // Шапка и навигация одинаковы на всех страницах (их копирует сборка), текущий пункт отмечаем здесь.
   function markTab() {
     const page = location.pathname.split('/').pop() || 'index.html';
@@ -474,11 +512,12 @@
     onScroll();
 
     reveal();
+    initRailDrag();
   }
 
   PB.ui = {
     esc, icon, plural, productImage, productUrl, variantPrice, variantSelectHtml, likeHtml, cardHtml, buyButtonHtml,
-    openDialog, closeDialog, mountDialog, dialogHead, cartListHtml, totalsHtml, optionsSummary, optionSelectsHtml,
+    openDialog, closeDialog, mountDialog, dialogHead, cartListHtml, totalsHtml, optionsSummary, optionSelectsHtml, optionMeta,
     addToCart, openRequest, toast, reveal, reduceMotion,
   };
 

@@ -12,9 +12,10 @@ window.PB = window.PB || {};
 
   // Опции дерева выбираются в карточке и корзине. Первый вариант каждой опции означает «не нужно».
   const OPTIONS = [
+    // Цена установки зависит от высоты дерева: до 2 м и от 2 до 3 м.
     { id: 'install', label: 'Установка', choices: [
       { id: 'none', label: 'Не требуется', price: 0 },
-      { id: 'stand', label: 'Установим в подставку', price: 1500 },
+      { id: 'stand', label: 'Установим в подставку', price: 1000, byHeight: [{ upTo: 200, price: 1000 }, { upTo: 300, price: 1800 }] },
     ] },
     { id: 'liquid', label: 'Жидкость для пихты', choices: [
       { id: 'none', label: 'Не требуется', price: 0 },
@@ -28,8 +29,8 @@ window.PB = window.PB || {};
   ];
 
   const DELIVERY = [
-    { id: 'moscow', label: 'Курьер по Москве', price: 1000, freeFrom: 15000, note: 'Бесплатно от 15 000 ₽' },
-    { id: 'region', label: 'Курьер по Подмосковью', price: 1900, note: 'До 30 км от МКАД' },
+    { id: 'moscow', label: 'Курьер по Москве', price: 1100, note: 'В пределах МКАД' },
+    { id: 'region', label: 'Курьер за МКАД', price: 1100, perKm: 42, note: '1 100 ₽ и 42 ₽ за каждый км от МКАД' },
     { id: 'pickup', label: 'Самовывоз', price: 0, note: 'Москва, ул. Бутлерова, д. 17' },
   ];
 
@@ -62,8 +63,16 @@ window.PB = window.PB || {};
     return option && option.choices.find((item) => item.id === choiceId);
   }
 
-  function optionsPrice(opts) {
-    return OPTIONS.reduce((sum, option) => sum + choice(option.id, opts[option.id]).price, 0);
+  // variant нужен для опций с ценой по высоте; без него берётся цена для дерева до 2 м.
+  function choicePrice(optionId, choiceId, variant) {
+    const item = choice(optionId, choiceId);
+    if (!item.byHeight || !variant) return item.price;
+    const step = item.byHeight.find((entry) => variant.max <= entry.upTo) || item.byHeight[item.byHeight.length - 1];
+    return step.price;
+  }
+
+  function optionsPrice(opts, variant) {
+    return OPTIONS.reduce((sum, option) => sum + choicePrice(option.id, opts[option.id], variant), 0);
   }
 
   // В хранилище браузера может лежать что угодно: старая версия, чужая правка, товар, которого уже нет.
@@ -183,7 +192,7 @@ window.PB = window.PB || {};
     return cart.map((line) => {
       const product = bySlug.get(line.slug);
       const item = variant(product, line.variant);
-      const extra = line.opts ? optionsPrice(line.opts) : 0;
+      const extra = line.opts ? optionsPrice(line.opts, item) : 0;
       return {
         key: lineKey(line.slug, line.variant, line.opts),
         product,
@@ -200,15 +209,16 @@ window.PB = window.PB || {};
     return cart.reduce((sum, line) => sum + line.qty, 0);
   }
 
-  function deliveryPrice(deliveryId, subtotal) {
+  // km: расстояние от МКАД, считается только у доставки с ценой за километр.
+  function deliveryPrice(deliveryId, km = 0) {
     const method = DELIVERY.find((item) => item.id === deliveryId);
     if (!method) return 0;
-    return method.freeFrom && subtotal >= method.freeFrom ? 0 : method.price;
+    return method.price + (method.perKm ? method.perKm * km : 0);
   }
 
-  function totals(deliveryId = null) {
+  function totals(deliveryId = null, km = 0) {
     const subtotal = lines().reduce((sum, line) => sum + line.sum, 0);
-    const delivery = deliveryId ? deliveryPrice(deliveryId, subtotal) : 0;
+    const delivery = deliveryId ? deliveryPrice(deliveryId, km) : 0;
     return { subtotal, delivery, total: subtotal + delivery };
   }
 
@@ -253,6 +263,7 @@ window.PB = window.PB || {};
     minPrice,
     noOptions,
     choice,
+    choicePrice,
     optionsPrice,
     add,
     setQty,

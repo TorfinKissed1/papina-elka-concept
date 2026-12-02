@@ -48,6 +48,7 @@
     // Почта необязательна: пустое поле проходит, заполненное проверяется.
     email: (value) => (!value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()) ? '' : 'Введите корректный email'),
     address: (value) => (value.trim().length >= 5 ? '' : 'Укажите адрес доставки'),
+    km: (value) => (/^\d{1,3}$/.test(value.trim()) && Number(value) >= 1 && Number(value) <= 150 ? '' : 'Укажите расстояние от МКАД в км'),
   };
 
   function checkField(input) {

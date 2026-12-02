@@ -388,3 +388,21 @@
     display: none;
   }
 }
+
+/* Лента тянется мышью: пока тянут, прилипание к карточкам выключено, иначе лента дёргается под курсором. */
+@media (hover: hover) {
+  .rail {
+    cursor: grab;
+  }
+}
+
+.rail--dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.rail--dragging a,
+.rail--dragging img {
+  pointer-events: none;
+}

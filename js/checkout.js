@@ -87,12 +87,17 @@
 
     const intervalSelect = () => form.querySelector('[data-name="interval"]');
     const deliveryId = () => form.elements.delivery.value;
+    const kmField = form.querySelector('[data-km-field]');
+    const PER_KM = 'region';
+    // Пока расстояние не введено или введено с ошибкой, считаем без километров: итог не прыгает на NaN.
+    const km = () => (deliveryId() === PER_KM && /^\d{1,3}$/.test(form.elements.km.value.trim()) ? Number(form.elements.km.value) : 0);
 
     function deliveryPrices() {
-      const subtotal = store.totals().subtotal;
       form.querySelectorAll('[name="delivery"]').forEach((input) => {
-        const price = store.deliveryPrice(input.value, subtotal);
-        input.closest('.choice').querySelector('[data-price]').innerHTML = price ? PB.money(price) : 'Бесплатно';
+        const method = PB.DELIVERY.find((item) => item.id === input.value);
+        const price = store.deliveryPrice(input.value, input.value === PER_KM ? km() : 0);
+        const text = price ? PB.money(price) : 'Бесплатно';
+        input.closest('.choice').querySelector('[data-price]').innerHTML = method.perKm && !km() ? `от&nbsp;${text}` : text;
       });
     }
 
@@ -102,9 +107,9 @@
       checkout.hidden = !hasItems;
       empty.hidden = hasItems;
       if (!hasItems) return;
-      const total = store.totals(deliveryId()).total;
+      const total = store.totals(deliveryId(), km()).total;
       deliveryPrices();
-      summary.innerHTML = `<div class="checkout__summary-content">${cartListHtml(false)}<div class="checkout__totals">${totalsHtml(deliveryId())}</div></div>`;
+      summary.innerHTML = `<div class="checkout__summary-content">${cartListHtml(false)}<div class="checkout__totals">${totalsHtml(deliveryId(), km())}</div></div>`;
       summarySum.innerHTML = PB.money(total);
       // Итог повторён на кнопке: на телефоне состав заказа к этому моменту уже ушёл вверх за экран.
       submit.innerHTML = `Оформить заказ на ${PB.money(total)}`;
@@ -117,6 +122,10 @@
       courier.inert = !needed;
       form.elements.address.disabled = !needed;
       if (!needed) form.elements.address.closest('.field').classList.remove('field--error');
+      const perKm = deliveryId() === PER_KM;
+      kmField.hidden = !perKm;
+      form.elements.km.disabled = !perKm;
+      if (!perKm) kmField.classList.remove('field--error');
     }
 
     function doneHtml(number) {
@@ -126,7 +135,7 @@
       const rows = deliveryId() === PICKUP
         ? [['Получение', `Самовывоз, ${method.note}, с&nbsp;8:00 до&nbsp;23:00`]]
         : [
-          ['Получение', `${method.label}, ${esc(form.elements.address.value.trim())}`],
+          ['Получение', `${method.label}${km() ? `, ${km()}&nbsp;км от МКАД` : ''}, ${esc(form.elements.address.value.trim())}`],
           ['Дата и время', `${day.full}, ${intervalSelect().dataset.value}`],
         ];
       rows.push(['Оплата', payment.title]);
@@ -151,6 +160,7 @@
       syncCourier();
       render();
     });
+    form.elements.km.addEventListener('input', render);
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();

@@ -98,7 +98,7 @@
     </div>`;
   }
 
-  function optionsHtml(opts) {
+  function optionsHtml(opts, item) {
     const selects = PB.OPTIONS.map((option) => `
       <div class="buy__option">
         <span class="buy__label">${esc(option.label)}</span>
@@ -107,7 +107,7 @@
           value: opts[option.id],
           modifier: 'select--field',
           name: option.id,
-          options: option.choices.map((choice) => ({ value: choice.id, label: choice.label, meta: choice.price ? `+${PB.money(choice.price)}` : '' })),
+          options: option.choices.map((choice) => ({ value: choice.id, label: choice.label, meta: PB.ui.optionMeta(option.id, choice.id, item) })),
         })}
       </div>`).join('');
     return `<div class="buy__options" data-options><p class="buy__subtitle">Дополнительные опции</p><div class="buy__selects">${selects}</div></div>`;
@@ -153,7 +153,7 @@
           ${offer}
           ${pickHtml(product, item)}
           <p class="price price--size_l buy__price" data-price></p>
-          ${product.options ? optionsHtml(opts) : ''}
+          ${product.options ? optionsHtml(opts, item) : ''}
           <div class="buy__total" data-total-row><span class="buy__total-label">Итого</span><span class="price price--size_l" data-total></span></div>
           <div class="buy__actions" data-actions></div>
           <a class="link buy__link" href="delivery.html">Условия доставки и оплаты</a>
@@ -245,7 +245,14 @@
       root.querySelector('[data-total-row]').hidden = item.request || !product.options;
       const optionsBlock = root.querySelector('[data-options]');
       if (optionsBlock) optionsBlock.hidden = item.request;
-      names.total.innerHTML = PB.money(item.price + store.optionsPrice(opts));
+      names.total.innerHTML = PB.money(item.price + store.optionsPrice(opts, item));
+      // Цена установки зависит от высоты: подписи в списках опций пересчитываются под выбранную высоту.
+      root.querySelectorAll('[data-options] [data-select]').forEach((select) => {
+        select.querySelectorAll('.select__option').forEach((row) => {
+          const meta = row.querySelector('.select__meta');
+          if (meta) meta.innerHTML = PB.ui.optionMeta(select.dataset.name, row.dataset.value, item);
+        });
+      });
       root.querySelector('[data-actions]').innerHTML = actionsHtml(item);
       details.querySelector('[data-specs]').innerHTML = specsHtml(product, item);
       seo.querySelector('[data-seo-title]').textContent = seoTitle(product, item);

@@ -16,25 +16,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Spectral:ital@0;1&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=4">
-  <link rel="stylesheet" href="css/chrome.css?v=4">
-  <link rel="stylesheet" href="css/shell.css?v=4">
-  <link rel="stylesheet" href="css/menu.css?v=4">
-  <link rel="stylesheet" href="css/card.css?v=4">
-  <link rel="stylesheet" href="css/blocks.css?v=4">
-  <link rel="stylesheet" href="css/calc.css?v=4">
-  <link rel="stylesheet" href="css/home.css?v=4">
-  <link rel="stylesheet" href="css/ny.css?v=4">
-  <script src="js/ny.js?v=4"></script>
-  <script defer src="js/products-data.js?v=4"></script>
-  <script defer src="js/store.js?v=4"></script>
-  <script defer src="js/select.js?v=4"></script>
-  <script defer src="js/ui.js?v=4"></script>
-  <script defer src="js/search.js?v=4"></script>
-  <script defer src="js/menu.js?v=4"></script>
-  <script defer src="js/forms.js?v=4"></script>
-  <script defer src="js/calc.js?v=4"></script>
-  <script defer src="js/home.js?v=4"></script>
+  <link rel="stylesheet" href="css/base.css?v=5">
+  <link rel="stylesheet" href="css/chrome.css?v=5">
+  <link rel="stylesheet" href="css/shell.css?v=5">
+  <link rel="stylesheet" href="css/menu.css?v=5">
+  <link rel="stylesheet" href="css/card.css?v=5">
+  <link rel="stylesheet" href="css/blocks.css?v=5">
+  <link rel="stylesheet" href="css/calc.css?v=5">
+  <link rel="stylesheet" href="css/home.css?v=5">
+  <link rel="stylesheet" href="css/ny.css?v=5">
+  <script src="js/ny.js?v=5"></script>
+  <script defer src="js/products-data.js?v=5"></script>
+  <script defer src="js/store.js?v=5"></script>
+  <script defer src="js/select.js?v=5"></script>
+  <script defer src="js/ui.js?v=5"></script>
+  <script defer src="js/search.js?v=5"></script>
+  <script defer src="js/menu.js?v=5"></script>
+  <script defer src="js/forms.js?v=5"></script>
+  <script defer src="js/calc.js?v=5"></script>
+  <script defer src="js/home.js?v=5"></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -175,11 +175,11 @@
         <div class="decor__content" data-reveal="1">
           <h2 class="title title--size_h2">Декор ёлки под&nbsp;ключ</h2>
           <p class="decor__lead">Украсим ёлку дома, в офисе или ресторане. Подберём стиль, привезём игрушки и нарядим.</p>
-          <ul class="decor__points">
-            <li>Стиль под ваш интерьер</li>
-            <li>Игрушки, ленты и гирлянды привезём сами</li>
-            <li>Ёлка и декор одним заказом</li>
-          </ul>
+          <ol class="decor__steps">
+            <li class="decor__step"><span class="decor__step-number">01</span><span>Подберём стиль под ваш интерьер</span></li>
+            <li class="decor__step"><span class="decor__step-number">02</span><span>Привезём игрушки, ленты и гирлянды</span></li>
+            <li class="decor__step"><span class="decor__step-number">03</span><span>Нарядим ёлку, вам останется включить огни</span></li>
+          </ol>
           <form class="decor__form" data-decor-form>
             <div class="decor__fields">
               <label class="field">
@@ -287,9 +287,10 @@
 
     <section class="section" id="height">
       <div class="container calc" data-calc>
-        <div class="calc__intro" data-reveal="0" data-ny-tree>
+        <div class="calc__intro" data-reveal="0">
           <h2 class="title title--size_h2">Какая высота нужна</h2>
           <p class="calc__lead">Укажите высоту потолка, и мы покажем подходящие деревья.</p>
+          <img class="calc__art" src="img/gen/calc-tree.webp" alt="" width="600" height="900" loading="lazy">
         </div>
         <div class="calc__body" data-reveal="1" data-calc-body></div>
       </div>
@@ -362,6 +363,56 @@
       </div>
     </section>
 
+    <section class="section section--surface" id="bloggers">
+      <div class="container bloggers">
+        <div class="bloggers__video" data-reveal="0">
+          <iframe class="bloggers__frame" src="https://www.instagram.com/reel/DgWmtqmxpj4/embed/" title="Рилс larangsovet про ёлку от Папиной ёлки" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
+        </div>
+        <div class="bloggers__content" data-reveal="1">
+          <h2 class="title title--size_h2">С нами работают блогеры</h2>
+          <div class="bloggers__person">
+            <p class="bloggers__name">larangsovet</p>
+            <p class="bloggers__meta">2 млн подписчиков в Instagram</p>
+          </div>
+          <p class="bloggers__text">Привезли ёлку семье блогера. Как это было, смотрите в рилсе.</p>
+          <a class="button button--ghost bloggers__button" href="https://www.instagram.com/reel/DgWmtqmxpj4/" target="_blank" rel="noopener">Смотреть в Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="title title--size_h2" data-reveal="0">Отзывы</h2>
+          <div class="section__tools">
+            <div class="arrows">
+              <button class="icon-button arrows__button" type="button" data-scroll="-1" data-scroll-target="[data-reviews]" aria-label="Назад">
+                <svg class="icon" aria-hidden="true"><use href="#arrow-left"></use></svg>
+              </button>
+              <button class="icon-button arrows__button" type="button" data-scroll="1" data-scroll-target="[data-reviews]" aria-label="Вперёд">
+                <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="rail reviews" data-reviews data-reveal="1">
+          <blockquote class="rail__item review review--quote">
+            <p class="review__text">Вера, добрый вечер. Вчера привезли ёлку - очень пушистая и красивая</p>
+            <footer class="review__author">Отзыв в Telegram</footer>
+          </blockquote>
+          <figure class="rail__item review">
+            <img class="review__image" src="img/reviews/review-cats.webp" alt="Отзыв в переписке: ёлка в комнате с огоньками, «Она очень красивая, даже мои коты на неё не покушаются»" width="900" height="1240" loading="lazy">
+          </figure>
+          <figure class="rail__item review">
+            <img class="review__image" src="img/reviews/review-fluffy.webp" alt="Отзыв в переписке: пушистая ёлка в подставке, «Шикарная, очень пушистая»" width="900" height="1240" loading="lazy">
+          </figure>
+          <figure class="rail__item review">
+            <img class="review__image" src="img/reviews/review-kid.webp" alt="Отзыв в переписке: Дед Мороз и ребёнок у ёлки, «Ну красивая ужас»" width="900" height="1240" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--surface" id="faq">
       <div class="container faq">
         <div class="faq__intro" data-reveal="0">
@@ -376,7 +427,11 @@
           </details>
           <details class="faq__item">
             <summary class="faq__question">Сколько стоит доставка?<svg class="icon faq__icon" aria-hidden="true"><use href="#plus"></use></svg></summary>
-            <p class="faq__answer">По Москве 1 000 ₽, при заказе от 15 000 ₽ бесплатно. По Подмосковью до 30 км от МКАД 1 900 ₽. Самовывоз с ул. Бутлерова, 17 бесплатно.</p>
+            <p class="faq__answer">По Москве в пределах МКАД 1 100 ₽. За МКАД 1 100 ₽ и 42 ₽ за каждый километр. Самовывоз с ул. Бутлерова, 17 бесплатно.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Сколько стоит установка?<svg class="icon faq__icon" aria-hidden="true"><use href="#plus"></use></svg></summary>
+            <p class="faq__answer">Ёлку до 2 м установим за 1 000 ₽, от 2 до 3 м за 1 800 ₽. Установку можно выбрать в карточке ёлки или в корзине.</p>
           </details>
           <details class="faq__item">
             <summary class="faq__question">Как оплатить?<svg class="icon faq__icon" aria-hidden="true"><use href="#plus"></use></svg></summary>
