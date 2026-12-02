@@ -62,9 +62,7 @@
     const item = store.variant(product, variantId) || store.defaultVariant(product);
     const badge = badgeText(product, item);
     const isTree = product.kind === 'tree';
-    const choose = isTree && product.variants.length > 1
-      ? variantSelectHtml(product, item, 'card__select')
-      : `<p class="card__single">${esc(item.label)}</p>`;
+    const choose = isTree && product.variants.length > 1 ? variantSelectHtml(product, item, 'card__select') : '';
     const note = isTree ? `<p class="card__note" data-card-note>${esc(item.note || '')}</p>` : '';
     // На телефоне у дерева с несколькими высотами вместо списка цена «от» и переход на страницу товара:
     // список и примечание разной длины сдвигали кнопки соседних карточек.

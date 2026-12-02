@@ -69,7 +69,7 @@
 
 .card__text {
   display: -webkit-box;
-  margin-bottom: 6px;
+  margin-bottom: 0;
   overflow: hidden;
   font-size: var(--fs-small);
   -webkit-box-orient: vertical;
@@ -81,9 +81,9 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
+  gap: var(--space-s);
   margin-top: auto;
-  padding-top: var(--space-m);
+  padding-top: var(--space-s);
 }
 
 .card__select {
@@ -100,14 +100,6 @@
   color: var(--color-muted);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-.card__single {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--fs-small);
-  color: var(--color-muted);
 }
 
 .card__buy {
@@ -392,8 +384,7 @@
   }
 
   /* Примечание и строка «1 шт.» есть не у всех карточек ряда: на телефоне их нет ни у кого. */
-  .card__note,
-  .card__single {
+  .card__note {
     display: none;
   }
 }

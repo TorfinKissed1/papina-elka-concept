@@ -92,35 +92,6 @@
   pointer-events: none;
 }
 
-/* Тонкая гирлянда висит над заголовком в отступе секции и текст не закрывает. */
-.theme-ny .ny-garlanded {
-  position: relative;
-  width: fit-content;
-  min-width: 220px;
-}
-
-.theme-ny .ny-garlanded::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 10px);
-  left: 0;
-  height: 34px;
-  background: url("../img/gen/garland.webp") repeat-x left center / auto 100%;
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  .theme-ny .ny-garlanded {
-    min-width: 160px;
-  }
-
-  .theme-ny .ny-garlanded::before {
-    bottom: calc(100% + 6px);
-    height: 26px;
-  }
-}
-
 /* Маленькая ёлочка в кадке рядом с заголовком. */
 .ny-tree {
   display: none;
@@ -162,10 +133,5 @@
 
   .theme-ny .ny-tree {
     height: 84px;
-  }
-
-  /* Шапка каталога на телефоне сжата в одну строку: ёлочке там места нет. */
-  .theme-ny .catalog__head .ny-tree {
-    display: none;
   }
 }

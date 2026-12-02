@@ -1,4 +1,4 @@
-/* Новогоднее оформление: гирлянды над заголовками и полосами, ёлочка, ветки на первом экране, редкий снег. Включено всегда,
+/* Новогоднее оформление: гирлянды полосами, ёлочка, ветки на первом экране, редкий снег. Включено всегда,
    ?ny=0 выключает до конца сеанса (для снимков и проверки без украшений).
    Подключается в <head> без defer: класс на <html> ставится до первой отрисовки, без мигания. */
 (function () {
@@ -26,12 +26,10 @@
   document.documentElement.classList.add('theme-ny');
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const GARLANDED = '.section__head > .title--size_h2, .title--size_h1:not(.catalog__title)';
   const TREE = '<img class="ny-tree" src="img/gen/deco-tree.webp" alt="" width="361" height="591" loading="lazy">';
 
-  // Тонкая гирлянда над заголовками секций, ёлочка в местах с data-ny-tree.
+  // Ёлочка в местах с data-ny-tree.
   function decorate() {
-    document.querySelectorAll(GARLANDED).forEach((node) => node.classList.add('ny-garlanded'));
     document.querySelectorAll('[data-ny-tree]').forEach((host) => host.insertAdjacentHTML('beforeend', TREE));
   }
 
