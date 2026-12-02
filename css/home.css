@@ -1,0 +1,792 @@
+/* Первый экран. Слои от дальнего к ближнему: зелёная стена, огромное название, ёлка между словами,
+   сугроб, тексты и кнопки. Низ сугроба того же цвета, что страница: экран перетекает в секцию без шва.
+   Стену потом заменит видео: оно встанет первым слоем, остальные слои не меняются. */
+
+.hero {
+  --hero-height: min(100svh - (var(--header-height) + var(--header-search-height, 0px)) - 34px, 900px);
+  --tree-height: calc(var(--hero-height) * 0.66);
+  --stage-bottom: calc(var(--hero-height) * 0.28);
+  --snow-height: calc(var(--hero-height) * 0.44);
+  position: relative;
+  height: var(--hero-height);
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--color-wood-dark) url("../img/gen/hero-wall.webp") center / cover;
+  color: var(--color-paper);
+}
+
+/* Название: слова расходятся от центра, между ними встаёт ёлка и закрывает их края. */
+.hero__brand {
+  position: absolute;
+  top: 10%;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--tree-height) * 0.36);
+  font-family: var(--font-display);
+  font-size: min(16vw, var(--hero-height) * 0.3);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  transform: translate3d(calc(var(--hero-mx, 0) * -10px), calc(var(--hero-shift, 0) * 0.1px), 0);
+}
+
+.hero__brand-word {
+  animation: hero-word 1.3s var(--ease-out) both;
+}
+
+.hero__brand-word--first {
+  --word-from: -6%;
+}
+
+.hero__brand-word--last {
+  --word-from: 6%;
+}
+
+.hero__stage {
+  position: absolute;
+  bottom: var(--stage-bottom);
+  left: 50%;
+  height: var(--tree-height);
+  aspect-ratio: 943 / 1512;
+  pointer-events: none;
+  transform: translate3d(calc(-50% + var(--hero-mx, 0) * 14px), calc(var(--hero-my, 0) * 6px + var(--hero-shift, 0) * 0.05px), 0);
+  animation: hero-stage 1.3s var(--ease-out) 0.25s both;
+}
+
+.hero__tree {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.hero__snow {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  max-width: none;
+  height: var(--snow-height);
+  object-fit: cover;
+  object-position: 50% 0;
+  pointer-events: none;
+  transform: translate3d(calc(var(--hero-mx, 0) * -18px), 0, 0);
+}
+
+/* Нижний край сугроба сводится в цвет страницы, иначе на стыке с секцией остаётся полоса. */
+.hero__fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(var(--snow-height) * 0.75);
+  background: linear-gradient(to bottom, transparent, var(--color-paper) 62%);
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding-block: var(--space-xl);
+}
+
+.hero__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-l);
+  color: var(--color-ink);
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  max-width: 560px;
+  animation: hero-fade-up 0.9s var(--ease-out) 0.55s both;
+}
+
+.hero__title {
+  font-size: clamp(34px, 3.4vw, 54px);
+  line-height: 0.95;
+}
+
+.hero__lead {
+  max-width: 30em;
+  font-size: 17px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin-top: var(--space-s);
+}
+
+.hero__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+  text-align: right;
+  animation: hero-fade-up 0.9s var(--ease-out) 0.7s both;
+}
+
+.hero__name {
+  font-size: clamp(34px, 3.4vw, 54px);
+  line-height: 0.95;
+  transition: color var(--transition);
+}
+
+.hero__buy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  margin-top: var(--space-s);
+}
+
+@media (hover: hover) {
+  .hero__name:hover {
+    color: var(--color-wood);
+  }
+}
+
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translateX(var(--word-from));
+  }
+}
+
+@keyframes hero-stage {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero__caption {
+    display: none;
+  }
+}
+
+/* Телефон: название в одну строку над ёлкой, заголовок и кнопки на сугробе. */
+@media (max-width: 768px) {
+  .hero {
+    --hero-height: clamp(560px, 100svh - (var(--header-height) + var(--header-search-height, 0px)) - 34px - var(--tabbar-height, 0px), 760px);
+    --tree-height: calc(var(--hero-height) * 0.46);
+    --stage-bottom: calc(var(--hero-height) * 0.34);
+    --snow-height: calc(var(--hero-height) * 0.5);
+    min-height: 0;
+  }
+
+  .hero__brand {
+    top: 8%;
+    gap: 0.22em;
+    font-size: min(17vw, var(--hero-height) * 0.12);
+  }
+
+  .hero__snow {
+    left: -60%;
+    width: 220%;
+  }
+
+  .hero__content {
+    padding-block: var(--space-m);
+  }
+
+  .hero__intro {
+    gap: var(--space-s);
+    max-width: none;
+  }
+
+  .hero__title {
+    font-size: 30px;
+  }
+
+  .hero__lead {
+    font-size: var(--fs-small);
+  }
+
+  .hero__actions {
+    flex-wrap: nowrap;
+    gap: var(--space-s);
+    width: 100%;
+  }
+
+  .hero__button {
+    flex: 1 1 0;
+    padding: 0 var(--space-s);
+    font-size: var(--fs-small);
+  }
+}
+
+@media (max-width: 340px) {
+  .hero__actions {
+    flex-direction: column;
+  }
+}
+
+/* Лента названий под первым экраном */
+
+.notes-line {
+  overflow: hidden;
+  padding-block: var(--space-l);
+}
+
+.notes-line__track {
+  display: flex;
+  width: max-content;
+}
+
+/* Едут две одинаковые половинки, каждая своим слоем на свою ширину. Один слой на всю ленту выходил
+   шириной в тысячи пикселей: браузер дорисовывал его кусками, и на ходу часть ленты пропадала. */
+.notes-line__group {
+  display: flex;
+  flex-shrink: 0;
+  backface-visibility: hidden;
+  will-change: transform;
+  animation: notes-run 70s linear infinite;
+}
+
+@keyframes notes-run {
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.notes-line__word {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 128px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-line);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.notes-line__word::after {
+  content: "";
+  width: 0.14em;
+  height: 0.14em;
+  margin-inline: 0.35em;
+  border-radius: 50%;
+  background: var(--color-wood);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes-line__group {
+    animation: none;
+  }
+}
+
+/* Привезём, установим, праздник дома */
+
+.offer__head {
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.offer__lead {
+  max-width: 26em;
+  color: var(--color-muted);
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-l);
+}
+
+.offer__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.offer__media {
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--space-s);
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--color-tile);
+}
+
+.offer__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.offer__number {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-wood);
+}
+
+.offer__text {
+  max-width: 28em;
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+/* На телефоне три шага лентой: две карточки и край третьей, вся секция в один экран. */
+@media (max-width: 768px) {
+  .offer {
+    display: flex;
+    gap: var(--space-m);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .offer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .offer__item {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}
+
+/* Калькулятор высоты */
+
+.calc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xl) var(--space-2xl);
+}
+
+.calc__intro {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.calc__lead {
+  max-width: 24em;
+  margin-top: var(--space-m);
+  color: var(--color-muted);
+}
+
+.calc__body {
+  display: flex;
+  flex: 2 1 560px;
+  flex-direction: column;
+  gap: var(--space-l);
+  min-width: 0;
+}
+
+.calc__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-l);
+}
+
+.calc__field {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: var(--space-s);
+  min-width: 0;
+}
+
+.calc__label {
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.calc__ceiling {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.calc__range {
+  --fill: 35%;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.calc__range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--color-wood) var(--fill), var(--color-line) var(--fill));
+}
+
+.calc__range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--color-wood) var(--fill), var(--color-line) var(--fill));
+}
+
+.calc__range::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border: 2px solid var(--color-paper);
+  border-radius: 50%;
+  background: var(--color-wood);
+  appearance: none;
+}
+
+.calc__range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-paper);
+  border-radius: 50%;
+  background: var(--color-wood);
+}
+
+.calc__range:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.calc__number {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 44px;
+  padding: 0 var(--space-m);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-s);
+  background: var(--color-surface);
+  transition: border-color var(--transition);
+}
+
+.calc__number:focus-within {
+  border-color: var(--color-ink);
+}
+
+.calc__input {
+  width: 3.2em;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-align: right;
+  outline: none;
+  appearance: textfield;
+}
+
+.calc__input::-webkit-inner-spin-button,
+.calc__input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.calc__unit {
+  color: var(--color-muted);
+}
+
+.calc__output {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.calc__result {
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--color-wood-dark);
+  color: var(--color-paper);
+}
+
+.calc__verdict {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.calc__verdict-label {
+  opacity: 0.7;
+}
+
+.calc__explain {
+  margin-top: var(--space-s);
+  font-size: var(--fs-small);
+  opacity: 0.85;
+}
+
+.calc__trees {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s) var(--space-l);
+}
+
+.calc__tree {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-s) 0;
+  border-bottom: 1px solid var(--color-line);
+  transition: color var(--transition);
+}
+
+.calc__thumb {
+  flex-shrink: 0;
+  width: 44px;
+  height: 58px;
+}
+
+.calc__tree-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.calc__tree-name {
+  font-weight: 500;
+}
+
+.calc__tree-meta {
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+}
+
+.calc__tree-price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .calc__tree:hover {
+    color: var(--color-wood);
+  }
+}
+
+@media (max-width: 768px) {
+  .calc {
+    gap: var(--space-l);
+  }
+
+  .calc__result {
+    padding: var(--space-m);
+  }
+
+  .calc__trees {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .calc__thumb {
+    width: 36px;
+    height: 46px;
+  }
+}
+
+/* Какую ёлку выбрать */
+
+.guide {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-l);
+}
+
+.guide__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-l);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  transition: border-color var(--transition);
+}
+
+.guide__title {
+  transition: color var(--transition);
+}
+
+.guide__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+}
+
+.guide__facts li {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.guide__facts li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.55em;
+  border-radius: 50%;
+  background: var(--color-wood);
+}
+
+.guide__price {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .guide__item:hover {
+    border-color: var(--color-ink);
+  }
+
+  .guide__item:hover .guide__title {
+    color: var(--color-wood);
+  }
+}
+
+@media (max-width: 1024px) {
+  .guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .guide {
+    gap: var(--space-s);
+  }
+
+  .guide__item {
+    gap: var(--space-s);
+    padding: var(--space-m);
+  }
+
+  .guide__facts {
+    gap: var(--space-xs);
+    font-size: var(--fs-caption);
+  }
+}
+
+/* Вопросы */
+
+.faq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xl) var(--space-2xl);
+}
+
+.faq__intro {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+}
+
+.faq__lead {
+  max-width: 22em;
+  color: var(--color-muted);
+}
+
+.faq__list {
+  flex: 2 1 520px;
+  min-width: 0;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: 64px;
+  font-size: 18px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.faq__icon {
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.faq__item[open]:not(.faq__item--closing) .faq__icon {
+  transform: rotate(45deg);
+}
+
+.faq__answer {
+  max-width: 44em;
+  padding-bottom: var(--space-l);
+  color: var(--color-muted);
+}
+
+.faq__item[open] .faq__answer {
+  animation: faq-in 0.3s var(--ease-out);
+}
+
+.faq__item--closing .faq__answer {
+  animation: faq-out 0.2s ease-in forwards;
+}
+
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes faq-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (hover: hover) {
+  .faq__question:hover {
+    color: var(--color-wood);
+  }
+}
+
+@media (max-width: 768px) {
+  .faq__question {
+    min-height: 56px;
+    font-size: var(--fs-body);
+  }
+}

@@ -1,0 +1,477 @@
+/* Общий интерфейс всех страниц: карточка товара, окна, корзина, счётчики в шапке. */
+(function (PB) {
+  const store = PB.store;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Тексты товаров приходят из данных магазина, в разметку они попадают только через esc().
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+  }
+
+  function icon(name, modifier = '') {
+    return `<svg class="icon ${modifier}" aria-hidden="true"><use href="#${name}"></use></svg>`;
+  }
+
+  function plural(count, one, few, many) {
+    const tail = count % 100;
+    if (tail >= 11 && tail <= 14) return many;
+    return [many, one, few, few, few][count % 10] || many;
+  }
+
+  function productImage(product) {
+    return `img/gen/${product.image}`;
+  }
+
+  function productUrl(product, variantId = '') {
+    const tail = variantId ? `&v=${encodeURIComponent(variantId)}` : '';
+    return `product.html?a=${encodeURIComponent(product.slug)}${tail}`;
+  }
+
+  function variantPrice(item) {
+    return item.request ? `от&nbsp;${PB.money(item.price)}` : PB.money(item.price);
+  }
+
+  function variantSelectHtml(product, current, modifier = '') {
+    return PB.select.html({
+      title: `Выберите ${product.variantLabel === 'Откуда' ? 'питомник' : 'высоту'}`,
+      value: current.id,
+      modifier: `select--field ${modifier}`,
+      name: 'variant',
+      options: product.variants.map((item) => ({ value: item.id, label: item.label, meta: variantPrice(item) })),
+    });
+  }
+
+  function likeHtml(product, modifier = '') {
+    const active = store.isFav(product.slug);
+    return `<button class="like ${modifier}${active ? ' like--active' : ''}" type="button" data-like="${esc(product.slug)}"
+      aria-label="В избранное" aria-pressed="${active}">${icon('heart', 'like__icon')}</button>`;
+  }
+
+  // Метка варианта (например «Осталось мало») важнее общей метки товара: она про выбранную высоту.
+  function badgeText(product, item) {
+    return item.badge || product.badge || '';
+  }
+
+  function buyButtonHtml(item) {
+    return item.request
+      ? '<button class="button button--ghost button--wide" type="button" data-request>Оставить заявку</button>'
+      : '<button class="button button--wide" type="button" data-add>В корзину</button>';
+  }
+
+  function cardHtml(product, variantId = '') {
+    const item = store.variant(product, variantId) || store.defaultVariant(product);
+    const badge = badgeText(product, item);
+    const isTree = product.kind === 'tree';
+    const choose = isTree && product.variants.length > 1
+      ? variantSelectHtml(product, item, 'card__select')
+      : `<p class="card__single">${esc(item.label)}</p>`;
+    const note = isTree ? `<p class="card__note" data-card-note>${esc(item.note || '')}</p>` : '';
+    return `
+      <article class="card${isTree ? '' : ' card--extra'}" data-card="${esc(product.slug)}" data-variant="${esc(item.id)}">
+        <span class="tile card__media">
+          <img class="tile__image card__image" src="${productImage(product)}" alt="${esc(product.title)}" width="1024" height="1536" loading="lazy">
+        </span>
+        <span class="card__badge" data-card-badge${badge ? '' : ' hidden'}>${esc(badge)}</span>
+        ${likeHtml(product, 'card__like')}
+        <h3 class="title title--size_h3 card__title"><a class="card__link" href="${productUrl(product)}">${esc(product.title)}</a></h3>
+        <p class="card__text">${esc(product.short)}</p>
+        <div class="card__bottom">
+          ${choose}
+          ${note}
+          <div class="card__buy">
+            <span class="price card__price" data-price>${variantPrice(item)}</span>
+            <span data-buy>${buyButtonHtml(item)}</span>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function updateCard(card, product, item) {
+    card.dataset.variant = item.id;
+    card.querySelector('[data-price]').innerHTML = variantPrice(item);
+    card.querySelector('[data-buy]').innerHTML = buyButtonHtml(item);
+    const note = card.querySelector('[data-card-note]');
+    if (note) note.textContent = item.note || '';
+    const badge = card.querySelector('[data-card-badge]');
+    const text = badgeText(product, item);
+    badge.textContent = text;
+    badge.hidden = !text;
+    card.querySelector('.card__link').href = productUrl(product, item.id);
+  }
+
+  /* Окна */
+
+  // Окно открыли, пока оно закрывалось: снятый класс отменяет закрытие в closeDialog.
+  function openDialog(dialog) {
+    dialog.classList.remove('dialog--closing');
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function closeDialog(dialog) {
+    if (!dialog.open || dialog.classList.contains('dialog--closing')) return;
+    if (reduceMotion.matches) return dialog.close(); // без анимации animationend не придёт
+    dialog.classList.add('dialog--closing');
+    const onEnd = (event) => {
+      // animationend всплывает от вложенных элементов и приходит от ::backdrop: ждём только само окно.
+      if (event.target !== dialog || event.pseudoElement) return;
+      dialog.removeEventListener('animationend', onEnd);
+      if (!dialog.classList.contains('dialog--closing')) return;
+      dialog.classList.remove('dialog--closing');
+      dialog.close();
+    };
+    dialog.addEventListener('animationend', onEnd);
+  }
+
+  function openedDialog() {
+    return document.querySelector('dialog[open]:not(.dialog--closing)');
+  }
+
+  function mountDialog(html) {
+    document.body.insertAdjacentHTML('beforeend', html);
+    const dialog = document.body.lastElementChild;
+    // Выделение текста в поле, отпущенное за краем окна, тоже даёт click по фону: закрываем,
+    // только если и нажатие началось на фоне.
+    let pressedBackdrop = false;
+    dialog.addEventListener('pointerdown', (event) => { pressedBackdrop = event.target === dialog; });
+    dialog.addEventListener('click', (event) => {
+      if ((event.target === dialog && pressedBackdrop) || event.target.closest('[data-close]')) closeDialog(dialog);
+    });
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeDialog(dialog);
+    });
+    return dialog;
+  }
+
+  function dialogHead(title, id) {
+    return `<div class="dialog__head">
+      <h2 class="title title--size_h3" id="${id}">${title}</h2>
+      <button class="icon-button" type="button" data-close aria-label="Закрыть">${icon('close')}</button>
+    </div>`;
+  }
+
+  /* Корзина */
+
+  function optionsSummary(opts) {
+    if (!opts) return '';
+    return PB.OPTIONS
+      .filter((option) => opts[option.id] !== option.choices[0].id)
+      .map((option) => `${option.label}: ${store.choice(option.id, opts[option.id]).label.toLowerCase()}`)
+      .join(', ');
+  }
+
+  function optionSelectsHtml(opts) {
+    return PB.OPTIONS.map((option) => `
+      <div class="cart-item__option">
+        <span class="cart-item__option-label">${option.label}</span>
+        ${PB.select.html({
+          title: option.label,
+          value: opts[option.id],
+          modifier: 'select--field select--size_s',
+          name: option.id,
+          options: option.choices.map((item) => ({ value: item.id, label: item.label, meta: item.price ? `+${PB.money(item.price)}` : '' })),
+        })}
+      </div>`).join('');
+  }
+
+  // editable: корзина-окно, где меняются количество и опции; без него строка только для чтения (оформление).
+  function cartItemHtml(line, editable) {
+    const controls = editable
+      ? `<span class="stepper">
+          <button class="stepper__button" type="button" data-qty="-1" aria-label="Меньше">${icon('minus', 'icon--size_s')}</button>
+          <span class="stepper__value">${line.qty}</span>
+          <button class="stepper__button" type="button" data-qty="1" aria-label="Больше">${icon('plus', 'icon--size_s')}</button>
+        </span>`
+      : `<span class="cart-item__meta">${line.qty}&nbsp;шт.</span>`;
+    const remove = editable
+      ? `<button class="icon-button cart-item__remove" type="button" data-remove aria-label="Удалить">${icon('close', 'icon--size_s')}</button>`
+      : '';
+    const summary = optionsSummary(line.opts);
+    const options = editable && line.opts
+      ? `<div class="cart-item__options">${optionSelectsHtml(line.opts)}</div>`
+      : (summary ? `<span class="cart-item__meta">${esc(summary)}</span>` : '');
+    return `
+      <li class="cart-item" data-key="${esc(line.key)}">
+        <span class="tile cart-item__media"><img class="tile__image" src="${productImage(line.product)}" alt="" width="76" height="114"></span>
+        <div class="cart-item__info">
+          <a class="cart-item__title" href="${productUrl(line.product, line.variant.id)}">${esc(line.product.title)}</a>
+          <span class="cart-item__meta">${esc(line.variant.label)}</span>
+          ${options}
+          <div class="cart-item__row">${controls}<span class="cart-item__price">${PB.money(line.sum)}</span></div>
+        </div>
+        ${remove}
+      </li>`;
+  }
+
+  function cartListHtml(editable) {
+    return `<ul class="cart__list">${store.lines().map((line) => cartItemHtml(line, editable)).join('')}</ul>`;
+  }
+
+  // deliveryId не передают в корзине-окне: способ доставки выбирают при оформлении.
+  function totalsHtml(deliveryId = null) {
+    const totals = store.totals(deliveryId);
+    const free = PB.DELIVERY[0];
+    let delivery = '';
+    if (deliveryId) {
+      delivery = `<div class="totals__row"><span>Доставка</span><span>${totals.delivery ? PB.money(totals.delivery) : 'Бесплатно'}</span></div>`;
+    } else if (totals.subtotal < free.freeFrom) {
+      delivery = `<p class="totals__hint">До бесплатной доставки по Москве ${PB.money(free.freeFrom - totals.subtotal)}</p>`;
+    } else {
+      delivery = '<p class="totals__hint">Доставка по Москве бесплатно</p>';
+    }
+    return `<div class="totals">
+      <div class="totals__row"><span>Товары</span><span>${PB.money(totals.subtotal)}</span></div>
+      ${delivery}
+      <div class="totals__row totals__row--total"><span>Итого</span><span>${PB.money(totals.total)}</span></div>
+    </div>`;
+  }
+
+  function renderCart(dialog) {
+    const body = dialog.querySelector('[data-cart-body]');
+    const foot = dialog.querySelector('[data-cart-foot]');
+    const empty = store.count() === 0;
+    foot.hidden = empty;
+    if (empty) {
+      body.innerHTML = `<div class="cart__empty"><p>В корзине пока ничего нет</p>
+        <a class="button" href="catalog.html">Выбрать ёлку</a></div>`;
+      return;
+    }
+    body.innerHTML = cartListHtml(true);
+    foot.innerHTML = `${totalsHtml()}<a class="button button--wide" href="checkout.html">Оформить заказ</a>`;
+  }
+
+  function handleCartClick(event) {
+    const item = event.target.closest('.cart-item');
+    if (!item) return;
+    const key = item.dataset.key;
+    const step = event.target.closest('[data-qty]');
+    if (step) {
+      const line = store.lines().find((entry) => entry.key === key);
+      store.setQty(key, line.qty + Number(step.dataset.qty));
+    } else if (event.target.closest('[data-remove]')) {
+      store.remove(key);
+    }
+  }
+
+  /* Счётчики, сообщения, полёт товара в корзину */
+
+  function updateCounters() {
+    const values = { '[data-cart-count]': store.count(), '[data-fav-count]': store.favCount() };
+    Object.entries(values).forEach(([selector, value]) => {
+      document.querySelectorAll(selector).forEach((badge) => {
+        if (badge.textContent !== String(value)) {
+          badge.classList.remove('icon-button__count--bump');
+          void badge.offsetWidth; // перезапуск анимации счётчика
+          badge.classList.add('icon-button__count--bump');
+        }
+        badge.textContent = value;
+        badge.hidden = value === 0;
+      });
+    });
+  }
+
+  let toastTimer;
+
+  function hideToast(node) {
+    if (node.classList.contains('toast--closing')) return;
+    if (reduceMotion.matches) return node.remove();
+    node.classList.add('toast--closing');
+    node.addEventListener('animationend', () => node.remove(), { once: true });
+  }
+
+  // Открытое окно лежит в верхнем слое: сообщение и летящее фото кладём внутрь него, иначе их не видно.
+  function topLayer() {
+    return openedDialog() || document.body;
+  }
+
+  function toast(text, action) {
+    document.querySelectorAll('.toast').forEach(hideToast);
+    clearTimeout(toastTimer);
+    const button = action ? `<button class="button button--light button--size_s toast__action" type="button">${action.label}</button>` : '';
+    const layer = topLayer();
+    layer.insertAdjacentHTML('beforeend', `<div class="toast" role="status"><span>${text}</span>${button}</div>`);
+    const node = layer.lastElementChild;
+    node.querySelector('.toast__action')?.addEventListener('click', () => {
+      hideToast(node);
+      action.run();
+    });
+    toastTimer = setTimeout(() => hideToast(node), 4500);
+  }
+
+  function flyToCart(image) {
+    const target = document.querySelector('[data-open="cart"]');
+    if (!image || !target || reduceMotion.matches) return;
+    const from = image.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    const flyer = image.cloneNode();
+    flyer.className = 'flyer';
+    flyer.removeAttribute('style');
+    Object.assign(flyer.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` });
+    topLayer().append(flyer);
+    requestAnimationFrame(() => {
+      const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+      const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+      flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.08)`;
+      flyer.style.opacity = '0.2';
+    });
+    flyer.addEventListener('transitionend', () => flyer.remove(), { once: true });
+    setTimeout(() => flyer.remove(), 1000); // transitionend не приходит, если вкладку свернули
+  }
+
+  const doneTimers = new WeakMap();
+
+  function markDone(button) {
+    // Исходную подпись запоминаем один раз: второй быстрый клик иначе запомнил бы «Добавлено».
+    button.dataset.label ??= button.textContent;
+    clearTimeout(doneTimers.get(button));
+    button.textContent = 'Добавлено';
+    button.classList.add('button--done');
+    doneTimers.set(button, setTimeout(() => {
+      button.textContent = button.dataset.label;
+      button.classList.remove('button--done');
+    }, 1400));
+  }
+
+  // opts только для деревьев; image летит в корзину, button на 1,4 с показывает «Добавлено».
+  function addToCart(product, variantId, opts, image, button) {
+    store.add(product.slug, variantId, opts);
+    flyToCart(image);
+    if (button) markDone(button);
+    const item = store.variant(product, variantId);
+    const label = product.kind === 'tree' ? `, ${esc(item.label)}` : '';
+    // Сообщение показывается после каждого добавления: одной смены подписи кнопки покупатель не замечает.
+    toast(`${esc(product.title)}${label} в корзине`, { label: 'Корзина', run: () => openDialog(document.getElementById('cart')) });
+  }
+
+  // Заявку на расчёт (большие деревья) открывает forms.js; без него ведём на страницу контактов.
+  function openRequest(product, item) {
+    if (PB.forms && PB.forms.openRequest) PB.forms.openRequest(product, item);
+    else location.href = 'contacts.html';
+  }
+
+  /* Карточки: вариант, корзина, заявка, избранное */
+
+  function handleCardClick(event) {
+    const card = event.target.closest('[data-card]');
+    if (!card) return;
+    const product = store.get(card.dataset.card);
+    const item = store.variant(product, card.dataset.variant);
+    const button = event.target.closest('[data-add]');
+    if (button) {
+      addToCart(product, item.id, null, card.querySelector('.card__image'), button);
+      return;
+    }
+    if (event.target.closest('[data-request]')) {
+      openRequest(product, item);
+      return;
+    }
+    // Фото из карточки перелетает на страницу товара: имя перехода получает только нажатая карточка.
+    if (event.target.closest('.card__link')) {
+      document.querySelectorAll('.card__image').forEach((image) => { image.style.viewTransitionName = ''; });
+      card.querySelector('.card__image').style.viewTransitionName = 'product-image';
+    }
+  }
+
+  function handleCardSelect(event) {
+    const card = event.target.closest('[data-card]');
+    if (!card || event.target.dataset.name !== 'variant') return;
+    const product = store.get(card.dataset.card);
+    updateCard(card, product, store.variant(product, event.detail.value));
+  }
+
+  function handleLikeClick(event) {
+    const like = event.target.closest('[data-like]');
+    if (!like) return;
+    const active = store.toggleFav(like.dataset.like);
+    document.querySelectorAll(`[data-like="${CSS.escape(like.dataset.like)}"]`).forEach((node) => {
+      node.classList.toggle('like--active', active);
+      node.setAttribute('aria-pressed', active);
+    });
+  }
+
+  /* Появление блоков при прокрутке */
+
+  function reveal(root = document) {
+    const nodes = root.querySelectorAll('[data-reveal]:not(.reveal)');
+    if (reduceMotion.matches || !nodes.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+        entry.target.classList.add('reveal--visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    nodes.forEach((node) => {
+      node.classList.add('reveal');
+      node.style.setProperty('--reveal-delay', `${Number(node.dataset.reveal) * 0.08}s`);
+      observer.observe(node);
+    });
+  }
+
+  // Шапка и навигация одинаковы на всех страницах (их копирует сборка), текущий пункт отмечаем здесь.
+  function markTab() {
+    const page = location.pathname.split('/').pop() || 'index.html';
+    const fav = new URLSearchParams(location.search).get('filter') === 'fav';
+    const tabs = { 'index.html': 'home', 'catalog.html': fav ? 'fav' : 'catalog', 'product.html': 'catalog', 'checkout.html': 'cart' };
+    const item = document.querySelector(`.tabbar [data-tab="${tabs[page]}"]`);
+    if (!item) return;
+    item.classList.add('tabbar__item--active');
+    if (item.tagName === 'A') item.setAttribute('aria-current', 'page');
+  }
+
+  function init() {
+    const cart = mountDialog(`
+      <dialog class="dialog dialog--side cart" id="cart" aria-labelledby="cart-title">
+        ${dialogHead('Корзина', 'cart-title')}
+        <div class="dialog__body" data-cart-body></div>
+        <div class="dialog__foot" data-cart-foot></div>
+      </dialog>`);
+    markTab();
+
+    renderCart(cart);
+    cart.addEventListener('click', handleCartClick);
+    cart.addEventListener('pb:select', (event) => {
+      const item = event.target.closest('.cart-item');
+      if (item) store.setOption(item.dataset.key, event.target.dataset.name, event.detail.value);
+    });
+    document.addEventListener('pb:cart', () => {
+      renderCart(cart);
+      updateCounters();
+    });
+    document.addEventListener('pb:fav', updateCounters);
+    updateCounters();
+
+    document.addEventListener('click', (event) => {
+      const opener = event.target.closest('[data-open]');
+      if (opener) {
+        if (opener.closest('dialog')) closeDialog(opener.closest('dialog'));
+        const target = document.getElementById(opener.dataset.open);
+        if (target) openDialog(target);
+        return;
+      }
+      const arrow = event.target.closest('[data-scroll]');
+      if (arrow) {
+        const rail = document.querySelector(arrow.dataset.scrollTarget);
+        rail.scrollBy({ left: Number(arrow.dataset.scroll) * rail.clientWidth * 0.9, behavior: 'smooth' });
+        return;
+      }
+      handleLikeClick(event);
+      handleCardClick(event);
+    });
+    document.addEventListener('pb:select', handleCardSelect);
+
+    const header = document.querySelector('.header');
+    const onScroll = () => header.classList.toggle('header--stuck', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    reveal();
+  }
+
+  PB.ui = {
+    esc, icon, plural, productImage, productUrl, variantPrice, variantSelectHtml, likeHtml, cardHtml, buyButtonHtml,
+    openDialog, closeDialog, mountDialog, dialogHead, cartListHtml, totalsHtml, optionsSummary, optionSelectsHtml,
+    addToCart, openRequest, toast, reveal, reduceMotion,
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+})(window.PB);

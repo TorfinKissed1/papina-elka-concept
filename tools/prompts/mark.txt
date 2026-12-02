@@ -1,0 +1,5 @@
+Minimal flat app icon for a Christmas tree delivery shop, square frame.
+
+A simple stylised fir tree in snow-cream colour (#f4f1ea) and next to it, half its height, a small Ded Moroz (Russian Father Frost) silhouette in red (#b3261e) with a white beard, holding the tree. Both centered on a flat deep spruce green (#1f5c3d) background that fills the whole square.
+
+Thick clean geometric shapes, flat colours only, no gradients, no shadows, no outlines, no texture, no text, no border. Must stay readable at 32 pixels.

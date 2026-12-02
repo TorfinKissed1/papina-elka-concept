@@ -1,0 +1,329 @@
+/* Подбор аромата */
+
+.quiz__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: 36px;
+  margin-bottom: var(--space-m);
+}
+
+.quiz__title {
+  margin-bottom: var(--space-l);
+}
+
+.quiz__options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-m);
+}
+
+.quiz__options--count_3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.quiz__option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-s) var(--space-m);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  text-align: left;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.quiz__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.quiz__options + .quiz__rows {
+  margin-top: var(--space-m);
+}
+
+.quiz__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: 64px;
+  padding: 0 var(--space-l);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  text-align: left;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.quiz__image {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-s);
+  object-fit: cover;
+}
+
+.quiz__label {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.quiz__result {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-l);
+}
+
+.quiz__set {
+  margin-top: var(--space-l);
+}
+
+@media (hover: hover) {
+  .quiz__option:hover,
+  .quiz__row:hover {
+    border-color: var(--color-ink);
+    background: var(--color-surface);
+  }
+}
+
+@media (max-width: 768px) {
+  .quiz__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Три плитки в ряд: при двух колонках третья повисала одна. */
+  .quiz__options--count_3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
+
+  .quiz__options--count_3 .quiz__label {
+    font-size: 17px;
+  }
+
+  .quiz__row {
+    min-height: 56px;
+    padding: 0 var(--space-m);
+  }
+
+  .quiz__result {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
+
+  .quiz__label {
+    font-size: 22px;
+  }
+}
+
+/* Окно заявки на расчёт */
+
+.request {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.request__product {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding-bottom: var(--space-m);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.request__media {
+  flex-shrink: 0;
+  width: 76px;
+  height: 96px;
+}
+
+.request__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.request__price {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .request__body {
+    padding-bottom: max(var(--space-l), env(safe-area-inset-bottom));
+  }
+}
+
+/* Согласие на обработку данных: ошибка выезжает под строкой, как у полей. */
+
+.consent__error {
+  color: var(--color-error);
+}
+
+.consent__text {
+  display: block;
+  padding-top: var(--space-xs);
+}
+
+.check--error + .consent__error {
+  grid-template-rows: 1fr;
+}
+
+.check__link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Вариант доставки или оплаты */
+
+.choice {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.choice__input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice__body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-height: var(--control-height);
+  justify-content: center;
+  padding: var(--space-m) var(--space-m) var(--space-m) 52px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  transition: border-color var(--transition);
+}
+
+.choice__body::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--space-m);
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border: 1px solid var(--color-muted);
+  border-radius: 50%;
+  transition: border-color var(--transition), border-width var(--transition);
+}
+
+.choice__input:checked + .choice__body {
+  border-color: var(--color-ink);
+}
+
+.choice__input:checked + .choice__body::before {
+  border-width: 6px;
+  border-color: var(--color-ink);
+}
+
+.choice__input:focus-visible + .choice__body {
+  outline: 2px solid var(--color-wood);
+  outline-offset: 3px;
+}
+
+.choice__title {
+  font-weight: 500;
+}
+
+.choice__note {
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .choice:hover .choice__body {
+    border-color: var(--color-ink);
+  }
+}
+
+/* Экран «заказ принят» */
+
+.order-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+}
+
+.order-done__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-wood);
+  color: var(--color-paper);
+  animation: mark-in 0.6s var(--ease-out);
+}
+
+.order-done__text {
+  font-size: 18px;
+}
+
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* Выбор аромата в сет */
+
+.picker__search {
+  margin-bottom: var(--space-m);
+}
+
+.picker__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding-block: var(--space-s);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.picker-item__media {
+  flex-shrink: 0;
+  width: 56px;
+  height: 70px;
+}
+
+.picker-item__info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.picker-item__text {
+  overflow: hidden;
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker__empty {
+  padding-block: var(--space-l);
+  color: var(--color-muted);
+}

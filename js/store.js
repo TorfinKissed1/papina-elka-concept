@@ -1,0 +1,270 @@
+/* Товары, корзина, избранное, опции к дереву и расчёт доставки.
+   PB это общее пространство имён скриптов сайта. */
+window.PB = window.PB || {};
+
+(function (PB) {
+  const MAX_QTY = 20;
+  const CART_KEY = 'pe-cart';
+  const FAV_KEY = 'pe-fav';
+
+  const products = window.PB_PRODUCTS;
+  const bySlug = new Map(products.map((product) => [product.slug, product]));
+
+  // Опции дерева выбираются в карточке и корзине. Первый вариант каждой опции означает «не нужно».
+  const OPTIONS = [
+    { id: 'install', label: 'Установка', choices: [
+      { id: 'none', label: 'Не требуется', price: 0 },
+      { id: 'stand', label: 'Установим в подставку', price: 1500 },
+    ] },
+    { id: 'liquid', label: 'Жидкость для пихты', choices: [
+      { id: 'none', label: 'Не требуется', price: 0 },
+      { id: 'one', label: '1 флакон', price: 490 },
+      { id: 'two', label: '2 флакона', price: 890 },
+    ] },
+    { id: 'bag', label: 'Пакет для утилизации', choices: [
+      { id: 'none', label: 'Не требуется', price: 0 },
+      { id: 'one', label: '1 пакет', price: 390 },
+    ] },
+  ];
+
+  const DELIVERY = [
+    { id: 'moscow', label: 'Курьер по Москве', price: 1000, freeFrom: 15000, note: 'Бесплатно от 15 000 ₽' },
+    { id: 'region', label: 'Курьер по Подмосковью', price: 1900, note: 'До 30 км от МКАД' },
+    { id: 'pickup', label: 'Самовывоз', price: 0, note: 'Москва, ул. Бутлерова, д. 17' },
+  ];
+
+  const GROUPS = [
+    { id: 'firs', title: 'Пихты' },
+    { id: 'spruces', title: 'Ели' },
+    { id: 'pines', title: 'Сосны' },
+    { id: 'extras', title: 'Сопутствующие' },
+  ];
+
+  function variant(product, id) {
+    return product.variants.find((item) => item.id === id);
+  }
+
+  function defaultVariant(product) {
+    return variant(product, product.defaultVariant) || product.variants[0];
+  }
+
+  // Самая низкая цена среди вариантов, которые кладутся в корзину: её показывают как «от».
+  function minPrice(product) {
+    return Math.min(...product.variants.filter((item) => !item.request).map((item) => item.price));
+  }
+
+  function noOptions() {
+    return Object.fromEntries(OPTIONS.map((option) => [option.id, option.choices[0].id]));
+  }
+
+  function choice(optionId, choiceId) {
+    const option = OPTIONS.find((item) => item.id === optionId);
+    return option && option.choices.find((item) => item.id === choiceId);
+  }
+
+  function optionsPrice(opts) {
+    return OPTIONS.reduce((sum, option) => sum + choice(option.id, opts[option.id]).price, 0);
+  }
+
+  // В хранилище браузера может лежать что угодно: старая версия, чужая правка, товар, которого уже нет.
+  function readList(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(value) ? value : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function validOpts(product, opts) {
+    if (!product.options) return opts === null;
+    return Boolean(opts) && OPTIONS.every((option) => choice(option.id, opts[option.id]));
+  }
+
+  function validLine(line) {
+    const product = line && bySlug.get(line.slug);
+    const item = product && variant(product, line.variant);
+    return Boolean(item && !item.request && validOpts(product, line.opts)
+      && Number.isInteger(line.qty) && line.qty >= 1 && line.qty <= MAX_QTY);
+  }
+
+  // Одно дерево с разными опциями это разные строки корзины: ключ собирается из всего выбора.
+  function lineKey(slug, variantId, opts) {
+    const optsPart = opts ? OPTIONS.map((option) => opts[option.id]).join(',') : '';
+    return `${slug}|${variantId}|${optsPart}`;
+  }
+
+  let cart = [];
+  let favs = [];
+
+  function loadCart() {
+    const merged = new Map();
+    readList(CART_KEY).filter(validLine).forEach(({ slug, variant: variantId, opts, qty }) => {
+      const key = lineKey(slug, variantId, opts);
+      const known = merged.get(key);
+      merged.set(key, { slug, variant: variantId, opts, qty: Math.min(MAX_QTY, (known ? known.qty : 0) + qty) });
+    });
+    cart = [...merged.values()];
+  }
+
+  function loadFavs() {
+    favs = readList(FAV_KEY).filter((slug) => bySlug.has(slug));
+  }
+
+  // Хранилище может быть выключено или переполнено: покупка в текущей вкладке при этом продолжается.
+  function write(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.warn('Не удалось сохранить в хранилище браузера', error);
+    }
+  }
+
+  function saveCart() {
+    write(CART_KEY, cart);
+    document.dispatchEvent(new CustomEvent('pb:cart'));
+  }
+
+  function findLine(key) {
+    return cart.find((line) => lineKey(line.slug, line.variant, line.opts) === key);
+  }
+
+  // opts не передают для сопутствующих товаров; для дерева без выбора опций берётся «ничего не нужно».
+  function add(slug, variantId, opts, qty = 1) {
+    loadCart();
+    const product = bySlug.get(slug);
+    const lineOpts = product && product.options ? { ...noOptions(), ...opts } : null;
+    const line = findLine(lineKey(slug, variantId, lineOpts));
+    if (line) {
+      line.qty = Math.min(MAX_QTY, line.qty + qty);
+    } else if (validLine({ slug, variant: variantId, opts: lineOpts, qty })) {
+      cart.push({ slug, variant: variantId, opts: lineOpts, qty });
+    }
+    saveCart();
+  }
+
+  function setQty(key, qty) {
+    if (qty < 1) return remove(key);
+    loadCart();
+    const line = findLine(key);
+    if (!line) return;
+    line.qty = Math.min(MAX_QTY, qty);
+    saveCart();
+  }
+
+  // Смена опции в корзине: строка с таким же выбором уже есть, тогда количество складывается.
+  function setOption(key, optionId, choiceId) {
+    loadCart();
+    const line = findLine(key);
+    if (!line || !line.opts || !choice(optionId, choiceId)) return;
+    const opts = { ...line.opts, [optionId]: choiceId };
+    const twin = findLine(lineKey(line.slug, line.variant, opts));
+    if (twin && twin !== line) {
+      twin.qty = Math.min(MAX_QTY, twin.qty + line.qty);
+      cart = cart.filter((item) => item !== line);
+    } else {
+      line.opts = opts;
+    }
+    saveCart();
+  }
+
+  function remove(key) {
+    loadCart();
+    cart = cart.filter((line) => lineKey(line.slug, line.variant, line.opts) !== key);
+    saveCart();
+  }
+
+  function clear() {
+    cart = [];
+    saveCart();
+  }
+
+  function lines() {
+    return cart.map((line) => {
+      const product = bySlug.get(line.slug);
+      const item = variant(product, line.variant);
+      const extra = line.opts ? optionsPrice(line.opts) : 0;
+      return {
+        key: lineKey(line.slug, line.variant, line.opts),
+        product,
+        variant: item,
+        opts: line.opts,
+        qty: line.qty,
+        unitPrice: item.price + extra,
+        sum: (item.price + extra) * line.qty,
+      };
+    });
+  }
+
+  function count() {
+    return cart.reduce((sum, line) => sum + line.qty, 0);
+  }
+
+  function deliveryPrice(deliveryId, subtotal) {
+    const method = DELIVERY.find((item) => item.id === deliveryId);
+    if (!method) return 0;
+    return method.freeFrom && subtotal >= method.freeFrom ? 0 : method.price;
+  }
+
+  function totals(deliveryId = null) {
+    const subtotal = lines().reduce((sum, line) => sum + line.sum, 0);
+    const delivery = deliveryId ? deliveryPrice(deliveryId, subtotal) : 0;
+    return { subtotal, delivery, total: subtotal + delivery };
+  }
+
+  function toggleFav(slug) {
+    loadFavs();
+    favs = favs.includes(slug) ? favs.filter((item) => item !== slug) : [...favs, slug];
+    write(FAV_KEY, favs);
+    document.dispatchEvent(new CustomEvent('pb:fav'));
+    return favs.includes(slug);
+  }
+
+  /* Страница, возвращённая кнопкой «Назад», и соседняя вкладка держат старую корзину в памяти.
+     Перечитываем хранилище, иначе следующая покупка затёрла бы добавленное на другой странице. */
+  function sync() {
+    loadCart();
+    loadFavs();
+    document.dispatchEvent(new CustomEvent('pb:cart'));
+    document.dispatchEvent(new CustomEvent('pb:fav'));
+  }
+
+  loadCart();
+  loadFavs();
+  window.addEventListener('storage', (event) => {
+    if (event.key === CART_KEY || event.key === FAV_KEY) sync();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) sync();
+  });
+
+  PB.OPTIONS = OPTIONS;
+  PB.DELIVERY = DELIVERY;
+  PB.GROUPS = GROUPS;
+  PB.money = (value) => `${value.toLocaleString('ru-RU')}&nbsp;₽`;
+  PB.moneyText = (value) => `${value.toLocaleString('ru-RU')} ₽`;
+
+  PB.store = {
+    products,
+    trees: products.filter((product) => product.kind === 'tree'),
+    get: (slug) => bySlug.get(slug),
+    variant,
+    defaultVariant,
+    minPrice,
+    noOptions,
+    choice,
+    optionsPrice,
+    add,
+    setQty,
+    setOption,
+    remove,
+    clear,
+    lines,
+    count,
+    totals,
+    deliveryPrice,
+    isFav: (slug) => favs.includes(slug),
+    favCount: () => favs.length,
+    toggleFav,
+  };
+})(window.PB);

@@ -1,0 +1,7 @@
+.claude/
+.playwright-mcp/
+data/
+shots/
+notes/
+__pycache__/
+*.part
