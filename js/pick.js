@@ -105,8 +105,15 @@
       if (startY === null) return;
       const pulled = event.type === 'pointerup' ? event.clientY - startY : 0;
       startY = null;
+      if (pulled > SWIPE_CLOSE) {
+        // Сдвиг не сбрасываем: анимация закрытия едет вниз от места, где отпустили палец, а не прыгает наверх.
+        dialog.addEventListener('close', () => { dialog.style.transform = ''; }, { once: true });
+        closeDialog(dialog);
+        return;
+      }
+      dialog.style.transition = 'transform 0.25s var(--ease-out)';
       dialog.style.transform = '';
-      if (pulled > SWIPE_CLOSE) closeDialog(dialog);
+      dialog.addEventListener('transitionend', () => { dialog.style.transition = ''; }, { once: true });
     };
     handle.addEventListener('pointerup', release);
     handle.addEventListener('pointercancel', release);
