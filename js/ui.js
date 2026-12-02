@@ -288,7 +288,7 @@
     node.addEventListener('animationend', () => node.remove(), { once: true });
   }
 
-  // Открытое окно лежит в верхнем слое: сообщение и летящее фото кладём внутрь него, иначе их не видно.
+  // Открытое окно лежит в верхнем слое: сообщение кладём внутрь него, иначе его не видно.
   function topLayer() {
     return openedDialog() || document.body;
   }
@@ -307,26 +307,6 @@
     toastTimer = setTimeout(() => hideToast(node), 4500);
   }
 
-  function flyToCart(image) {
-    const target = document.querySelector('[data-open="cart"]');
-    if (!image || !target || reduceMotion.matches) return;
-    const from = image.getBoundingClientRect();
-    const to = target.getBoundingClientRect();
-    const flyer = image.cloneNode();
-    flyer.className = 'flyer';
-    flyer.removeAttribute('style');
-    Object.assign(flyer.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` });
-    topLayer().append(flyer);
-    requestAnimationFrame(() => {
-      const dx = to.left + to.width / 2 - (from.left + from.width / 2);
-      const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-      flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.08)`;
-      flyer.style.opacity = '0.2';
-    });
-    flyer.addEventListener('transitionend', () => flyer.remove(), { once: true });
-    setTimeout(() => flyer.remove(), 1000); // transitionend не приходит, если вкладку свернули
-  }
-
   const doneTimers = new WeakMap();
 
   function markDone(button) {
@@ -341,10 +321,9 @@
     }, 1400));
   }
 
-  // opts только для деревьев; image летит в корзину, button на 1,4 с показывает «Добавлено».
-  function addToCart(product, variantId, opts, image, button) {
+  // opts только для деревьев; button на 1,4 с показывает «Добавлено», о добавлении говорит и счётчик корзины.
+  function addToCart(product, variantId, opts, button) {
     store.add(product.slug, variantId, opts);
-    flyToCart(image);
     if (button) markDone(button);
   }
 
@@ -363,7 +342,7 @@
     const item = store.variant(product, card.dataset.variant);
     const button = event.target.closest('[data-add]');
     if (button) {
-      addToCart(product, item.id, null, card.querySelector('.card__image'), button);
+      addToCart(product, item.id, null, button);
       return;
     }
     if (event.target.closest('[data-request]')) {

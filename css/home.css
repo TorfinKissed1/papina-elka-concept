@@ -500,7 +500,7 @@
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-m);
   background: var(--color-paper);
 }
 
@@ -656,6 +656,14 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* Видеоотзыв снят вертикально: карточка 3:4 обрезает его по высоте, а не оставляет полосы. */
+.review__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .review--quote {

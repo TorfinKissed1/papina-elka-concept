@@ -252,8 +252,14 @@
 
 /* Заказ принят и пустая корзина */
 
+/* «Заказ принят» колонкой посередине страницы: заголовок, подпись про банк и кнопки по центру. */
 .checkout-done {
   max-width: 640px;
+  margin-inline: auto;
+}
+
+.checkout-done__bank {
+  text-align: center;
 }
 
 .checkout-done__details {
@@ -294,6 +300,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--space-m);
 }
 

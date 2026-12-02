@@ -244,6 +244,11 @@
   margin-bottom: var(--space-l);
 }
 
+.order-done--center {
+  align-items: center;
+  text-align: center;
+}
+
 .order-done__mark {
   display: flex;
   align-items: center;

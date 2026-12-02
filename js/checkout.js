@@ -145,7 +145,7 @@
            <button class="button" type="button" data-pay>Оплатить картой</button>`
         : '';
       return `
-        ${PB.forms.successHtml(`Заказ №&nbsp;${number} принят`, `Позвоним по номеру ${esc(form.elements.phone.value)}, чтобы подтвердить заказ.`)}
+        ${PB.forms.successHtml(`Заказ №&nbsp;${number} принят`, `Позвоним по номеру ${esc(form.elements.phone.value)}, чтобы подтвердить заказ.`, 'order-done--center')}
         <dl class="checkout-done__details">${details}</dl>
         <div class="checkout-done__order">${summary.innerHTML}</div>
         <div class="checkout-done__actions">

@@ -58,7 +58,11 @@
         <p class="calc__verdict"><span class="calc__verdict-label">Рекомендуем</span> ${label}</p>
         <p class="calc__explain">Потолок ${cm(ceiling)}, запас ${reserve}&nbsp;см и ещё ${SAFETY}&nbsp;см на макушку: под дерево остаётся ${limit}&nbsp;см.</p>
       </div>
-      ${rows ? `<div class="calc__trees">${rows}</div>` : ''}`;
+      ${rows ? `<div class="calc__trees">${rows}</div>` : ''}
+      <div class="calc__more">
+        <span class="calc__more-text">Не нашли подходящую ёлку?</span>
+        <a class="button button--ghost calc__more-button" href="catalog.html">В каталог</a>
+      </div>`;
   }
 
   function mount(container, { product } = {}) {

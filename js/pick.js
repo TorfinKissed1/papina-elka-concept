@@ -79,8 +79,7 @@
     const add = event.target.closest('[data-pick-add]');
     if (add) {
       const { product, item, opts } = state;
-      // Фото не летит в корзину: окно закрывается и унесло бы его с собой.
-      addToCart(product, item.id, product.options ? { ...opts } : null, null, add);
+      addToCart(product, item.id, product.options ? { ...opts } : null, add);
       setTimeout(() => closeDialog(dialog), CLOSE_DELAY);
       return;
     }

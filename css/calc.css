@@ -222,6 +222,19 @@
   }
 }
 
+/* Под подобранными деревьями выход в каталог, если ни одно не подошло. */
+.calc__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  margin-top: var(--space-s);
+}
+
+.calc__more-text {
+  color: var(--color-muted);
+}
+
 @media (max-width: 768px) {
   .calc {
     gap: var(--space-l);
@@ -243,5 +256,9 @@
   .calc__thumb {
     width: 36px;
     height: 46px;
+  }
+
+  .calc__more-button {
+    flex-basis: 100%;
   }
 }

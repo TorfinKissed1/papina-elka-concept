@@ -728,17 +728,6 @@
   }
 }
 
-/* Копия фото, которая летит в корзину при добавлении товара. */
-
-.flyer {
-  position: fixed;
-  z-index: var(--z-toast);
-  border-radius: var(--radius-s);
-  object-fit: contain;
-  pointer-events: none;
-  transition: transform 0.7s var(--ease-out), opacity 0.7s ease-in;
-}
-
 /* Выпадающий список: на компьютере под кнопкой, на телефоне листом снизу. */
 
 .select {

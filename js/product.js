@@ -267,7 +267,7 @@
         return;
       }
       const add = event.target.closest('[data-add]');
-      if (add) addToCart(product, item.id, product.options ? { ...opts } : null, root.querySelector('.gallery__image'), add);
+      if (add) addToCart(product, item.id, product.options ? { ...opts } : null, add);
       else if (event.target.closest('[data-request]')) openRequest(product, item);
     });
 

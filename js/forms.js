@@ -119,8 +119,8 @@
     </div>`;
   }
 
-  function successHtml(title, text) {
-    return `<div class="order-done">
+  function successHtml(title, text, modifier = '') {
+    return `<div class="order-done ${modifier}">
       <span class="order-done__mark">${icon('check')}</span>
       <h2 class="title title--size_h2">${title}</h2>
       ${text ? `<p class="order-done__text">${text}</p>` : ''}
