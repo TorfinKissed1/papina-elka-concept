@@ -40,8 +40,9 @@
                 <a class="menu__more" href="contacts.html">Контакты</a>
               </div>
               <div class="menu__contacts">
-                <a class="menu__contact" href="tel:+79104888145">+7 910 488-81-45</a>
-                <a class="menu__contact" href="https://wa.me/79104888145" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="menu__contact" href="tel:+79990013453">+7 999 001-34-53</a>
+                <a class="menu__contact" href="https://t.me/lena2413l" target="_blank" rel="noopener">Telegram</a>
+                <a class="menu__contact" href="mailto:papa.elku.prines@gmail.com">papa.elku.prines@gmail.com</a>
               </div>
             </div>
           </div>
