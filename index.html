@@ -163,8 +163,36 @@
             </div>
           </div>
         </div>
+        <nav class="chips section__chips" aria-label="Разделы каталога" data-reveal="1">
+          <a class="chips__item" href="catalog.html?group=firs">Пихты</a>
+          <a class="chips__item" href="catalog.html?group=spruces">Ели</a>
+          <a class="chips__item" href="catalog.html?group=pines">Сосны</a>
+          <a class="chips__item" href="catalog.html?potted=1">В кадке</a>
+          <a class="chips__item" href="catalog.html?group=extras">К ёлке</a>
+        </nav>
         <div class="rail" data-trees data-reveal="1"></div>
         <a class="button button--ghost button--wide section__all" href="catalog.html">Весь каталог</a>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="extras">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="title title--size_h2" data-reveal="0">К ёлке</h2>
+          <div class="section__tools">
+            <a class="link section__more" href="catalog.html?group=extras">Все товары</a>
+            <div class="arrows">
+              <button class="icon-button arrows__button" type="button" data-scroll="-1" data-scroll-target="[data-extras]" aria-label="Назад">
+                <svg class="icon" aria-hidden="true"><use href="#arrow-left"></use></svg>
+              </button>
+              <button class="icon-button arrows__button" type="button" data-scroll="1" data-scroll-target="[data-extras]" aria-label="Вперёд">
+                <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="rail" data-extras data-reveal="1"></div>
+        <a class="button button--ghost button--wide section__all" href="catalog.html?group=extras">Все товары</a>
       </div>
     </section>
 
@@ -294,34 +322,14 @@
       </div>
     </section>
 
-    <section class="section section--surface" id="extras">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="title title--size_h2" data-reveal="0">К ёлке</h2>
-          <div class="section__tools">
-            <a class="link section__more" href="catalog.html?group=extras">Все товары</a>
-            <div class="arrows">
-              <button class="icon-button arrows__button" type="button" data-scroll="-1" data-scroll-target="[data-extras]" aria-label="Назад">
-                <svg class="icon" aria-hidden="true"><use href="#arrow-left"></use></svg>
-              </button>
-              <button class="icon-button arrows__button" type="button" data-scroll="1" data-scroll-target="[data-extras]" aria-label="Вперёд">
-                <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="rail" data-extras data-reveal="1"></div>
-        <a class="button button--ghost button--wide section__all" href="catalog.html?group=extras">Все товары</a>
-      </div>
-    </section>
-
-    <section class="section" id="guide">
+    <section class="section section--surface" id="guide">
       <div class="container">
         <div class="section__head">
           <h2 class="title title--size_h2" data-reveal="0">Какую ёлку выбрать</h2>
         </div>
         <div class="guide">
           <a class="guide__item" href="product.html?a=nordmann" data-reveal="0">
+            <span class="guide__media"><img class="guide__image" src="img/gen/guide-nordmann.webp" alt="Пихта Нордмана, рисунок" width="900" height="900" loading="lazy"></span>
             <h3 class="title title--size_h3 guide__title">Нордман</h3>
             <ul class="guide__facts">
               <li>Мягкая хвоя, не колется</li>
@@ -331,6 +339,7 @@
             <span class="guide__price">от 10 900&nbsp;₽</span>
           </a>
           <a class="guide__item" href="product.html?a=fraser" data-reveal="1">
+            <span class="guide__media"><img class="guide__image" src="img/gen/guide-fraser.webp" alt="Пихта Фразера, рисунок" width="900" height="900" loading="lazy"></span>
             <h3 class="title title--size_h3 guide__title">Фразер</h3>
             <ul class="guide__facts">
               <li>Самый яркий аромат</li>
@@ -340,6 +349,7 @@
             <span class="guide__price">от 12 500&nbsp;₽</span>
           </a>
           <a class="guide__item" href="product.html?a=russian-spruce" data-reveal="2">
+            <span class="guide__media"><img class="guide__image" src="img/gen/guide-spruce.webp" alt="Русская ель, рисунок" width="900" height="900" loading="lazy"></span>
             <h3 class="title title--size_h3 guide__title">Русская ель</h3>
             <ul class="guide__facts">
               <li>Запах ёлки из детства</li>
@@ -349,6 +359,7 @@
             <span class="guide__price">от 4 500&nbsp;₽</span>
           </a>
           <a class="guide__item" href="product.html?a=pine" data-reveal="3">
+            <span class="guide__media"><img class="guide__image" src="img/gen/guide-pine.webp" alt="Сосна, рисунок" width="900" height="900" loading="lazy"></span>
             <h3 class="title title--size_h3 guide__title">Сосна</h3>
             <ul class="guide__facts">
               <li>Длинная мягкая хвоя</li>
@@ -361,24 +372,24 @@
       </div>
     </section>
 
-    <section class="section section--surface" id="bloggers">
+    <section class="section" id="bloggers">
       <div class="container bloggers">
-        <div class="bloggers__video" data-reveal="0">
-          <iframe class="bloggers__frame" src="https://www.instagram.com/reel/DgWmtqmxpj4/embed/" title="Рилс larangsovet про ёлку от Папиной ёлки" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
-        </div>
-        <div class="bloggers__content" data-reveal="1">
+        <div class="bloggers__content" data-reveal="0">
           <h2 class="title title--size_h2">С нами работают блогеры</h2>
           <div class="bloggers__person">
             <p class="bloggers__name">larangsovet</p>
-            <p class="bloggers__meta">2 млн подписчиков в Instagram</p>
+            <p class="bloggers__meta">2 млн подписчиков в Instagram*</p>
           </div>
-          <p class="bloggers__text">Привезли ёлку семье блогера. Как это было, смотрите в рилсе.</p>
-          <a class="button button--ghost bloggers__button" href="https://www.instagram.com/reel/DgWmtqmxpj4/" target="_blank" rel="noopener">Смотреть в Instagram</a>
+          <p class="bloggers__text">Привезли ёлку семье блогера. Как это было, смотрите в ролике.</p>
+          <p class="bloggers__note">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в России.</p>
+        </div>
+        <div class="bloggers__video" data-reveal="1">
+          <video class="bloggers__player" src="video/blogger-larangsovet.mp4" poster="img/blogger-poster.webp" controls playsinline preload="none" width="720" height="1280" aria-label="Ролик larangsovet: ёлка от Папиной ёлки"></video>
         </div>
       </div>
     </section>
 
-    <section class="section" id="reviews">
+    <section class="section section--surface" id="reviews">
       <div class="container">
         <div class="section__head">
           <h2 class="title title--size_h2" data-reveal="0">Отзывы</h2>
@@ -411,7 +422,7 @@
       </div>
     </section>
 
-    <section class="section section--surface" id="faq">
+    <section class="section" id="faq">
       <div class="container faq">
         <div class="faq__intro" data-reveal="0">
           <h2 class="title title--size_h2">Вопросы</h2>

@@ -495,6 +495,21 @@
   transition: border-color var(--transition);
 }
 
+/* Рисунки сгенерированы на кремовом фоне, у каждого чуть своём: рамка одного цвета прячет разницу. */
+.guide__media {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background: var(--color-paper);
+}
+
+.guide__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .guide__title {
   transition: color var(--transition);
 }
@@ -561,41 +576,29 @@
   }
 }
 
-/* Блогеры: рилс слева, кто и что справа. Instagram открывается не у всех, поэтому под окном видео
-   своя подложка с подписью: без неё на месте видео была бы пустота. */
+/* Блогеры: ролик лежит на сайте своим файлом, без окна Instagram: оно открывается в России не у всех. */
 
+/* Блогер: как в остальных секциях, заголовок и текст от левого края, ролик рядом, а не по центру экрана. */
 .bloggers {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-xl) var(--space-2xl);
 }
 
 .bloggers__video {
-  position: relative;
-  flex: 0 1 400px;
-  height: min(680px, calc(100svh - var(--header-height) - 2 * var(--space-xl)));
+  flex: 0 1 340px;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: var(--radius-m);
   background: var(--color-tile);
 }
 
-.bloggers__video::before {
-  content: "Видео в Instagram";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-muted);
-  font-size: var(--fs-small);
-}
-
-.bloggers__frame {
-  position: relative;
+.bloggers__player {
+  display: block;
   width: 100%;
   height: 100%;
-  border: 0;
+  object-fit: cover;
 }
 
 .bloggers__content {
@@ -623,10 +626,18 @@
   max-width: 26em;
 }
 
+.bloggers__note {
+  max-width: 36em;
+  margin-top: var(--space-s);
+  color: var(--color-muted);
+  font-size: var(--fs-caption);
+}
+
+/* На телефоне ролик под текстом и не во весь экран: виден целиком, страница листается дальше. */
 @media (max-width: 768px) {
   .bloggers__video {
-    flex-basis: 100%;
-    height: 560px;
+    flex: 0 0 auto;
+    width: min(100%, 300px);
   }
 }
 

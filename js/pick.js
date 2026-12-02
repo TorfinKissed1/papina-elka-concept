@@ -3,7 +3,7 @@
    Кнопка в карточке остаётся ссылкой на страницу товара: без этого скрипта она просто ведёт туда. */
 (function (PB) {
   const store = PB.store;
-  const { esc, productImage, variantPrice, optionSelectsHtml, mountDialog, openDialog, closeDialog, addToCart, openRequest } = PB.ui;
+  const { esc, productImage, variantPrice, optionMeta, mountDialog, openDialog, closeDialog, addToCart, openRequest } = PB.ui;
   const SWIPE_CLOSE = 80;
   // Сколько держать окно после «В корзину»: покупатель успевает увидеть «Добавлено» на кнопке.
   const CLOSE_DELAY = 700;
@@ -19,11 +19,24 @@
     }).join('');
   }
 
+  function optionsHtml(opts, item) {
+    const selects = PB.OPTIONS.map((option) => `
+      <div class="pick-sheet__option">
+        <span class="pick-sheet__option-label">${esc(option.label)}</span>
+        ${PB.select.html({
+          title: option.label,
+          value: opts[option.id],
+          modifier: 'select--field',
+          name: option.id,
+          options: option.choices.map((choice) => ({ value: choice.id, label: choice.label, meta: optionMeta(option.id, choice.id, item) })),
+        })}
+      </div>`).join('');
+    return `<div class="pick-sheet__options"><p class="pick__label">Дополнительные опции</p>${selects}</div>`;
+  }
+
   function bodyHtml() {
     const { product, item, opts } = state;
-    const options = product.options && !item.request
-      ? `<div class="pick-sheet__options"><p class="pick__label">Дополнительные опции</p>${optionSelectsHtml(opts, item)}</div>`
-      : '';
+    const options = product.options && !item.request ? optionsHtml(opts, item) : '';
     return `
       <div class="pick-sheet__product">
         <span class="tile pick-sheet__media"><img class="tile__image" src="${productImage(product)}" alt="" width="76" height="114"></span>

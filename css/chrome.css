@@ -544,6 +544,25 @@
   color: var(--color-muted);
 }
 
+/* Опции дерева в корзине: подпись над полем, между опциями зазор. */
+.cart-item__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-block: var(--space-xs);
+}
+
+.cart-item__option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.cart-item__option-label {
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+}
+
 /* На узком экране цена переносится под степпер, а не вылезает за край. */
 .cart-item__row {
   display: flex;

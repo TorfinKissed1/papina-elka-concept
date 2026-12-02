@@ -568,9 +568,20 @@ input[type="search"]::-webkit-search-cancel-button {
   display: none;
 }
 
+/* Фильтры под заголовком секции держатся ближе к нему, чем к ленте карточек. */
+.section__chips {
+  margin-top: calc(-1 * var(--space-l));
+  margin-bottom: var(--space-l);
+}
+
 @media (max-width: 768px) {
   .section__head {
     margin-bottom: var(--space-l);
+  }
+
+  .section__chips {
+    margin-top: calc(-1 * var(--space-s));
+    margin-bottom: var(--space-m);
   }
 
   .section__more {
