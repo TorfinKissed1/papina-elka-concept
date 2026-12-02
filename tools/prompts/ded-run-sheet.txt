@@ -1,0 +1,17 @@
+Animation sprite sheet on a fully transparent background, wide landscape frame.
+
+Layout: a grid of exactly 6 equal cells, 3 columns by 2 rows. No borders, no grid lines, no numbers, no captions. Each cell holds the same character in one phase of a run cycle. The character is drawn at exactly the same size in every cell, stands at the same place in its cell, and is seen strictly from the side, running to the right. Nothing crosses from one cell into another.
+
+The six frames, read left to right, top row first, form one seamless looping run cycle of a traditional hand-drawn animation:
+1. right foot lands in front, left leg stretched back
+2. weight on the right leg, body at its lowest, left knee swings forward
+3. push off, both feet off the ground, body at its highest
+4. left foot lands in front, right leg stretched back
+5. weight on the left leg, body at its lowest, right knee swings forward
+6. push off, both feet off the ground, body at its highest
+
+Character: the same friendly Ded Moroz (Russian Father Frost) as in the reference picture: red fur-trimmed hat with a white pompom, big soft white beard blown back by the run, rosy cheeks, smiling. Long red coat down to mid-calf with white fur trim and embroidered snowflakes, the coat hem flaps with each step, red mittens, grey felt boots (valenki). The whole body from hat to boots is visible. He leans forward a little, hurrying happily.
+
+He carries a freshly cut live fir tree about as long as he is tall on his right shoulder: the cut trunk end points forward past his chest, held with both mittens, the dense green crown trails behind his back and sways a little from frame to frame. The tree is a real fir with natural uneven branches, not decorated, no netting.
+
+Style: the same warm storybook illustration as the reference, soft painterly shading with visible brush texture, matte, kind and charming, looks painted by hand in gouache. Not a photo, not 3D render, not childish clipart, no glossy highlights, no outlines glow. No text, no background, no ground, no shadows on the ground, no snow, no watermark.

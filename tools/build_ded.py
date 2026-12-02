@@ -1,0 +1,40 @@
+"""Собирает index-ded.html: главная, на первом экране которой Дед Мороз пробегает с ёлкой.
+
+Страница повторяет index.html, добавляются только бегун в первом экране и свои стили со скриптом.
+Всё остальное берётся из index.html как есть, поэтому после правок главной сборку надо запустить заново.
+Запуск из корня прототипа: python -X utf8 tools/build_ded.py
+"""
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# Скрипт стоит в <head> без defer: он прячет содержимое первого экрана до первой отрисовки.
+HEAD = """  <link rel="stylesheet" href="css/hero-ded.css?v=1">
+  <script src="js/hero-ded.js?v=1"></script>
+"""
+
+# Бегун лежит между ёлкой и сугробом: сугроб закрывает валенки. Размер кадра из tools/make_ded_sprite.py.
+RUNNER = """      <div class="ded-run hero__runner" aria-hidden="true" data-ded-run>
+        <img class="ded-run__frames" src="img/gen/ded-run.webp" alt="" width="2808" height="494" fetchpriority="high">
+      </div>
+"""
+
+# место вставки: (что вставить, перед какой строкой index.html)
+INSERTS = [
+    (HEAD, "</head>"),
+    (RUNNER, '      <img class="hero__snow"'),
+]
+
+
+def main():
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    for block, anchor in INSERTS:
+        if page.count(anchor) != 1:
+            raise SystemExit(f"в index.html строка {anchor!r} встречается {page.count(anchor)} раз, нужна ровно одна")
+        page = page.replace(anchor, block + anchor)
+    (ROOT / "index-ded.html").write_text(page, encoding="utf-8", newline="\n")
+    print("index-ded.html собран")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,83 @@
+/* Первый экран с Дедом Морозом (index-ded.html): он пробегает с ёлкой по сугробу, за его спиной появляются
+   буквы названия, ёлка и оффер. Файл работает поверх home.css: сцена и её размеры те же, добавлен бегун.
+   Вступление включает js/hero-ded.js классом .ded-intro на <html>. Без скрипта и при
+   prefers-reduced-motion класса нет: экран сразу готовый, бегун не показывается. */
+
+/* Бег по кадрам: окно в один кадр, под ним полоса из шести, она сдвигается шагами.
+   Длительность круга --ded-cycle читает и скрипт: по ней считается скорость бегуна. */
+.ded-run {
+  --ded-cycle: 0.78s;
+  aspect-ratio: 468 / 494;
+  overflow: hidden;
+}
+
+.ded-run__frames {
+  width: 600%;
+  max-width: none;
+  height: 100%;
+}
+
+.ded-run--running .ded-run__frames {
+  animation: ded-run-cycle var(--ded-cycle) steps(6) infinite;
+}
+
+/* Бегун стоит в левом верхнем углу экрана, по сугробу его ведёт скрипт. В разметке он лежит между ёлкой
+   и сугробом: снег закрывает подошвы. */
+.hero__runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: calc(var(--tree-height) * 0.68);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero__brand-letter {
+  display: inline-block;
+}
+
+/* До старта пробега содержимое экрана скрыто, своих анимаций появления из home.css у него нет. */
+.ded-intro .hero__brand-word,
+.ded-intro .hero__stage,
+.ded-intro .hero__intro,
+.ded-intro .hero__caption {
+  opacity: 0;
+  animation: none;
+}
+
+/* Пробег. --ded-delay у каждого элемента считает скрипт: это момент, когда бегун его миновал. */
+.ded-intro .hero--run .hero__runner {
+  visibility: visible;
+}
+
+.ded-intro .hero--run .hero__brand-word {
+  opacity: 1;
+}
+
+.ded-intro .hero--run .hero__brand-letter {
+  animation: ded-letter 0.6s var(--ease-out) var(--ded-delay) both;
+}
+
+.ded-intro .hero--run .hero__stage {
+  opacity: 1;
+  animation: hero-stage 1s var(--ease-out) var(--ded-delay) both;
+}
+
+.ded-intro .hero--run .hero__intro,
+.ded-intro .hero--run .hero__caption {
+  opacity: 1;
+  animation: hero-fade-up 0.8s var(--ease-out) var(--ded-delay) both;
+}
+
+@keyframes ded-run-cycle {
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes ded-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.16em);
+  }
+}
