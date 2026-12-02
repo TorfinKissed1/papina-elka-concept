@@ -2,6 +2,7 @@
 (function (PB) {
   const store = PB.store;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const TELEGRAM = 'https://t.me/lena2413l';
 
   // Тексты товаров приходят из данных магазина, в разметку они попадают только через esc().
   function esc(text) {
@@ -454,6 +455,30 @@
     });
   }
 
+  // Плавающие кнопки справа внизу: Telegram всегда, «Наверх» выезжает под ним, когда первый экран ушёл вверх.
+  function initFloatActions() {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="float-actions">
+        <a class="float-actions__button float-actions__button--telegram" href="${TELEGRAM}" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+          <svg class="float-actions__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.3 3.4 11a.6.6 0 0 0 0 1.1l4.3 1.5 1.7 5.3a.6.6 0 0 0 1 .2l2.4-2.3 4.4 3.3a.6.6 0 0 0 1-.4l3.3-14.6a.6.6 0 0 0-.8-.8ZM9.8 14l-.4 3.4-1.2-3.9 9.3-6.3L9.8 14Z"/></svg>
+        </a>
+        <div class="float-actions__slot" data-up-slot inert>
+          <button class="float-actions__button float-actions__button--up" type="button" aria-label="Наверх" data-up>${icon('arrow-left', 'float-actions__arrow')}</button>
+        </div>
+      </div>`);
+    const slot = document.querySelector('[data-up-slot]');
+    const sync = () => {
+      const shown = window.scrollY > window.innerHeight * 0.8;
+      slot.classList.toggle('float-actions__slot--open', shown);
+      slot.inert = !shown;
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    sync();
+    document.querySelector('[data-up]').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
+
   // Шапка и навигация одинаковы на всех страницах (их копирует сборка), текущий пункт отмечаем здесь.
   function markTab() {
     const page = location.pathname.split('/').pop() || 'index.html';
@@ -513,6 +538,7 @@
 
     reveal();
     initRailDrag();
+    initFloatActions();
   }
 
   PB.ui = {
