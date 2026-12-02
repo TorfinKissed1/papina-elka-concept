@@ -244,59 +244,138 @@
   }
 }
 
-/* Лента названий под первым экраном */
+/* Декор под ключ: тёмная хвойная секция, фото работы слева, форма на светлой карточке справа. */
 
-.notes-line {
+.decor {
+  background: var(--color-wood-dark);
+  color: var(--color-paper);
+}
+
+.decor__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xl) var(--space-2xl);
+}
+
+.decor__media {
+  flex: 1 1 420px;
+  max-height: calc(100svh - var(--header-height) - 2 * var(--space-xl));
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  padding-block: var(--space-l);
+  border-radius: var(--radius-m);
 }
 
-.notes-line__track {
+.decor__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.decor__content {
   display: flex;
-  width: max-content;
+  flex: 1 1 480px;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
 }
 
-/* Едут две одинаковые половинки, каждая своим слоем на свою ширину. Один слой на всю ленту выходил
-   шириной в тысячи пикселей: браузер дорисовывал его кусками, и на ходу часть ленты пропадала. */
-.notes-line__group {
+.decor__lead {
+  max-width: 30em;
+  font-size: 17px;
+  opacity: 0.9;
+}
+
+.decor__points {
   display: flex;
-  flex-shrink: 0;
-  backface-visibility: hidden;
-  will-change: transform;
-  animation: notes-run 70s linear infinite;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@keyframes notes-run {
-  to {
-    transform: translate3d(-100%, 0, 0);
+.decor__points li {
+  padding: var(--space-xs) var(--space-m);
+  border: 1px solid rgba(244, 241, 234, 0.35);
+  border-radius: 20px;
+  font-size: var(--fs-small);
+}
+
+.decor__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin-top: var(--space-s);
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.decor__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+
+.decor__fields .field {
+  flex: 1 1 200px;
+}
+
+.decor__comment {
+  min-height: 88px;
+}
+
+.decor__telegram {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-s);
+  min-height: 44px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity var(--transition);
+}
+
+@media (hover: hover) {
+  .decor__telegram:hover {
+    opacity: 0.75;
   }
 }
 
-.notes-line__word {
-  display: flex;
-  align-items: center;
+@media (max-width: 768px) {
+  .decor__media {
+    flex-basis: 100%;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .decor__form {
+    padding: var(--space-m);
+  }
+}
+
+/* Наши работы: лента фото с подписями. */
+
+.work {
+  margin: 0;
+}
+
+.work__image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-m);
+  background: var(--color-tile);
+  object-fit: cover;
+}
+
+.work__caption {
+  margin-top: var(--space-s);
   font-family: var(--font-display);
-  font-size: clamp(56px, 8vw, 128px);
+  font-size: 22px;
   font-weight: 800;
   line-height: 1;
-  color: var(--color-line);
   text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.notes-line__word::after {
-  content: "";
-  width: 0.14em;
-  height: 0.14em;
-  margin-inline: 0.35em;
-  border-radius: 50%;
-  background: var(--color-wood);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .notes-line__group {
-    animation: none;
-  }
 }
 
 /* Привезём, установим, праздник дома */

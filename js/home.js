@@ -1,4 +1,4 @@
-/* Главная: слои первого экрана за мышью и прокруткой, ленты деревьев и товаров к ёлке. */
+/* Главная: слои первого экрана за мышью и прокруткой, ленты деревьев и товаров к ёлке, заявка на декор. */
 (function (PB) {
   const { cardHtml, reveal, reduceMotion } = PB.ui;
   const store = PB.store;
@@ -54,11 +54,24 @@
     });
   }
 
+  // Заявка на декор: проверка полей общая с остальными формами, отправки в прототипе нет.
+  function initDecor() {
+    const form = document.querySelector('[data-decor-form]');
+    if (!form || !PB.forms) return;
+    PB.forms.bind(form);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!PB.forms.validate(form)) return;
+      form.innerHTML = PB.forms.successHtml('Заявка принята', 'Перезвоним в течение часа с&nbsp;8:00 до&nbsp;23:00 и посчитаем декор');
+    });
+  }
+
   function init() {
     renderRail('[data-trees]', store.trees);
     renderRail('[data-extras]', store.products.filter((product) => product.kind === 'extra'));
     initHero();
     initFaq();
+    initDecor();
   }
 
   document.addEventListener('DOMContentLoaded', init);

@@ -16,25 +16,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Spectral:ital@0;1&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/chrome.css?v=3">
-  <link rel="stylesheet" href="css/shell.css?v=3">
-  <link rel="stylesheet" href="css/menu.css?v=3">
-  <link rel="stylesheet" href="css/card.css?v=3">
-  <link rel="stylesheet" href="css/blocks.css?v=3">
-  <link rel="stylesheet" href="css/calc.css?v=3">
-  <link rel="stylesheet" href="css/home.css?v=3">
-  <link rel="stylesheet" href="css/ny.css?v=3">
-  <script src="js/ny.js?v=3"></script>
-  <script defer src="js/products-data.js?v=3"></script>
-  <script defer src="js/store.js?v=3"></script>
-  <script defer src="js/select.js?v=3"></script>
-  <script defer src="js/ui.js?v=3"></script>
-  <script defer src="js/search.js?v=3"></script>
-  <script defer src="js/menu.js?v=3"></script>
-  <script defer src="js/forms.js?v=3"></script>
-  <script defer src="js/calc.js?v=3"></script>
-  <script defer src="js/home.js?v=3"></script>
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/chrome.css?v=4">
+  <link rel="stylesheet" href="css/shell.css?v=4">
+  <link rel="stylesheet" href="css/menu.css?v=4">
+  <link rel="stylesheet" href="css/card.css?v=4">
+  <link rel="stylesheet" href="css/blocks.css?v=4">
+  <link rel="stylesheet" href="css/calc.css?v=4">
+  <link rel="stylesheet" href="css/home.css?v=4">
+  <link rel="stylesheet" href="css/ny.css?v=4">
+  <script src="js/ny.js?v=4"></script>
+  <script defer src="js/products-data.js?v=4"></script>
+  <script defer src="js/store.js?v=4"></script>
+  <script defer src="js/select.js?v=4"></script>
+  <script defer src="js/ui.js?v=4"></script>
+  <script defer src="js/search.js?v=4"></script>
+  <script defer src="js/menu.js?v=4"></script>
+  <script defer src="js/forms.js?v=4"></script>
+  <script defer src="js/calc.js?v=4"></script>
+  <script defer src="js/home.js?v=4"></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -146,13 +146,6 @@
     </section>
     <div class="ny-strip ny-strip--hero" aria-hidden="true"></div>
 
-    <div class="notes-line" aria-hidden="true">
-      <div class="notes-line__track">
-        <div class="notes-line__group"><span class="notes-line__word">Пихта Нордмана</span><span class="notes-line__word">Пихта Фразера</span><span class="notes-line__word">Голубая ель</span><span class="notes-line__word">Русская ель</span><span class="notes-line__word">Сосна</span><span class="notes-line__word">Дед Мороз привезёт</span></div>
-        <div class="notes-line__group"><span class="notes-line__word">Пихта Нордмана</span><span class="notes-line__word">Пихта Фразера</span><span class="notes-line__word">Голубая ель</span><span class="notes-line__word">Русская ель</span><span class="notes-line__word">Сосна</span><span class="notes-line__word">Дед Мороз привезёт</span></div>
-      </div>
-    </div>
-
     <section class="section" id="trees">
       <div class="container">
         <div class="section__head">
@@ -171,6 +164,95 @@
         </div>
         <div class="rail" data-trees data-reveal="1"></div>
         <a class="button button--ghost button--wide section__all" href="catalog.html">Весь каталог</a>
+      </div>
+    </section>
+
+    <section class="section decor" id="decor">
+      <div class="container decor__inner">
+        <div class="decor__media" data-reveal="0">
+          <img class="decor__image" src="img/works/work-velvet.webp" alt="Ёлка, украшенная зелёным бархатом" width="900" height="1200" loading="lazy">
+        </div>
+        <div class="decor__content" data-reveal="1">
+          <h2 class="title title--size_h2">Декор ёлки под&nbsp;ключ</h2>
+          <p class="decor__lead">Украсим ёлку дома, в офисе или ресторане. Подберём стиль, привезём игрушки и нарядим.</p>
+          <ul class="decor__points">
+            <li>Стиль под ваш интерьер</li>
+            <li>Игрушки, ленты и гирлянды привезём сами</li>
+            <li>Ёлка и декор одним заказом</li>
+          </ul>
+          <form class="decor__form" data-decor-form>
+            <div class="decor__fields">
+              <label class="field">
+                <span class="field__label">Имя</span>
+                <input class="field__input" name="name" type="text" data-rule="name" autocomplete="name">
+                <span class="field__error" aria-live="polite"><span class="field__error-text"></span></span>
+              </label>
+              <label class="field">
+                <span class="field__label">Телефон</span>
+                <input class="field__input" name="phone" type="tel" data-rule="phone" autocomplete="tel" inputmode="tel">
+                <span class="field__error" aria-live="polite"><span class="field__error-text"></span></span>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label">Высота ёлки и пожелания</span>
+              <textarea class="field__input field__input--area decor__comment" name="comment"></textarea>
+            </label>
+            <button class="button button--wide" type="submit">Рассчитать стоимость</button>
+            <div class="consent">
+              <label class="check">
+                <input class="check__input" type="checkbox" data-consent>
+                <span class="check__box"><svg class="icon icon--size_s" aria-hidden="true"><use href="#check"></use></svg></span>
+                <span>Даю согласие на обработку <a class="check__link" href="privacy.html" target="_blank" rel="noopener">персональных данных</a></span>
+              </label>
+              <span class="field__error consent__error" aria-live="polite"><span class="field__error-text"><span class="consent__text">Подтвердите согласие</span></span></span>
+            </div>
+          </form>
+          <a class="decor__telegram" href="https://t.me/veracherrr" target="_blank" rel="noopener">Или напишите в Telegram<svg class="icon icon--size_s" aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="title title--size_h2" data-reveal="0">Наши работы</h2>
+          <div class="section__tools">
+            <div class="arrows">
+              <button class="icon-button arrows__button" type="button" data-scroll="-1" data-scroll-target="[data-works]" aria-label="Назад">
+                <svg class="icon" aria-hidden="true"><use href="#arrow-left"></use></svg>
+              </button>
+              <button class="icon-button arrows__button" type="button" data-scroll="1" data-scroll-target="[data-works]" aria-label="Вперёд">
+                <svg class="icon" aria-hidden="true"><use href="#arrow-right"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="rail works" data-works data-reveal="1">
+          <figure class="rail__item work">
+            <img class="work__image" src="img/works/work-blue-bows.webp" alt="Высокая ёлка у лестницы с синими бантами" width="900" height="1200" loading="lazy">
+            <figcaption class="work__caption">Синие банты</figcaption>
+          </figure>
+          <figure class="rail__item work">
+            <img class="work__image" src="img/works/work-bagels.webp" alt="Ёлка в русском стиле с баранками и флажками" width="900" height="1200" loading="lazy">
+            <figcaption class="work__caption">Баранки и флажки</figcaption>
+          </figure>
+          <figure class="rail__item work">
+            <img class="work__image" src="img/works/work-frames.webp" alt="Ветки ёлки с рамками для фото и свечами" width="900" height="1200" loading="lazy">
+            <figcaption class="work__caption">Рамки и свечи</figcaption>
+          </figure>
+          <figure class="rail__item work">
+            <img class="work__image" src="img/works/work-navy.webp" alt="Ёлка с тёмно-синими и золотыми шарами" width="900" height="1200" loading="lazy">
+            <figcaption class="work__caption">Тёмно-синий с золотом</figcaption>
+          </figure>
+          <figure class="rail__item work">
+            <img class="work__image" src="img/works/work-bunting.webp" alt="Ёлка с белыми флажками и огоньками" width="900" height="1200" loading="lazy">
+            <figcaption class="work__caption">Белые флажки</figcaption>
+          </figure>
+          <figure class="rail__item work">
+            <img class="work__image" src="img/works/work-velvet.webp" alt="Ёлка с зелёными бархатными бантами и шарами" width="900" height="1200" loading="lazy">
+            <figcaption class="work__caption">Изумрудный бархат</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
