@@ -1,0 +1,41 @@
+    <section class="section section--tight catalog-page">
+      <div class="container catalog">
+        <div class="catalog__head">
+          <h1 class="title title--size_h1 catalog__title">Каталог</h1>
+          <p class="catalog__count" data-count></p>
+        </div>
+        <div class="catalog__layout">
+          <aside class="catalog__aside" aria-label="Фильтры" data-filter-aside></aside>
+          <div class="catalog__main">
+            <div class="catalog__top" data-catalog-bar>
+              <div class="chips catalog__chips" data-chips></div>
+              <button class="button button--ghost button--size_s catalog__filter-open" type="button" data-open="catalog-filter">
+                <svg class="icon icon--size_s" aria-hidden="true"><use href="#sliders"></use></svg>
+                Фильтры
+                <span class="catalog__filter-badge" data-filter-badge hidden></span>
+              </button>
+              <div class="catalog__sort-slot" data-sort-slot></div>
+            </div>
+            <div class="catalog__status">
+              <p class="catalog__tag" data-query hidden>
+                <span data-query-text></span>
+                <button class="catalog__tag-clear" type="button" aria-label="Сбросить запрос" data-query-clear>
+                  <svg class="icon icon--size_s" aria-hidden="true"><use href="#close"></use></svg>
+                </button>
+              </p>
+              <p class="catalog__tag" data-fav-tag hidden>
+                <span>Избранное</span>
+                <button class="catalog__tag-clear" type="button" aria-label="Показать все товары" data-fav-clear>
+                  <svg class="icon icon--size_s" aria-hidden="true"><use href="#close"></use></svg>
+                </button>
+              </p>
+            </div>
+            <div class="grid catalog__grid" data-grid></div>
+            <div class="catalog__empty" data-empty hidden>
+              <p>Ничего не нашлось</p>
+              <button class="button button--ghost" type="button" data-reset>Сбросить фильтры</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

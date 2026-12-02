@@ -353,3 +353,11 @@
     display: none;
   }
 }
+
+/* Метка не заходит под сердечко: длинная («Выбор покупателей») в узкой карточке сокращается многоточием. */
+.card__badge {
+  max-width: calc(100% - 2 * var(--space-m) - 44px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
