@@ -157,7 +157,7 @@
     return PB.OPTIONS
       .filter((option) => opts[option.id] !== option.choices[0].id)
       .map((option) => `${option.label}: ${store.choice(option.id, opts[option.id]).label.toLowerCase()}`)
-      .join(', ');
+      .join('; ');
   }
 
   function optionSelectsHtml(opts) {

@@ -1,0 +1,149 @@
+/* Информационные страницы: доставка, контакты, оферта, политика. */
+
+.info__title {
+  margin-bottom: var(--space-xl);
+}
+
+.info__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-l);
+}
+
+.info__card {
+  display: flex;
+  flex: 1 1 400px;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+}
+
+.info__card--wide {
+  flex-basis: 100%;
+}
+
+.info__text {
+  max-width: 62ch;
+}
+
+.info__rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.info__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-m);
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--color-line);
+}
+
+.info__row-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.info__row-note {
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+.info__row-price {
+  font-weight: 600;
+}
+
+.info__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.info__chip {
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-s);
+  background: var(--color-paper);
+}
+
+.info__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin: 0;
+}
+
+.info__fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-m);
+}
+
+.info__fact dt {
+  flex: 0 0 140px;
+  color: var(--color-muted);
+}
+
+.info__fact dd {
+  flex: 1 1 200px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.info__link {
+  border-bottom: 1px solid currentColor;
+  transition: color var(--transition);
+}
+
+@media (hover: hover) {
+  .info__link:hover {
+    color: var(--color-wood);
+  }
+}
+
+/* Оферта и политика: длинный текст одной колонкой. */
+
+.doc {
+  max-width: 760px;
+}
+
+.doc__meta {
+  margin-bottom: var(--space-xl);
+  color: var(--color-muted);
+}
+
+.doc__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding-block: var(--space-l);
+  border-top: 1px solid var(--color-line);
+}
+
+.doc__heading {
+  margin-bottom: var(--space-xs);
+}
+
+.doc__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-left: var(--space-l);
+  list-style: disc;
+}
+
+@media (max-width: 768px) {
+  .info__card {
+    padding: var(--space-m);
+  }
+
+  .info__fact dt {
+    flex-basis: 100%;
+  }
+}

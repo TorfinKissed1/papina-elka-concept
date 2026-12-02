@@ -1,0 +1,92 @@
+    <section class="section section--tight">
+      <div class="container">
+        <div data-checkout>
+          <h1 class="title title--size_h1 checkout__title">Оформление заказа</h1>
+          <div class="checkout">
+            <form class="checkout__form" data-order-form>
+              <fieldset class="checkout__group">
+                <legend class="title title--size_h3 checkout__legend">Контакты</legend>
+                <div class="checkout__fields">
+                  <label class="field checkout__field">
+                    <span class="field__label">Имя</span>
+                    <input class="field__input" name="name" type="text" data-rule="name" autocomplete="name">
+                    <span class="field__error" aria-live="polite"><span class="field__error-text"></span></span>
+                  </label>
+                  <label class="field checkout__field">
+                    <span class="field__label">Телефон</span>
+                    <input class="field__input" name="phone" type="tel" inputmode="tel" data-rule="phone" autocomplete="tel">
+                    <span class="field__error" aria-live="polite"><span class="field__error-text"></span></span>
+                  </label>
+                  <label class="field checkout__field checkout__field--wide">
+                    <span class="field__label">Электронная почта, необязательно</span>
+                    <input class="field__input" name="email" type="email" inputmode="email" data-rule="email" autocomplete="email">
+                    <span class="field__error" aria-live="polite"><span class="field__error-text"></span></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__group">
+                <legend class="title title--size_h3 checkout__legend">Получение</legend>
+                <div class="checkout__choices" data-delivery-choices></div>
+                <div class="checkout__courier checkout__courier--open" data-courier>
+                  <div class="checkout__courier-inner">
+                    <div class="checkout__courier-fields">
+                      <label class="field">
+                        <span class="field__label">Адрес</span>
+                        <input class="field__input" name="address" type="text" data-rule="address" autocomplete="street-address">
+                        <span class="field__error" aria-live="polite"><span class="field__error-text"></span></span>
+                      </label>
+                      <div class="field">
+                        <span class="field__label" id="days-label">Дата</span>
+                        <div class="checkout__days" role="radiogroup" aria-labelledby="days-label" data-days></div>
+                      </div>
+                      <div class="field">
+                        <span class="field__label">Время</span>
+                        <div data-interval></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__group">
+                <legend class="title title--size_h3 checkout__legend">Оплата</legend>
+                <div class="checkout__choices" data-payment-choices></div>
+              </fieldset>
+
+              <label class="field">
+                <span class="field__label">Комментарий к заказу</span>
+                <textarea class="field__input field__input--area" name="comment"></textarea>
+              </label>
+
+              <div class="checkout__confirm">
+                <button class="button button--wide" type="submit" data-submit>Оформить заказ</button>
+                <div data-consent-slot></div>
+              </div>
+            </form>
+
+            <aside class="checkout__summary" data-summary-box>
+              <div class="checkout__summary-head">
+                <h2 class="title title--size_h3">Ваш заказ</h2>
+                <button class="link" type="button" data-open="cart">Изменить</button>
+              </div>
+              <button class="checkout__toggle" type="button" aria-expanded="false" data-summary-toggle>
+                <span class="title title--size_h3">Ваш заказ</span>
+                <span class="checkout__toggle-sum" data-summary-sum></span>
+                <svg class="icon icon--size_s checkout__toggle-arrow" aria-hidden="true"><use href="#chevron-down"></use></svg>
+              </button>
+              <div class="checkout__summary-body">
+                <div class="checkout__summary-inner" data-summary></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="checkout-done" data-order-done hidden></div>
+
+        <div class="checkout-empty" data-order-empty hidden>
+          <h1 class="title title--size_h1">Корзина пуста</h1>
+          <a class="button" href="catalog.html">Перейти в каталог</a>
+        </div>
+      </div>
+    </section>

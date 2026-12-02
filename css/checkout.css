@@ -1,0 +1,311 @@
+.checkout__title {
+  margin-bottom: var(--space-xl);
+}
+
+.checkout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-xl) var(--space-2xl);
+}
+
+.checkout__form {
+  display: flex;
+  flex: 3 1 460px;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.checkout__legend {
+  margin-bottom: var(--space-m);
+}
+
+.checkout__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+
+.checkout__field {
+  flex: 1 1 240px;
+}
+
+.checkout__field--wide {
+  flex-basis: 100%;
+}
+
+.checkout__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.checkout__choice-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.checkout__choice-price {
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+/* Адрес, дата и время раскрываются только для курьера. */
+.checkout__courier {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition);
+}
+
+.checkout__courier--open {
+  grid-template-rows: 1fr;
+}
+
+.checkout__courier-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.checkout__courier-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-top: var(--space-m);
+}
+
+.checkout__days {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-s);
+}
+
+.checkout__day {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.checkout__day-input {
+  position: absolute;
+  opacity: 0;
+}
+
+.checkout__day-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: var(--space-s);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-s);
+  background: var(--color-surface);
+  line-height: 1.25;
+  text-align: center;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.checkout__day-top {
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+  transition: color var(--transition);
+}
+
+.checkout__day-bottom {
+  font-weight: 500;
+}
+
+.checkout__day-input:checked + .checkout__day-body {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.checkout__day-input:checked + .checkout__day-body .checkout__day-top {
+  color: var(--color-paper);
+}
+
+.checkout__day-input:focus-visible + .checkout__day-body {
+  outline: 2px solid var(--color-wood);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .checkout__day:hover .checkout__day-body {
+    border-color: var(--color-ink);
+  }
+}
+
+@media (min-width: 640px) {
+  .checkout__days {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+.checkout__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* Состав заказа */
+
+.checkout__summary {
+  position: sticky;
+  top: calc(var(--header-height) + var(--header-search-height, 0px) + var(--space-l));
+  flex: 2 1 340px;
+  min-width: 0;
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+}
+
+.checkout__summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: var(--space-s);
+}
+
+.checkout__toggle {
+  display: none;
+}
+
+.checkout__summary-body {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.checkout__summary-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.checkout__totals {
+  margin-top: var(--space-m);
+}
+
+/* На узком экране состав свёрнут над формой, в строке виден итог. */
+@media (max-width: 1024px) {
+  .checkout__summary {
+    position: static;
+    order: -1;
+    flex-basis: 100%;
+    padding-block: var(--space-m);
+  }
+
+  .checkout__summary-head {
+    display: none;
+  }
+
+  .checkout__toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    width: 100%;
+    min-height: 44px;
+    text-align: left;
+  }
+
+  .checkout__toggle-sum {
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  .checkout__toggle-arrow {
+    transition: transform var(--transition);
+  }
+
+  .checkout__summary--open .checkout__toggle-arrow {
+    transform: rotate(180deg);
+  }
+
+  .checkout__summary-body {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--transition);
+  }
+
+  .checkout__summary--open .checkout__summary-body {
+    grid-template-rows: 1fr;
+  }
+
+  /* Свёрнутые ссылки состава не должны ловить Tab. */
+  .checkout__summary-inner {
+    visibility: hidden;
+    transition: visibility 0s linear 0.3s;
+  }
+
+  .checkout__summary--open .checkout__summary-inner {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .checkout__summary-content {
+    padding-top: var(--space-s);
+  }
+}
+
+/* Заказ принят и пустая корзина */
+
+.checkout-done {
+  max-width: 640px;
+}
+
+.checkout-done__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0 0 var(--space-l);
+}
+
+.checkout-done__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-m);
+}
+
+.checkout-done__row dt {
+  flex: 0 0 120px;
+  color: var(--color-muted);
+}
+
+.checkout-done__row dd {
+  flex: 1 1 200px;
+  margin: 0;
+}
+
+.checkout-done__order {
+  margin-bottom: var(--space-l);
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+}
+
+.checkout-done__bank {
+  flex-basis: 100%;
+}
+
+.checkout-done__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+@media (max-width: 768px) {
+  .checkout-done__actions .button {
+    width: 100%;
+  }
+}
+
+.checkout-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-l);
+}
