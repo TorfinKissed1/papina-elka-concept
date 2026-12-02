@@ -94,9 +94,148 @@
   aspect-ratio: 2 / 3;
 }
 
+/* Фото лентой: пальцем листается само, мышью стрелками и миниатюрами. */
+.gallery__slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery__slides::-webkit-scrollbar {
+  display: none;
+}
+
 .gallery__image {
+  flex: 0 0 100%;
   object-fit: contain;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+
+/* Переход с карточки: имя перехода может быть только у одного фото на странице. */
+.gallery__image--lead {
   view-transition-name: product-image;
+}
+
+/* Стрелки внизу слева: справа во всю высоту стоит стрелка высоты дерева. */
+.gallery__arrow {
+  position: absolute;
+  bottom: var(--space-s);
+  z-index: 1;
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.gallery__arrow--prev {
+  left: var(--space-s);
+}
+
+.gallery__arrow--next {
+  left: calc(var(--space-s) * 2 + 44px);
+}
+
+.gallery__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+
+.gallery__thumb {
+  width: 64px;
+  aspect-ratio: 2 / 3;
+  border: 2px solid transparent;
+  transition: border-color var(--transition);
+}
+
+.gallery__thumb--active {
+  border-color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .gallery__thumb:not(.gallery__thumb--active):hover {
+    border-color: var(--color-line);
+  }
+}
+
+/* Просмотр фото на весь экран: тёмный фон, фото целиком, листается пальцем и стрелками. */
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.viewer__slides {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewer__slides::-webkit-scrollbar {
+  display: none;
+}
+
+.viewer__image {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  scroll-snap-align: start;
+}
+
+.viewer__close,
+.viewer__arrow {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.viewer__close {
+  top: var(--space-m);
+  right: var(--space-m);
+}
+
+.viewer__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.viewer__arrow--prev {
+  left: var(--space-m);
+}
+
+.viewer__arrow--next {
+  right: var(--space-m);
+}
+
+.viewer__count {
+  flex-shrink: 0;
+  padding: var(--space-s) 0 max(var(--space-m), env(safe-area-inset-bottom));
+  font-size: var(--fs-small);
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* На тач-экране фото листают пальцем: стрелки только мешают. */
+@media (hover: none) {
+  .gallery__arrow,
+  .viewer__arrow {
+    display: none;
+  }
 }
 
 .height-mark {
@@ -107,6 +246,7 @@
   display: flex;
   gap: var(--space-s);
   color: var(--color-ink);
+  pointer-events: none;
 }
 
 .height-mark__label {

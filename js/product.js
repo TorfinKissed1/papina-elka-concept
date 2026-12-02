@@ -1,6 +1,6 @@
 /* Страница товара: галерея со стрелкой высоты, выбор высоты, опции, итог, описание, «С этим товаром покупают». */
 (function (PB) {
-  const { esc, icon, productImage, productUrl, likeHtml, cardHtml, variantPrice, addToCart, openRequest, reveal } = PB.ui;
+  const { esc, icon, productUrl, likeHtml, cardHtml, variantPrice, addToCart, openRequest, reveal } = PB.ui;
   const store = PB.store;
 
   // «Купить ...» стоит в винительном падеже, из названия его не получить.
@@ -117,6 +117,25 @@
       <button class="button button--ghost buy__button" type="button" data-open="cart">Перейти в корзину</button>`;
   }
 
+  // Все фото товара лентой; стрелки и миниатюры только когда фото больше одного. Нажатие на фото открывает
+  // просмотр на весь экран (js/gallery.js). Имя перехода с карточки получает только первое фото.
+  function galleryHtml(product, mark) {
+    const photos = PB.ui.productImages(product);
+    const slides = photos.map((src, index) => `<img class="tile__image gallery__image${index ? '' : ' gallery__image--lead'}"
+      src="${src}" alt="${esc(product.title)}${index ? `, фото ${index + 1}` : ''}" width="1024" height="1536"${index ? ' loading="lazy"' : ''}>`).join('');
+    if (photos.length < 2) return `<div class="tile gallery"><div class="gallery__slides" data-slides>${slides}</div>${mark}</div>`;
+    const thumbs = photos.map((src, index) => `<button class="tile gallery__thumb" type="button" data-thumb="${index}"
+      aria-label="Фото ${index + 1}"><img class="tile__image" src="${src}" alt="" width="96" height="144" loading="lazy"></button>`).join('');
+    return `
+      <div class="tile gallery">
+        <div class="gallery__slides" data-slides>${slides}</div>
+        ${mark}
+        <button class="icon-button gallery__arrow gallery__arrow--prev" type="button" data-gallery-step="-1" aria-label="Предыдущее фото">${icon('arrow-left')}</button>
+        <button class="icon-button gallery__arrow gallery__arrow--next" type="button" data-gallery-step="1" aria-label="Следующее фото">${icon('arrow-right')}</button>
+      </div>
+      <div class="gallery__thumbs" data-thumbs>${thumbs}</div>`;
+  }
+
   function heroHtml(product, item, opts) {
     const isTree = product.kind === 'tree';
     const crumbGroup = `<a class="crumbs__link" href="catalog.html?group=${product.group}">${esc(groupTitle(product))}</a>`;
@@ -129,11 +148,8 @@
       : '';
     return `
       <div class="product">
-        <div class="product__gallery">
-          <div class="tile gallery">
-            <img class="tile__image gallery__image" src="${productImage(product)}" alt="${esc(product.title)}" width="1024" height="1536">
-            ${mark}
-          </div>
+        <div class="product__gallery" data-product-gallery>
+          ${galleryHtml(product, mark)}
         </div>
         <div class="product__info">
           <nav class="crumbs" aria-label="Путь по сайту">
@@ -202,6 +218,7 @@
 
     document.title = `${product.title}, купить с доставкой: Папина ёлка`;
     root.innerHTML = heroHtml(product, item, opts);
+    PB.gallery.mountProductGallery(root.querySelector('[data-product-gallery]'), product);
 
     const details = document.querySelector('[data-details]');
     details.querySelector('.container').innerHTML = detailsHtml(product, item);

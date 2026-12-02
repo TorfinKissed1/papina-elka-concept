@@ -19,8 +19,30 @@
     return [many, one, few, few, few][count % 10] || many;
   }
 
+  // У дерева несколько фото (голое и наряженные), у допов одно: где нужна одна картинка, берётся первая.
+  function productImages(product) {
+    return (product.images || [product.image]).map((name) => `img/gen/${name}`);
+  }
+
   function productImage(product) {
-    return `img/gen/${product.image}`;
+    return productImages(product)[0];
+  }
+
+  // В карточке не больше трёх фото: их листают наведением мыши или пальцем.
+  const CARD_PHOTOS = 3;
+
+  function cardMediaHtml(product, badge) {
+    const photos = productImages(product).slice(0, CARD_PHOTOS);
+    const slides = photos.map((src, index) => `<img class="tile__image card__image card__slide" src="${src}"
+      alt="${index ? '' : esc(product.title)}" width="1024" height="1536" loading="lazy">`).join('');
+    const dots = photos.length > 1
+      ? `<span class="card__dots" aria-hidden="true">${photos.map((src, index) => `<span class="card__dot${index ? '' : ' card__dot--active'}"></span>`).join('')}</span>`
+      : '';
+    return `<span class="tile card__media"${photos.length > 1 ? ' data-gallery' : ''}>
+        <span class="card__slides" data-slides>${slides}</span>
+        ${dots}
+        <span class="card__badge" data-card-badge${badge ? '' : ' hidden'}>${esc(badge)}</span>
+      </span>`;
   }
 
   function productUrl(product, variantId = '') {
@@ -77,10 +99,7 @@
     const modifiers = `${isTree ? '' : ' card--extra'}${hasVariants ? ' card--variants' : ''}`;
     return `
       <article class="card${modifiers}" data-card="${esc(product.slug)}" data-variant="${esc(item.id)}">
-        <span class="tile card__media">
-          <img class="tile__image card__image" src="${productImage(product)}" alt="${esc(product.title)}" width="1024" height="1536" loading="lazy">
-          <span class="card__badge" data-card-badge${badge ? '' : ' hidden'}>${esc(badge)}</span>
-        </span>
+        ${cardMediaHtml(product, badge)}
         ${likeHtml(product, 'card__like')}
         <h3 class="title title--size_h3 card__title"><a class="card__link" href="${productUrl(product)}">${esc(product.title)}</a></h3>
         <p class="card__text">${esc(product.short)}</p>
@@ -517,7 +536,7 @@
   }
 
   PB.ui = {
-    esc, icon, plural, productImage, productUrl, variantPrice, variantSelectHtml, likeHtml, cardHtml, buyButtonHtml,
+    esc, icon, plural, productImage, productImages, productUrl, variantPrice, variantSelectHtml, likeHtml, cardHtml, buyButtonHtml,
     openDialog, closeDialog, mountDialog, dialogHead, cartListHtml, totalsHtml, optionsSummary, optionSelectsHtml, optionMeta,
     addToCart, openRequest, toast, reveal, reduceMotion,
   };

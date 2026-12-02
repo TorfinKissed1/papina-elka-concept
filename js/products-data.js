@@ -37,7 +37,7 @@ window.PB_PRODUCTS = [
     defaultVariant: '175-200',
     options: true,
     badge: 'Хит продаж',
-    image: 'p-nordmann.webp',
+    images: ['g-nordmann-1.webp', 'g-nordmann-2.webp', 'g-nordmann-3.webp'],
     related: ['stand', 'liquid', 'bag', 'garland'],
   },
   {
@@ -68,7 +68,7 @@ window.PB_PRODUCTS = [
     ],
     defaultVariant: '125-150',
     options: true,
-    image: 'p-nordmann-pot.webp',
+    images: ['g-nordmann-pot-1.webp', 'g-nordmann-pot-2.webp', 'g-nordmann-pot-3.webp'],
     related: ['liquid', 'garland', 'wreath', 'bag'],
   },
   {
@@ -99,7 +99,7 @@ window.PB_PRODUCTS = [
     ],
     defaultVariant: '150-175',
     options: true,
-    image: 'p-fraser.webp',
+    images: ['g-fraser-1.webp', 'g-fraser-2.webp', 'g-fraser-3.webp'],
     related: ['stand', 'liquid', 'bag', 'wreath'],
   },
   {
@@ -129,7 +129,7 @@ window.PB_PRODUCTS = [
     ],
     defaultVariant: '100-125',
     options: true,
-    image: 'p-blue-spruce.webp',
+    images: ['g-blue-spruce-1.webp', 'g-blue-spruce-2.webp', 'g-blue-spruce-3.webp'],
     related: ['liquid', 'garland', 'wreath', 'bag'],
   },
   {
@@ -159,7 +159,7 @@ window.PB_PRODUCTS = [
     ],
     defaultVariant: 'kirov',
     options: true,
-    image: 'p-russian-spruce.webp',
+    images: ['g-russian-spruce-1.webp', 'g-russian-spruce-2.webp', 'g-russian-spruce-3.webp'],
     related: ['stand', 'liquid', 'bag', 'garland'],
   },
   {
@@ -188,7 +188,7 @@ window.PB_PRODUCTS = [
     ],
     defaultVariant: '100-250',
     options: true,
-    image: 'p-pine.webp',
+    images: ['g-pine-1.webp', 'g-pine-2.webp', 'g-pine-3.webp'],
     related: ['stand', 'liquid', 'bag', 'garland'],
   },
   {
