@@ -1,9 +1,11 @@
 /* Прелоадер: держит экран, пока догружаются шрифты и картинки, чтобы страница не дёргалась у покупателя
    на глазах. Уходит, когда готовы шрифты и сработала загрузка страницы, но не раньше MIN_SHOW (иначе на
    быстром интернете он мелькает вспышкой) и не позже CAP: на слабом телефоне с медленным интернетом
-   показываем, что есть. Когда ушёл, на <html> ставится is-ready и
+   показываем, что есть. Когда ушёл, на <html> ставится is-ready (по нему стили прячут прелоадер) и
    приходит событие pb:ready: по нему стартует пробежка Деда Мороза на главной.
-   Подключается в <head> без defer. */
+   Подключается в <head> без defer и раньше стилей: скрипт после стилей ждёт их загрузки, и отсчёт CAP
+   начинался бы только тогда (медленный Google Fonts держал экран дольше потолка). Прелоадер при этом
+   прячется классом на <html>, а не на себе: к срабатыванию CAP его разметка может быть ещё не разобрана. */
 (function () {
   const MIN_SHOW = 800;
   const CAP = 3000;
@@ -14,7 +16,6 @@
     if (done) return;
     done = true;
     root.classList.add('is-ready');
-    document.querySelector('[data-preloader]')?.classList.add('preloader--done');
     document.dispatchEvent(new CustomEvent('pb:ready'));
   }
 
@@ -22,8 +23,11 @@
     if (document.readyState === 'complete') resolve();
     else window.addEventListener('load', resolve, { once: true });
   });
+  // fonts.ready берём после загрузки страницы: до разбора стилей шрифты ещё не начали грузиться,
+  // и взятое заранее обещание выполнилось бы сразу.
+  const fontsReady = loaded.then(() => (document.fonts ? document.fonts.ready : null));
   const shownEnough = new Promise((resolve) => { setTimeout(resolve, MIN_SHOW); });
-  Promise.all([loaded, document.fonts ? document.fonts.ready : null, shownEnough]).then(finish, finish);
+  Promise.all([fontsReady, shownEnough]).then(finish, finish);
   setTimeout(finish, CAP);
   // Страница вернулась из кеша «назад»: всё уже загружено, прелоадер не нужен.
   window.addEventListener('pageshow', (event) => { if (event.persisted) finish(); });
