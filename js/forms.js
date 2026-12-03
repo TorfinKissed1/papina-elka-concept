@@ -168,5 +168,5 @@
     openDialog(requestDialog);
   }
 
-  PB.forms = { bind, validate, fieldHtml, consentHtml, offerConsentHtml, successHtml, openRequest };
+  PB.forms = { bind, validate, offerConsentHtml, successHtml, openRequest };
 })(window.PB);

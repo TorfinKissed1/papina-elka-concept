@@ -266,7 +266,6 @@ window.PB = window.PB || {};
   PB.DELIVERY = DELIVERY;
   PB.GROUPS = GROUPS;
   PB.money = (value) => `${value.toLocaleString('ru-RU')}&nbsp;₽`;
-  PB.moneyText = (value) => `${value.toLocaleString('ru-RU')} ₽`;
 
   PB.store = {
     products,

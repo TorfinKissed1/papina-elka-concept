@@ -62,12 +62,6 @@
   pointer-events: none;
 }
 
-@media (max-width: 768px) {
-  .theme-ny {
-    --ny-top-height: 26px;
-  }
-}
-
 @media (max-width: 480px) {
   .ny-branches__corner {
     width: 32vw;

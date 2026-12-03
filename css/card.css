@@ -337,49 +337,8 @@
   white-space: nowrap;
 }
 
-.price__old {
-  font-size: var(--fs-small);
-  font-weight: 400;
-  color: var(--color-muted);
-  text-decoration: line-through;
-}
-
 .price--size_l {
   font-size: 32px;
-}
-
-.price--size_l .price__old {
-  font-size: 18px;
-}
-
-/* Выбор объёма */
-
-.volumes {
-  display: inline-flex;
-  gap: var(--space-xs);
-}
-
-.volumes__option {
-  min-width: 50px;
-  min-height: 36px;
-  padding: 0 8px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-s);
-  font-size: var(--fs-small);
-  white-space: nowrap;
-  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
-}
-
-.volumes__option--active {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-
-@media (hover: hover) {
-  .volumes__option:not(.volumes__option--active):hover {
-    border-color: var(--color-ink);
-  }
 }
 
 /* Сетка каталога и лента с прокруткой вбок */

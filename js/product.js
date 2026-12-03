@@ -124,7 +124,7 @@
   function galleryHtml(product, mark) {
     const photos = PB.ui.productImages(product);
     const slides = photos.map((src, index) => `<img class="tile__image gallery__image${index ? '' : ' gallery__image--lead'}"
-      src="${src}" alt="${esc(product.title)}${index ? `, фото ${index + 1}` : ''}" width="1024" height="1536"${index ? ' loading="lazy"' : ''}>`).join('');
+      src="${src}" alt="${esc(product.title)}${index ? `, фото ${index + 1}` : ''}" width="1024" height="1536"${index ? ' loading="lazy"' : ' fetchpriority="high"'}>`).join('');
     if (photos.length < 2) return `<div class="tile gallery"><div class="gallery__slides" data-slides>${slides}</div>${mark}</div>`;
     const thumbs = photos.map((src, index) => `<button class="tile gallery__thumb" type="button" data-thumb="${index}"
       aria-label="Фото ${index + 1}"><img class="tile__image" src="${src}" alt="" width="96" height="144" loading="lazy"></button>`).join('');

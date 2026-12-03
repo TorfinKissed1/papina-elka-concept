@@ -193,11 +193,6 @@
   text-transform: uppercase;
 }
 
-.filter__amount {
-  font-size: var(--fs-small);
-  color: var(--color-muted);
-}
-
 @media (hover: hover) {
   .filter__reset:not(:disabled):hover {
     color: var(--color-wood);

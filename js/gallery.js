@@ -115,5 +115,5 @@
     openViewer(images.map((node) => node.currentSrc || node.src), images.indexOf(image), 'Отзыв');
   });
 
-  PB.gallery = { mountProductGallery, openViewer };
+  PB.gallery = { mountProductGallery };
 })(window.PB);

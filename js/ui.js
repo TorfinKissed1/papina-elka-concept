@@ -580,8 +580,8 @@
   }
 
   PB.ui = {
-    esc, icon, plural, productImage, productImages, productUrl, variantPrice, variantSelectHtml, likeHtml, cardHtml, buyButtonHtml,
-    openDialog, closeDialog, mountDialog, dialogHead, cartListHtml, totalsHtml, optionsSummary, optionSelectsHtml, optionMeta,
+    esc, icon, plural, productImage, productImages, productUrl, variantPrice, likeHtml, cardHtml,
+    openDialog, closeDialog, mountDialog, dialogHead, cartListHtml, totalsHtml, optionMeta,
     addToCart, openRequest, toast, reveal, reduceMotion,
   };
 

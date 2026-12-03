@@ -12,38 +12,6 @@
   }
 }
 
-/* Бегущая строка акции */
-
-.ticker {
-  display: flex;
-  overflow: hidden;
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-
-.ticker__track {
-  display: flex;
-  flex-shrink: 0;
-  animation: ticker-run 40s linear infinite;
-}
-
-.ticker__item {
-  flex-shrink: 0;
-  padding: 7px var(--space-l);
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-@keyframes ticker-run {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* Шапка */
 
 .header {
@@ -233,21 +201,11 @@
   border: 1px solid var(--color-line);
 }
 
-.arrows--light .arrows__button {
-  border-color: rgba(243, 238, 229, 0.4);
-}
-
 @media (hover: hover) {
   .arrows__button:hover {
     border-color: var(--color-ink);
     background: var(--color-ink);
     color: var(--color-paper);
-  }
-
-  .arrows--light .arrows__button:hover {
-    border-color: var(--color-paper);
-    background: var(--color-paper);
-    color: var(--color-ink);
   }
 }
 
@@ -363,10 +321,6 @@
 
 .dialog--closing::backdrop {
   animation: fade-out 0.2s ease-in forwards;
-}
-
-.dialog--wide {
-  width: min(980px, 100vw - 2 * var(--gutter));
 }
 
 /* Панель во всю высоту выезжает справа. */
@@ -621,37 +575,6 @@
   }
 }
 
-/* Прогресс сета «три по 10 мл» */
-
-.set-progress {
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
-  margin-bottom: var(--space-m);
-  padding: var(--space-m);
-  border-radius: var(--radius-s);
-  background: var(--color-tile);
-  font-size: var(--fs-small);
-}
-
-.set-progress__dots {
-  display: flex;
-  flex-shrink: 0;
-  gap: 6px;
-}
-
-.set-progress__dot {
-  width: 14px;
-  height: 14px;
-  border: 1px solid var(--color-wood);
-  border-radius: 50%;
-  transition: background-color var(--transition);
-}
-
-.set-progress__dot--filled {
-  background: var(--color-wood);
-}
-
 .totals {
   display: flex;
   flex-direction: column;
@@ -664,10 +587,6 @@
   justify-content: space-between;
   gap: var(--space-m);
   font-size: 15px;
-}
-
-.totals__row--discount {
-  color: var(--color-wood);
 }
 
 .totals__row--total {
@@ -726,13 +645,6 @@
   to {
     opacity: 0;
     transform: translate(-50%, 20px);
-  }
-}
-
-/* Галочка согласия (блок в base.css): ховер рамки. */
-@media (hover: hover) {
-  .check:hover .check__box {
-    border-color: var(--color-ink);
   }
 }
 
