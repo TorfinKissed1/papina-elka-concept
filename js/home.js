@@ -48,13 +48,19 @@
   }
 
   // Открытый вопрос закрывается плавно: на iPhone закрытие <details> само не анимируется (см. verstka).
+  // Нажатие во время закрытия оставляет вопрос открытым: снятый класс отменяет отложенное закрытие.
   function initFaq() {
     document.querySelectorAll('.faq__item').forEach((item) => {
       item.querySelector('summary').addEventListener('click', (event) => {
         if (!item.open || reduceMotion.matches) return;
         event.preventDefault();
+        if (item.classList.contains('faq__item--closing')) {
+          item.classList.remove('faq__item--closing');
+          return;
+        }
         item.classList.add('faq__item--closing');
         afterAnimation(item.querySelector('.faq__answer'), () => {
+          if (!item.classList.contains('faq__item--closing')) return;
           item.classList.remove('faq__item--closing');
           item.open = false;
         });
