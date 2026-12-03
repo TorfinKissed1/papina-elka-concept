@@ -419,6 +419,15 @@
   function start(hero, snow, brand, profile) {
     if (state !== 'waiting') return;
     revealBehind(hero, brand, run(hero, snow, profile));
+    // Подготовка сцены (кукла, брызги снега, буквы) занимает на слабом телефоне до сотни миллисекунд, и
+    // первые кадры бега пропадали: Дед Мороз прыгал вперёд, подбегая ко второй букве. Поэтому всё стоит
+    // на паузе, пока сцена отрисовывается за краем экрана, а через два кадра стартует разом.
+    const animations = hero.getAnimations({ subtree: true });
+    animations.forEach((animation) => animation.pause());
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const now = document.timeline.currentTime;
+      animations.forEach((animation) => { animation.startTime = now - animation.currentTime; });
+    }));
     state = 'running';
     clearTimeout(deadline);
     root.classList.remove('ded-b-intro--wait');
