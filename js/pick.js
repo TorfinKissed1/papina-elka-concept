@@ -10,6 +10,7 @@
 
   let dialog;
   let state;
+  let closeTimer;
 
   function heightsHtml(product, item) {
     return product.variants.map((entry) => {
@@ -80,7 +81,7 @@
     if (add) {
       const { product, item, opts } = state;
       addToCart(product, item.id, product.options ? { ...opts } : null, add);
-      setTimeout(() => closeDialog(dialog), CLOSE_DELAY);
+      closeTimer = setTimeout(() => closeDialog(dialog), CLOSE_DELAY);
       return;
     }
     if (event.target.closest('[data-pick-request]')) {
@@ -113,8 +114,11 @@
       }
       dialog.style.transition = 'transform 0.25s var(--ease-out)';
       dialog.style.transform = '';
-      dialog.addEventListener('transitionend', () => { dialog.style.transition = ''; }, { once: true });
     };
+    // transitionend всплывает и от кнопок листа: переход снимаем только по концу возврата самого листа.
+    dialog.addEventListener('transitionend', (event) => {
+      if (event.target === dialog && event.propertyName === 'transform') dialog.style.transition = '';
+    });
     handle.addEventListener('pointerup', release);
     handle.addEventListener('pointercancel', release);
   }
@@ -141,6 +145,8 @@
 
   function open(product) {
     if (!dialog) mount();
+    // Отложенное закрытие после «В корзину» не должно закрыть окно, открытое уже для другого дерева.
+    clearTimeout(closeTimer);
     state = { product, item: store.defaultVariant(product), opts: store.noOptions() };
     render();
     openDialog(dialog);

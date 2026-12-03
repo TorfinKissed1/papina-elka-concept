@@ -137,6 +137,20 @@
   // без запасного таймера окно так и осталось бы открытым.
   const CLOSE_FALLBACK = 500;
 
+  // Ждёт конца анимации самого node: animationend всплывает от вложенных элементов и приходит от ::backdrop.
+  function afterAnimation(node, done) {
+    const finish = () => {
+      node.removeEventListener('animationend', onEnd);
+      clearTimeout(timer);
+      done();
+    };
+    const onEnd = (event) => {
+      if (event.target === node && !event.pseudoElement) finish();
+    };
+    const timer = setTimeout(finish, CLOSE_FALLBACK);
+    node.addEventListener('animationend', onEnd);
+  }
+
   // Окно открыли, пока оно закрывалось: снятый класс отменяет закрытие в closeDialog.
   // Браузер ставит фокус на первую кнопку окна, обычно крестик, и рисует вокруг него кольцо. Фокус
   // переносится на само окно; поле с autofocus сохраняет свой.
@@ -154,19 +168,11 @@
     if (!dialog.open || dialog.classList.contains('dialog--closing')) return;
     if (reduceMotion.matches) return dialog.close(); // без анимации animationend не придёт
     dialog.classList.add('dialog--closing');
-    const finish = () => {
-      dialog.removeEventListener('animationend', onEnd);
-      clearTimeout(timer);
+    afterAnimation(dialog, () => {
       if (!dialog.classList.contains('dialog--closing')) return;
       dialog.classList.remove('dialog--closing');
       dialog.close();
-    };
-    // animationend всплывает от вложенных элементов и приходит от ::backdrop: ждём только само окно.
-    const onEnd = (event) => {
-      if (event.target === dialog && !event.pseudoElement) finish();
-    };
-    const timer = setTimeout(finish, CLOSE_FALLBACK);
-    dialog.addEventListener('animationend', onEnd);
+    });
   }
 
   function openedDialog() {
@@ -576,7 +582,7 @@
 
   PB.ui = {
     esc, icon, plural, productImage, productImages, productUrl, variantPrice, likeHtml, cardHtml,
-    openDialog, closeDialog, mountDialog, dialogHead, cartListHtml, totalsHtml, optionMeta,
+    afterAnimation, openDialog, closeDialog, mountDialog, dialogHead, cartListHtml, totalsHtml, optionMeta,
     addToCart, openRequest, toast, reveal, reduceMotion,
   };
 

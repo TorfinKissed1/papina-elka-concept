@@ -3,6 +3,9 @@
    Выбор сообщается событием pb:select на корневом .select, в detail лежит value. */
 (function (PB) {
   const SWIPE_CLOSE = 60;
+  // animationend приходит не всегда (iPhone, свёрнутая вкладка): без запасного таймера список застрял бы
+  // закрывающимся, и кнопка его больше не открывала бы.
+  const CLOSE_FALLBACK = 500;
   const phone = matchMedia('(max-width: 768px)');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -81,7 +84,16 @@
     };
     if (instant || reduceMotion.matches) return finish();
     select.classList.add('select--closing');
-    panel.addEventListener('animationend', finish, { once: true });
+    const done = () => {
+      panel.removeEventListener('animationend', onEnd);
+      clearTimeout(timer);
+      finish();
+    };
+    const onEnd = (event) => {
+      if (event.target === panel) done();
+    };
+    const timer = setTimeout(done, CLOSE_FALLBACK);
+    panel.addEventListener('animationend', onEnd);
   }
 
   function choose(select, option) {
@@ -129,10 +141,17 @@
 
   let drag = null;
 
+  // transitionend всплывает и от строк списка (у них переход цвета фона): ждём только сам лист,
+  // иначе переход снимался бы посреди возврата и лист прыгал на место.
   function settle(panel) {
     panel.style.transition = 'transform 0.25s var(--ease-out)';
     panel.style.transform = '';
-    panel.addEventListener('transitionend', () => { panel.style.transition = ''; }, { once: true });
+    const onEnd = (event) => {
+      if (event.target !== panel) return;
+      panel.removeEventListener('transitionend', onEnd);
+      panel.style.transition = '';
+    };
+    panel.addEventListener('transitionend', onEnd);
   }
 
   document.addEventListener('pointerdown', (event) => {

@@ -1,6 +1,6 @@
 /* Главная: слои первого экрана за мышью и прокруткой, ленты деревьев и товаров к ёлке, заявка на декор. */
 (function (PB) {
-  const { cardHtml, reveal, reduceMotion } = PB.ui;
+  const { cardHtml, reveal, reduceMotion, afterAnimation } = PB.ui;
   const store = PB.store;
 
   function renderRail(selector, products) {
@@ -46,10 +46,10 @@
         if (!item.open || reduceMotion.matches) return;
         event.preventDefault();
         item.classList.add('faq__item--closing');
-        item.querySelector('.faq__answer').addEventListener('animationend', () => {
+        afterAnimation(item.querySelector('.faq__answer'), () => {
           item.classList.remove('faq__item--closing');
           item.open = false;
-        }, { once: true });
+        });
       });
     });
   }

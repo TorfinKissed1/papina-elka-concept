@@ -1,6 +1,6 @@
 /* Поиск в шапке: подсказки под полем, а на странице каталога событие pb:search для его фильтра. */
 (function (PB) {
-  const { esc, icon, productImage, productUrl, reduceMotion } = PB.ui;
+  const { esc, icon, productImage, productUrl, reduceMotion, afterAnimation } = PB.ui;
   const MIN_LENGTH = 2;
   const LIMIT = 5;
   const MAX_LENGTH = 60;
@@ -79,7 +79,8 @@
       const finish = () => form.classList.remove('site-search--full', 'site-search--full-closing', 'site-search--open', 'site-search--closing');
       if (reduceMotion.matches) return finish();
       form.classList.add('site-search--full-closing');
-      form.addEventListener('animationend', finish, { once: true });
+      // Без конца анимации поиск остался бы невидимым слоем поверх страницы и больше не открывался.
+      afterAnimation(form, finish);
     }
 
     function open() {
