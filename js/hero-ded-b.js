@@ -13,6 +13,7 @@
   const START_DEADLINE = 2500;  // мс от ухода прелоадера: не успели начать пробежку, показываем обычный экран
   const RUN_LIMIT = 3000;       // мс: если пробежка выходит дольше, Дед Мороз шагает чаще
   const FONT_WAIT = 800;        // мс от старта пробежки: дольше шрифт названия не ждём
+  const START_LEAD = 150;       // мс от готовности сцены до первого шага
   const HIDDEN = 1e7;           // мс: задержка появления, пока настоящий момент ещё не известен
   const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
   const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -389,15 +390,18 @@
     // Буквы названия. Их места зависят от шрифта, а он может ещё грузиться: до него стоит запасной, заметно
     // шире. Поэтому буквы ждут спрятанными, а свой момент каждая получает, когда шрифт пришёл. Момент уже
     // прошёл: буква проявляется сразу. Шрифт не пришёл за FONT_WAIT: считаем по запасному.
+    // Моменты раздаются один раз: повторная раздача запускала появление уже показанных букв заново,
+    // и начало слова мигало посреди пробежки.
     const letters = [...brand.querySelectorAll('.hero__brand-word')].flatMap(splitLetters)
       .map((letter) => ({ letter, shown: reveal(letter, '0 0.16em', HIDDEN) }));
     const timeLetters = () => letters.forEach(({ letter, shown }) => {
       shown.effect.updateTiming({ delay: shown.currentTime + passed(letter) });
     });
     const font = getComputedStyle(brand);
-    document.fonts.load(`${font.fontWeight} ${font.fontSize} ${font.fontFamily}`, brand.textContent)
-      .then(timeLetters, timeLetters);
-    setTimeout(timeLetters, FONT_WAIT);
+    const fontReady = document.fonts.load(`${font.fontWeight} ${font.fontSize} ${font.fontFamily}`, brand.textContent)
+      .catch(() => {});
+    const waitedEnough = new Promise((resolve) => { setTimeout(resolve, FONT_WAIT); });
+    Promise.race([fontReady, waitedEnough]).then(timeLetters);
   }
 
   /* Запуск */
@@ -421,12 +425,14 @@
     revealBehind(hero, brand, run(hero, snow, profile));
     // Подготовка сцены (кукла, брызги снега, буквы) занимает на слабом телефоне до сотни миллисекунд, и
     // первые кадры бега пропадали: Дед Мороз прыгал вперёд, подбегая ко второй букве. Поэтому всё стоит
-    // на паузе, пока сцена отрисовывается за краем экрана, а через два кадра стартует разом.
+    // на паузе, пока сцена отрисовывается за краем экрана, а через два кадра стартует разом. Старт назначен
+    // с запасом START_LEAD: передача анимаций отрисовщику тоже стоит пары кадров, и без запаса они
+    // пропадали уже у бегущей куклы.
     const animations = hero.getAnimations({ subtree: true });
     animations.forEach((animation) => animation.pause());
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const now = document.timeline.currentTime;
-      animations.forEach((animation) => { animation.startTime = now - animation.currentTime; });
+      const begin = document.timeline.currentTime + START_LEAD;
+      animations.forEach((animation) => { animation.startTime = begin - animation.currentTime; });
     }));
     state = 'running';
     clearTimeout(deadline);

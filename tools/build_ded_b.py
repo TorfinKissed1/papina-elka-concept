@@ -19,7 +19,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "index.html"
 # Версия в ссылках на стили и скрипт пробежки: менять при каждой их правке, иначе браузер покажет старые.
-VERSION = 12
+VERSION = 13
 CREST_POINTS = 96
 
 HOME_CSS = '  <link rel="stylesheet" href="css/ny.css?v=14">\n'
