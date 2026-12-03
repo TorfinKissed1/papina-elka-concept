@@ -13,6 +13,7 @@ HERO_RUN_LINKS = re.compile(r'  <(?:link rel="stylesheet" href="css|script src="
 # имя страницы: (заголовок, свои стили и скрипт вместо home.css и home.js)
 PAGES = {
     "catalog": ("Каталог ёлок, пихт и сосен: Папина ёлка", "catalog"),
+    "favorites": ("Избранное: Папина ёлка", "favorites"),
     "product": ("Ёлка с доставкой: Папина ёлка", "product"),
     "checkout": ("Оформление заказа: Папина ёлка", "checkout"),
     "delivery": ("Доставка и оплата: Папина ёлка", "info"),

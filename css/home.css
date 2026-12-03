@@ -461,6 +461,7 @@
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
     overflow-x: auto;
+    overflow-y: hidden;
     /* Без него прилипание тянет первую карточку вплотную к краю экрана, мимо отступа ленты. */
     scroll-padding-inline: var(--gutter);
     scroll-snap-type: x mandatory;
@@ -576,68 +577,76 @@
   }
 }
 
-/* Блогеры: ролик лежит на сайте своим файлом, без окна Instagram: оно открывается в России не у всех. */
-
-/* Блогер: как в остальных секциях, заголовок и текст от левого края, ролик рядом, а не по центру экрана. */
-.bloggers {
+/* Блогеры: слайдер карточек, у каждого блогера ролик и подпись. Ролики лежат на сайте своими файлами,
+   без окна Instagram: оно открывается в России не у всех. Пока карточка одна, она стоит по центру экрана:
+   поля первой и последней карточек делят свободное место поровну, а лента листается, когда карточек много. */
+.blogger {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-xl) var(--space-2xl);
+  flex: 0 0 300px;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin: 0;
 }
 
-.bloggers__video {
-  flex: 0 1 340px;
+.blogger:first-child {
+  margin-left: auto;
+}
+
+.blogger:last-child {
+  margin-right: auto;
+}
+
+.blogger__video {
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: var(--radius-m);
   background: var(--color-tile);
 }
 
-.bloggers__player {
+.blogger__player {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.bloggers__content {
+.blogger__caption {
   display: flex;
-  flex: 1 1 360px;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-m);
-  min-width: 0;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
 }
 
-.bloggers__name {
+.blogger__name {
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 800;
   line-height: 1;
 }
 
-.bloggers__meta,
-.bloggers__text {
+.blogger__meta,
+.blogger__text {
   color: var(--color-muted);
+  font-size: var(--fs-small);
 }
 
-.bloggers__text {
-  max-width: 26em;
+/* Стрелки нужны, только когда блогеров больше одного. */
+.section__head:has(+ .bloggers > .blogger:only-child) .bloggers__arrows {
+  display: none;
 }
 
 .bloggers__note {
-  max-width: 36em;
-  margin-top: var(--space-s);
+  max-width: 40em;
+  margin: var(--space-l) auto 0;
   color: var(--color-muted);
   font-size: var(--fs-caption);
+  text-align: center;
 }
 
-/* На телефоне ролик под текстом и не во весь экран: виден целиком, страница листается дальше. */
 @media (max-width: 768px) {
-  .bloggers__video {
-    flex: 0 0 auto;
-    width: min(100%, 300px);
+  .blogger {
+    flex-basis: min(78%, 300px);
   }
 }
 
@@ -652,10 +661,12 @@
   aspect-ratio: 3 / 4;
 }
 
+/* Скриншот открывается целиком по нажатию (js/gallery.js). */
 .review__image {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  cursor: zoom-in;
 }
 
 /* Видеоотзыв снят вертикально: карточка 3:4 обрезает его по высоте, а не оставляет полосы. */

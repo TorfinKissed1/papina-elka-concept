@@ -112,19 +112,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.catalog__empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-l);
-  padding-block: var(--space-xl);
-  font-size: 18px;
-}
-
-.catalog__empty[hidden] {
-  display: none;
-}
-
 @media (hover: hover) {
   .catalog__tag-clear:hover {
     color: var(--color-wood);

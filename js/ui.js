@@ -133,24 +133,39 @@
 
   /* Окна */
 
+  // Сколько ждать конца анимации закрытия. animationend приходит не всегда (iPhone, свёрнутая вкладка):
+  // без запасного таймера окно так и осталось бы открытым.
+  const CLOSE_FALLBACK = 500;
+
   // Окно открыли, пока оно закрывалось: снятый класс отменяет закрытие в closeDialog.
+  // Браузер ставит фокус на первую кнопку окна, обычно крестик, и рисует вокруг него кольцо. Фокус
+  // переносится на само окно; поле с autofocus сохраняет свой.
   function openDialog(dialog) {
     dialog.classList.remove('dialog--closing');
-    if (!dialog.open) dialog.showModal();
+    if (dialog.open) return;
+    dialog.showModal();
+    if (!dialog.querySelector('[autofocus]')) {
+      dialog.tabIndex = -1;
+      dialog.focus({ preventScroll: true });
+    }
   }
 
   function closeDialog(dialog) {
     if (!dialog.open || dialog.classList.contains('dialog--closing')) return;
     if (reduceMotion.matches) return dialog.close(); // без анимации animationend не придёт
     dialog.classList.add('dialog--closing');
-    const onEnd = (event) => {
-      // animationend всплывает от вложенных элементов и приходит от ::backdrop: ждём только само окно.
-      if (event.target !== dialog || event.pseudoElement) return;
+    const finish = () => {
       dialog.removeEventListener('animationend', onEnd);
+      clearTimeout(timer);
       if (!dialog.classList.contains('dialog--closing')) return;
       dialog.classList.remove('dialog--closing');
       dialog.close();
     };
+    // animationend всплывает от вложенных элементов и приходит от ::backdrop: ждём только само окно.
+    const onEnd = (event) => {
+      if (event.target === dialog && !event.pseudoElement) finish();
+    };
+    const timer = setTimeout(finish, CLOSE_FALLBACK);
     dialog.addEventListener('animationend', onEnd);
   }
 
@@ -282,8 +297,10 @@
     const empty = store.count() === 0;
     foot.hidden = empty;
     if (empty) {
-      body.innerHTML = `<div class="cart__empty"><p>В корзине пока ничего нет</p>
-        <a class="button" href="catalog.html">Выбрать ёлку</a></div>`;
+      body.innerHTML = `<div class="empty cart__empty">
+        <p class="empty__title">Корзина пуста</p>
+        <p class="empty__text">Добавьте ёлку из каталога, и она появится здесь</p>
+        <a class="button empty__button" href="catalog.html">Перейти в каталог</a></div>`;
       return;
     }
     body.innerHTML = cartListHtml(true);
@@ -502,7 +519,7 @@
   function markTab() {
     const page = location.pathname.split('/').pop() || 'index.html';
     const fav = new URLSearchParams(location.search).get('filter') === 'fav';
-    const tabs = { 'index.html': 'home', 'catalog.html': fav ? 'fav' : 'catalog', 'product.html': 'catalog', 'checkout.html': 'cart' };
+    const tabs = { 'index.html': 'home', 'catalog.html': fav ? 'fav' : 'catalog', 'favorites.html': 'fav', 'product.html': 'catalog', 'checkout.html': 'cart' };
     const item = document.querySelector(`.tabbar [data-tab="${tabs[page]}"]`);
     if (!item) return;
     item.classList.add('tabbar__item--active');
@@ -513,7 +530,7 @@
     const cart = mountDialog(`
       <dialog class="dialog dialog--side cart" id="cart" aria-labelledby="cart-title">
         ${dialogHead('Корзина', 'cart-title')}
-        <div class="dialog__body" data-cart-body></div>
+        <div class="dialog__body cart__body" data-cart-body></div>
         <div class="dialog__foot" data-cart-foot></div>
       </dialog>`);
     markTab();

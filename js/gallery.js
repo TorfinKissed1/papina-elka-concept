@@ -106,5 +106,14 @@
     paint();
   }
 
-  PB.gallery = { mountProductGallery };
+  /* Отзывы на главной: скриншот переписки по нажатию открывается целиком, соседние листаются там же. */
+
+  document.addEventListener('click', (event) => {
+    const image = event.target.closest('.review__image');
+    if (!image) return;
+    const images = [...image.closest('[data-reviews]').querySelectorAll('.review__image')];
+    openViewer(images.map((node) => node.currentSrc || node.src), images.indexOf(image), 'Отзыв');
+  });
+
+  PB.gallery = { mountProductGallery, openViewer };
 })(window.PB);

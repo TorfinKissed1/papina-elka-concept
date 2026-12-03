@@ -329,6 +329,11 @@
 /* Окна: корзина, меню, заявка, подбор аромата.
    Открытие и закрытие ключевыми кадрами: переходы на [open] в Safari не срабатывают. */
 
+/* Фокус при открытии стоит на самом окне (ui.js openDialog): кольцо вокруг всего окна не нужно. */
+.dialog:focus {
+  outline: none;
+}
+
 .dialog {
   width: min(560px, 100vw - 2 * var(--gutter));
   max-width: none;
@@ -496,11 +501,14 @@
   flex-direction: column;
 }
 
-.cart__empty {
+/* Пустая корзина по центру панели (блок .empty в blocks.css): растягивается на всю высоту тела окна. */
+.cart__body {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-l);
+}
+
+.cart__empty {
+  flex: 1 1 auto;
 }
 
 .cart-item {
@@ -1055,5 +1063,111 @@
 @media (prefers-reduced-motion: reduce) {
   .float-actions__slot {
     transition: none;
+  }
+}
+
+/* Просмотр фото на весь экран: светлый фон, фото целиком, листается пальцем и стрелками.
+   Появляется и уходит плавно: проявлением и лёгким приближением, а не сдвигом, как обычные окна. */
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.viewer[open] {
+  animation: viewer-in 0.4s var(--ease-out);
+}
+
+.viewer.dialog--closing[open] {
+  animation: viewer-out 0.3s ease-in forwards;
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes viewer-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.viewer__slides {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewer__slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* Фокус при открытии ставится на ленту, а не на крестик: иначе вокруг крестика сразу кольцо. */
+.viewer__slides:focus {
+  outline: none;
+}
+
+.viewer__image {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  scroll-snap-align: start;
+}
+
+.viewer__close,
+.viewer__arrow {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  background: var(--color-tile);
+  color: var(--color-ink);
+}
+
+/* На iPhone верх экрана занят вырезом и строкой состояния, касания там перехватывает система. */
+.viewer__close {
+  top: max(var(--space-m), calc(env(safe-area-inset-top) + var(--space-s)));
+  right: var(--space-m);
+}
+
+.viewer__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.viewer__arrow--prev {
+  left: var(--space-m);
+}
+
+.viewer__arrow--next {
+  right: var(--space-m);
+}
+
+.viewer__count {
+  flex-shrink: 0;
+  padding: var(--space-s) 0 max(var(--space-m), env(safe-area-inset-bottom));
+  font-size: var(--fs-small);
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* На тач-экране фото листают пальцем: стрелки только мешают. */
+@media (hover: none) {
+  .gallery__arrow,
+  .viewer__arrow {
+    display: none;
   }
 }

@@ -16,27 +16,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Spectral:ital@0;1&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=13">
-  <link rel="stylesheet" href="css/chrome.css?v=13">
-  <link rel="stylesheet" href="css/shell.css?v=13">
-  <link rel="stylesheet" href="css/menu.css?v=13">
-  <link rel="stylesheet" href="css/card.css?v=13">
-  <link rel="stylesheet" href="css/blocks.css?v=13">
-  <link rel="stylesheet" href="css/calc.css?v=13">
-  <link rel="stylesheet" href="css/info.css?v=13">
-  <link rel="stylesheet" href="css/ny.css?v=13">
-  <script src="js/ny.js?v=13"></script>
-  <script defer src="js/products-data.js?v=13"></script>
-  <script defer src="js/store.js?v=13"></script>
-  <script defer src="js/select.js?v=13"></script>
-  <script defer src="js/ui.js?v=13"></script>
-  <script defer src="js/search.js?v=13"></script>
-  <script defer src="js/menu.js?v=13"></script>
-  <script defer src="js/forms.js?v=13"></script>
-  <script defer src="js/pick.js?v=13"></script>
-  <script defer src="js/gallery.js?v=16"></script>
-  <script defer src="js/calc.js?v=13"></script>
-  <script defer src="js/info.js?v=13"></script>
+  <link rel="stylesheet" href="css/base.css?v=14">
+  <link rel="stylesheet" href="css/chrome.css?v=15">
+  <link rel="stylesheet" href="css/shell.css?v=14">
+  <link rel="stylesheet" href="css/menu.css?v=14">
+  <link rel="stylesheet" href="css/card.css?v=14">
+  <link rel="stylesheet" href="css/blocks.css?v=14">
+  <link rel="stylesheet" href="css/calc.css?v=14">
+  <link rel="stylesheet" href="css/info.css?v=14">
+  <link rel="stylesheet" href="css/ny.css?v=14">
+  <script src="js/preloader.js?v=14"></script>
+  <script src="js/ny.js?v=14"></script>
+  <script defer src="js/products-data.js?v=14"></script>
+  <script defer src="js/store.js?v=14"></script>
+  <script defer src="js/select.js?v=14"></script>
+  <script defer src="js/ui.js?v=15"></script>
+  <script defer src="js/search.js?v=14"></script>
+  <script defer src="js/menu.js?v=14"></script>
+  <script defer src="js/forms.js?v=14"></script>
+  <script defer src="js/pick.js?v=14"></script>
+  <script defer src="js/gallery.js?v=17"></script>
+  <script defer src="js/calc.js?v=14"></script>
+  <script defer src="js/info.js?v=14"></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -65,6 +66,11 @@
     <symbol id="pot" viewBox="0 0 24 24"><path d="M6 12h12l-1.5 8h-9L6 12Z"/><path d="M12 12V4M9 7l3-3 3 3"/></symbol>
     <symbol id="house" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
   </svg>
+
+  <div class="preloader" data-preloader aria-hidden="true">
+    <svg class="icon preloader__tree" aria-hidden="true"><use href="#tree"></use></svg>
+    <span class="preloader__bar"></span>
+  </div>
 
   <header class="header">
     <div class="container header__inner">
@@ -96,7 +102,7 @@
         <span class="header__phone-hours">с 8:00 до 23:00</span>
       </a>
       <div class="header__actions">
-        <a class="header-action" href="catalog.html?filter=fav">
+        <a class="header-action" href="favorites.html">
           <span class="header-action__icon">
             <svg class="icon" aria-hidden="true"><use href="#heart"></use></svg>
             <span class="icon-button__count" data-fav-count hidden>0</span>
@@ -226,7 +232,7 @@
       <svg class="icon" aria-hidden="true"><use href="#ruler"></use></svg>
       <span class="tabbar__label">Высота</span>
     </a>
-    <a class="tabbar__item" href="catalog.html?filter=fav" data-tab="fav">
+    <a class="tabbar__item" href="favorites.html" data-tab="fav">
       <span class="tabbar__icon">
         <svg class="icon" aria-hidden="true"><use href="#heart"></use></svg>
         <span class="icon-button__count tabbar__count" data-fav-count hidden>0</span>

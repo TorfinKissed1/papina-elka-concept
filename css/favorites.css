@@ -1,0 +1,14 @@
+/* Страница избранного: заголовок со счётчиком и сетка карточек (.grid из card.css). */
+
+.favorites__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+}
+
+.favorites__count {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}

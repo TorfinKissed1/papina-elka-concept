@@ -10,7 +10,7 @@
     return;
   }
 
-  const START_DEADLINE = 2500;  // мс от начала загрузки: не успели начать пробежку, показываем обычный экран
+  const START_DEADLINE = 2500;  // мс от ухода прелоадера: не успели начать пробежку, показываем обычный экран
   const RUN_LIMIT = 3000;       // мс: если пробежка выходит дольше, Дед Мороз шагает чаще
   const FONT_WAIT = 800;        // мс от старта пробежки: дольше шрифт названия не ждём
   const HIDDEN = 1e7;           // мс: задержка появления, пока настоящий момент ещё не известен
@@ -439,11 +439,24 @@
       return;
     }
     const profile = sprite.dataset.crest.split(' ').map(Number);
-    // Бежать по сугробу, которого ещё нет на экране, нельзя: ждём его картинку.
-    snow.decode().then(() => start(hero, snow, brand, profile)).catch((error) => giveUp(error.message));
+    // Бежать по сугробу, которого ещё нет на экране, нельзя: ждём его картинку. И ждём ухода прелоадера:
+    // пока догружаются шрифты и стили, раскладка сдвигается, и бегун дёргался вперёд-назад.
+    Promise.all([snow.decode(), pageReady])
+      .then(() => start(hero, snow, brand, profile))
+      .catch((error) => giveUp(error.message));
   }
 
-  const deadline = setTimeout(() => giveUp('не успела начаться'), START_DEADLINE);
+  // Прелоадер (js/preloader.js) ставит is-ready на <html>; без прелоадера на странице не ждём.
+  const pageReady = new Promise((resolve) => {
+    if (root.classList.contains('is-ready')) resolve();
+    else document.addEventListener('pb:ready', resolve, { once: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!document.querySelector('[data-preloader]')) resolve();
+    });
+  });
+  // Отсчёт идёт с ухода прелоадера: сам прелоадер может держать экран до трёх секунд.
+  let deadline;
+  pageReady.then(() => { deadline = setTimeout(() => giveUp('не успела начаться'), START_DEADLINE); });
   const parsing = new MutationObserver(prepare);
   parsing.observe(root, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', () => {

@@ -19,11 +19,11 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "index.html"
 # Версия в ссылках на стили и скрипт пробежки: менять при каждой их правке, иначе браузер покажет старые.
-VERSION = 10
+VERSION = 11
 CREST_POINTS = 96
 
-HOME_CSS = '  <link rel="stylesheet" href="css/ny.css?v=13">\n'
-HOME_SCRIPT = '  <script src="js/ny.js?v=13"></script>\n'
+HOME_CSS = '  <link rel="stylesheet" href="css/ny.css?v=14">\n'
+HOME_SCRIPT = '  <script src="js/ny.js?v=14"></script>\n'
 HERO_OPEN = "    <section class=\"hero\" data-hero>\n"
 DED_LINKS = re.compile(r'  <(?:link rel="stylesheet" href="css|script src="js)/hero-ded-b\.(?:css|js)\?v=\d+">(?:</script>)?\n')
 DED_SPRITE = re.compile(r'      <svg class="sprite"[^>]*data-ded-b-sprite.*?</svg>\n', re.S)

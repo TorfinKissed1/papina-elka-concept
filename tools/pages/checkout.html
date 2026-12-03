@@ -65,12 +65,12 @@
               </div>
             </form>
 
-            <aside class="checkout__summary" data-summary-box>
+            <aside class="checkout__summary checkout__summary--open" data-summary-box>
               <div class="checkout__summary-head">
                 <h2 class="title title--size_h3">Ваш заказ</h2>
                 <button class="link" type="button" data-open="cart">Изменить</button>
               </div>
-              <button class="checkout__toggle" type="button" aria-expanded="false" data-summary-toggle>
+              <button class="checkout__toggle" type="button" aria-expanded="true" data-summary-toggle>
                 <span class="title title--size_h3">Ваш заказ</span>
                 <span class="checkout__toggle-sum" data-summary-sum></span>
                 <svg class="icon icon--size_s checkout__toggle-arrow" aria-hidden="true"><use href="#chevron-down"></use></svg>
@@ -84,9 +84,10 @@
 
         <div class="checkout-done" data-order-done hidden></div>
 
-        <div class="checkout-empty" data-order-empty hidden>
-          <h1 class="title title--size_h1">Корзина пуста</h1>
-          <a class="button" href="catalog.html">Перейти в каталог</a>
+        <div class="empty" data-order-empty hidden>
+          <h1 class="empty__title">Корзина пуста</h1>
+          <p class="empty__text">Добавьте ёлку из каталога, чтобы оформить заказ</p>
+          <a class="button empty__button" href="catalog.html">Перейти в каталог</a>
         </div>
       </div>
     </section>
