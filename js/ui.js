@@ -504,8 +504,12 @@
         </div>
       </div>`);
     const slot = document.querySelector('[data-up-slot]');
+    let shown = null;
+    // Прокрутка шлёт событие на каждый кадр, а состояние кнопки меняется редко: пишем в DOM только смену.
     const sync = () => {
-      const shown = window.scrollY > window.innerHeight * 0.8;
+      const next = window.scrollY > window.innerHeight * 0.8;
+      if (next === shown) return;
+      shown = next;
       slot.classList.toggle('float-actions__slot--open', shown);
       slot.inert = !shown;
     };

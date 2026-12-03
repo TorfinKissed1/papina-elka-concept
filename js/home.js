@@ -15,13 +15,23 @@
     if (!hero || reduceMotion.matches) return;
 
     let queued = false;
-    let pointerX = 0;
-    let pointerY = 0;
+    let pointer = null;
+    let shift = null;
+    // Раскладка читается здесь, раз за кадр и до записи свойств: getBoundingClientRect в pointermove после
+    // записи в прошлом кадре заставлял браузер пересчитывать стили посреди движения мыши.
     const update = () => {
       queued = false;
-      hero.style.setProperty('--hero-shift', Math.min(window.scrollY, hero.offsetHeight));
-      hero.style.setProperty('--hero-mx', pointerX.toFixed(3));
-      hero.style.setProperty('--hero-my', pointerY.toFixed(3));
+      const nextShift = Math.min(window.scrollY, hero.offsetHeight);
+      // Первый экран ушёл вверх: сдвиг упёрся в его высоту и дальше не меняется.
+      if (nextShift !== shift) {
+        shift = nextShift;
+        hero.style.setProperty('--hero-shift', shift);
+      }
+      if (!pointer) return;
+      const box = hero.getBoundingClientRect();
+      hero.style.setProperty('--hero-mx', ((pointer.x - box.left) / box.width - 0.5).toFixed(3));
+      hero.style.setProperty('--hero-my', ((pointer.y - box.top) / box.height - 0.5).toFixed(3));
+      pointer = null;
     };
     const queue = () => {
       if (queued) return;
@@ -31,9 +41,7 @@
     window.addEventListener('scroll', queue, { passive: true });
     if (matchMedia('(hover: hover)').matches) {
       hero.addEventListener('pointermove', (event) => {
-        const box = hero.getBoundingClientRect();
-        pointerX = (event.clientX - box.left) / box.width - 0.5;
-        pointerY = (event.clientY - box.top) / box.height - 0.5;
+        pointer = { x: event.clientX, y: event.clientY };
         queue();
       });
     }
