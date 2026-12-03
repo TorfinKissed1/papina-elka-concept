@@ -35,9 +35,9 @@
   <script defer src="js/menu.js?v=18"></script>
   <script defer src="js/forms.js?v=18"></script>
   <script defer src="js/pick.js?v=19"></script>
-  <script defer src="js/gallery.js?v=18"></script>
+  <script defer src="js/gallery.js?v=19"></script>
   <script defer src="js/calc.js?v=18"></script>
-  <script defer src="js/product.js?v=20"></script>
+  <script defer src="js/product.js?v=21"></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -88,7 +88,7 @@
       <a class="logo header__logo" href="index.html" aria-label="Папина ёлка, на главную">
         <img class="logo__image" src="img/gen/logo-wide.webp" alt="" width="1200" height="520">
       </a>
-      <button class="button button--size_s header__catalog" type="button" data-open="menu">
+      <button class="button button--size_s header__catalog" type="button" aria-haspopup="dialog" data-open="menu">
         <svg class="icon icon--size_s" aria-hidden="true"><use href="#grid"></use></svg>
         Каталог
       </button>
@@ -120,7 +120,7 @@
           </span>
           <span>Избранное</span>
         </a>
-        <button class="header-action" type="button" data-open="cart">
+        <button class="header-action" type="button" aria-haspopup="dialog" data-open="cart">
           <span class="header-action__icon">
             <svg class="icon" aria-hidden="true"><use href="#bag"></use></svg>
             <span class="icon-button__count" data-cart-count hidden>0</span>
@@ -222,7 +222,7 @@
       <svg class="icon" aria-hidden="true"><use href="#home"></use></svg>
       <span class="tabbar__label">Главная</span>
     </a>
-    <button class="tabbar__item" type="button" data-open="menu" data-tab="catalog">
+    <button class="tabbar__item" type="button" aria-haspopup="dialog" data-open="menu" data-tab="catalog">
       <svg class="icon" aria-hidden="true"><use href="#grid"></use></svg>
       <span class="tabbar__label">Каталог</span>
     </button>
@@ -237,7 +237,7 @@
       </span>
       <span class="tabbar__label">Избранное</span>
     </a>
-    <button class="tabbar__item" type="button" data-open="cart" data-tab="cart">
+    <button class="tabbar__item" type="button" aria-haspopup="dialog" data-open="cart" data-tab="cart">
       <span class="tabbar__icon">
         <svg class="icon" aria-hidden="true"><use href="#bag"></use></svg>
         <span class="icon-button__count tabbar__count" data-cart-count hidden>0</span>

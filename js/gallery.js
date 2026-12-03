@@ -59,13 +59,15 @@
 
   function openViewer(photos, start, title) {
     viewer = viewer || mountDialog(`
-      <dialog class="dialog viewer" aria-label="Фото товара">
+      <dialog class="dialog viewer">
         <button class="icon-button viewer__close" type="button" data-close aria-label="Закрыть">${icon('close')}</button>
         <div class="viewer__slides" data-viewer-slides tabindex="-1" autofocus></div>
         <button class="icon-button viewer__arrow viewer__arrow--prev" type="button" data-viewer-step="-1" aria-label="Предыдущее фото">${icon('arrow-left')}</button>
         <button class="icon-button viewer__arrow viewer__arrow--next" type="button" data-viewer-step="1" aria-label="Следующее фото">${icon('arrow-right')}</button>
         <p class="viewer__count" data-viewer-count></p>
       </dialog>`);
+    // Просмотр общий для фото товара и скриншотов отзывов: читалка называет окно по тому, что в нём.
+    viewer.setAttribute('aria-label', title);
     const slides = viewer.querySelector('[data-viewer-slides]');
     const count = viewer.querySelector('[data-viewer-count]');
     slides.innerHTML = photos.map((src, index) => `<img class="viewer__image" src="${src}"

@@ -116,7 +116,7 @@
       return '<button class="button buy__button" type="button" data-request>Оставить заявку на расчёт</button>';
     }
     return `<button class="button buy__button" type="button" data-add>В корзину</button>
-      <button class="button button--ghost buy__button" type="button" data-open="cart">Перейти в корзину</button>`;
+      <button class="button button--ghost buy__button" type="button" aria-haspopup="dialog" data-open="cart">Перейти в корзину</button>`;
   }
 
   // Все фото товара лентой; стрелки и миниатюры только когда фото больше одного. Нажатие на фото открывает
@@ -184,11 +184,13 @@
     return `
       <div class="tabs">
         <div class="tabs__list" role="tablist">
-          <button class="tabs__tab tabs__tab--active" type="button" role="tab" aria-selected="true" data-tab="specs">Характеристики</button>
-          <button class="tabs__tab" type="button" role="tab" aria-selected="false" data-tab="text">Описание</button>
+          <button class="tabs__tab tabs__tab--active" type="button" role="tab" id="tab-specs" aria-controls="panel-specs"
+            aria-selected="true" data-tab="specs">Характеристики</button>
+          <button class="tabs__tab" type="button" role="tab" id="tab-text" aria-controls="panel-text"
+            aria-selected="false" data-tab="text">Описание</button>
         </div>
-        <div class="tabs__panel specs" role="tabpanel" data-panel="specs" data-specs>${specsHtml(product, item)}</div>
-        <div class="tabs__panel tabs__panel--text" role="tabpanel" data-panel="text" hidden>${text}</div>
+        <div class="tabs__panel specs" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" data-panel="specs" data-specs>${specsHtml(product, item)}</div>
+        <div class="tabs__panel tabs__panel--text" role="tabpanel" id="panel-text" aria-labelledby="tab-text" data-panel="text" hidden>${text}</div>
       </div>`;
   }
 
