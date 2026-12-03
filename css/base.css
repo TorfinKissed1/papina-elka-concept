@@ -303,12 +303,6 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--color-ink);
 }
 
-.button--light {
-  border-color: var(--color-paper);
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-
 .button--size_s {
   min-height: 44px;
   padding: 0 var(--space-m);

@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Spectral:ital@0;1&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20">
-  <link rel="stylesheet" href="css/chrome.css?v=18">
+  <link rel="stylesheet" href="css/base.css?v=21">
+  <link rel="stylesheet" href="css/chrome.css?v=19">
   <link rel="stylesheet" href="css/shell.css?v=18">
   <link rel="stylesheet" href="css/menu.css?v=18">
   <link rel="stylesheet" href="css/card.css?v=18">
@@ -30,10 +30,10 @@
   <script src="js/ny.js?v=18"></script>
   <script src="js/hero-ded-b.js?v=13"></script>
   <script defer src="js/products-data.js?v=18"></script>
-  <script defer src="js/store.js?v=18"></script>
-  <script defer src="js/select.js?v=18"></script>
-  <script defer src="js/ui.js?v=18"></script>
-  <script defer src="js/search.js?v=18"></script>
+  <script defer src="js/store.js?v=19"></script>
+  <script defer src="js/select.js?v=19"></script>
+  <script defer src="js/ui.js?v=19"></script>
+  <script defer src="js/search.js?v=19"></script>
   <script defer src="js/menu.js?v=18"></script>
   <script defer src="js/forms.js?v=18"></script>
   <script defer src="js/pick.js?v=18"></script>
@@ -45,7 +45,6 @@
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.8-4.7-8.7-10.1C2.6 5.9 6.6 3.6 9.4 5.4c1.1.7 1.9 1.7 2.6 2.8.7-1.1 1.5-2.1 2.6-2.8 2.8-1.8 6.8.5 6.1 4.5C19.8 15.3 12 20 12 20Z"/></symbol>
     <symbol id="bag" viewBox="0 0 24 24"><path d="M2.5 4h2.6l2.3 11h10.4l2-7.5H6.2"/><circle cx="9" cy="19.2" r="1.4"/><circle cx="16.5" cy="19.2" r="1.4"/></symbol>
-    <symbol id="burger" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -60,10 +59,7 @@
     <symbol id="home" viewBox="0 0 24 24"><path d="M4.5 10.5 12 4.5l7.5 6V19.5h-5v-5h-5v5h-5v-9Z"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><path d="M5 5h5.5v5.5H5zM13.5 5H19v5.5h-5.5zM5 13.5h5.5V19H5zM13.5 13.5H19V19h-5.5z"/></symbol>
     <symbol id="ruler" viewBox="0 0 24 24"><path d="M8 3h8v18H8z"/><path d="M8 7h3M8 11h4M8 15h3M8 19h4"/></symbol>
-    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 6a2 2 0 0 1 2-2Z"/></symbol>
     <symbol id="tree" viewBox="0 0 24 24"><path d="M12 3 6.5 10h3L6 15h4l-4 4.5h12L14 15h4l-3.5-5h3L12 3Z"/><path d="M12 19.5V22"/></symbol>
-    <symbol id="truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
-    <symbol id="gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z"/></symbol>
     <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z"/><path d="M5 19 13 11"/></symbol>
     <symbol id="pot" viewBox="0 0 24 24"><path d="M6 12h12l-1.5 8h-9L6 12Z"/><path d="M12 12V4M9 7l3-3 3 3"/></symbol>
     <symbol id="house" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
@@ -124,14 +120,14 @@
             <svg class="icon" aria-hidden="true"><use href="#heart"></use></svg>
             <span class="icon-button__count" data-fav-count hidden>0</span>
           </span>
-          <span class="header-action__label">Избранное</span>
+          <span>Избранное</span>
         </a>
         <button class="header-action" type="button" data-open="cart">
           <span class="header-action__icon">
             <svg class="icon" aria-hidden="true"><use href="#bag"></use></svg>
             <span class="icon-button__count" data-cart-count hidden>0</span>
           </span>
-          <span class="header-action__label">Корзина</span>
+          <span>Корзина</span>
         </button>
       </div>
     </div>
@@ -177,7 +173,7 @@
           </div>
           <div class="hero__caption">
             <a class="title hero__name" href="product.html?a=nordmann">Пихта Нордмана</a>
-            <p class="lead hero__notes">Мягкая, блестящая хвоя, не осыпается.</p>
+            <p class="lead">Мягкая, блестящая хвоя, не осыпается.</p>
             <div class="hero__buy">
               <span class="price">от 10 900&nbsp;₽</span>
               <a class="link" href="product.html?a=nordmann">К ёлке</a>
@@ -186,7 +182,7 @@
         </div>
       </div>
     </section>
-    <div class="ny-strip ny-strip--hero" aria-hidden="true"></div>
+    <div class="ny-strip" aria-hidden="true"></div>
 
     <section class="section" id="trees">
       <div class="container">

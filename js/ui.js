@@ -351,17 +351,12 @@
     return openedDialog() || document.body;
   }
 
-  function toast(text, action) {
+  function toast(text) {
     document.querySelectorAll('.toast').forEach(hideToast);
     clearTimeout(toastTimer);
-    const button = action ? `<button class="button button--light button--size_s toast__action" type="button">${action.label}</button>` : '';
     const layer = topLayer();
-    layer.insertAdjacentHTML('beforeend', `<div class="toast" role="status"><span>${text}</span>${button}</div>`);
+    layer.insertAdjacentHTML('beforeend', `<div class="toast" role="status"><span>${text}</span></div>`);
     const node = layer.lastElementChild;
-    node.querySelector('.toast__action')?.addEventListener('click', () => {
-      hideToast(node);
-      action.run();
-    });
     toastTimer = setTimeout(() => hideToast(node), 4500);
   }
 

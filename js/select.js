@@ -86,7 +86,6 @@
 
   function choose(select, option) {
     select.querySelectorAll('[data-value]').forEach((node) => {
-      if (node === select) return;
       const active = node === option;
       node.classList.toggle('select__option--active', active);
       node.setAttribute('aria-selected', active);

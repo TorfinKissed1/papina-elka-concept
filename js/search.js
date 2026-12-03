@@ -21,18 +21,19 @@
       .map((entry) => entry.product);
   }
 
+  function itemHtml(product) {
+    return `<a class="site-search__item" href="${productUrl(product)}">
+        <img class="site-search__thumb" src="${esc(productImage(product))}" alt="" width="44" height="56" loading="lazy">
+        <span class="site-search__info">
+          <span class="site-search__name">${esc(product.title)}</span>
+          <span class="site-search__meta">${esc(product.short)}</span>
+        </span>
+      </a>`;
+  }
+
   function resultsHtml(query, list) {
     if (!list.length) return '<p class="site-search__empty">Ничего не нашлось</p>';
-    const items = list.map((product) => {
-      const meta = esc(product.short);
-      return `<a class="site-search__item" href="${productUrl(product)}">
-          <img class="site-search__thumb" src="${esc(productImage(product))}" alt="" width="44" height="56" loading="lazy">
-          <span class="site-search__info">
-            <span class="site-search__name">${esc(product.title)}</span>
-            <span class="site-search__meta">${meta}</span>
-          </span>
-        </a>`;
-    }).join('');
+    const items = list.map(itemHtml).join('');
     const all = `<a class="site-search__all" href="catalog.html?q=${encodeURIComponent(query)}">Все результаты${icon('arrow-right', 'icon--size_s')}</a>`;
     return items + all;
   }
@@ -51,13 +52,7 @@
 
   // Пустой запрос в полноэкранном поиске телефона: показываем деревья, чтобы экран не был пустым.
   function popularHtml() {
-    const items = PB.store.trees.slice(0, LIMIT).map((product) => `<a class="site-search__item" href="${productUrl(product)}">
-        <img class="site-search__thumb" src="${esc(productImage(product))}" alt="" width="44" height="56" loading="lazy">
-        <span class="site-search__info">
-          <span class="site-search__name">${esc(product.title)}</span>
-          <span class="site-search__meta">${esc(product.short)}</span>
-        </span>
-      </a>`).join('');
+    const items = PB.store.trees.slice(0, LIMIT).map(itemHtml).join('');
     return `<p class="site-search__caption">Популярное</p>${items}`;
   }
 

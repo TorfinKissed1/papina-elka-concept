@@ -620,10 +620,6 @@
   animation: toast-out 0.25s ease-in forwards;
 }
 
-.toast__action {
-  flex-shrink: 0;
-}
-
 /* На телефоне сообщение показывается сверху: внизу оно закрывало бы кнопку покупки. */
 @media (max-width: 768px) {
   .toast {

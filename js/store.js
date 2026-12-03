@@ -161,7 +161,6 @@ window.PB = window.PB || {};
     saveCart();
   }
 
-  // Смена опции в корзине: строка с таким же выбором уже есть, тогда количество складывается.
   // Строка корзины меняет высоту или опции. Если такая строка уже есть, количество складывается в неё.
   function changeLine(line, variantId, opts) {
     const twin = findLine(lineKey(line.slug, variantId, opts));
@@ -213,7 +212,6 @@ window.PB = window.PB || {};
         variant: item,
         opts: line.opts,
         qty: line.qty,
-        unitPrice: item.price + extra,
         sum: (item.price + extra) * line.qty,
       };
     });
