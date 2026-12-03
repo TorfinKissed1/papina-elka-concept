@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Spectral:ital@0;1&display=swap">
-  <link rel="stylesheet" href="css/base.css?v=18">
+  <link rel="stylesheet" href="css/base.css?v=19">
   <link rel="stylesheet" href="css/chrome.css?v=18">
   <link rel="stylesheet" href="css/shell.css?v=18">
   <link rel="stylesheet" href="css/menu.css?v=18">
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="css/calc.css?v=18">
   <link rel="stylesheet" href="css/product.css?v=18">
   <link rel="stylesheet" href="css/ny.css?v=18">
-  <script src="js/preloader.js?v=18"></script>
+  <script src="js/preloader.js?v=19"></script>
   <script src="js/ny.js?v=18"></script>
   <script defer src="js/products-data.js?v=18"></script>
   <script defer src="js/store.js?v=18"></script>
@@ -68,8 +68,23 @@
   </svg>
 
   <div class="preloader" data-preloader aria-hidden="true">
-    <svg class="icon preloader__tree" aria-hidden="true"><use href="#tree"></use></svg>
-    <span class="preloader__bar"></span>
+    <svg class="preloader__wreath" viewBox="-60 -60 120 120" aria-hidden="true">
+      <defs>
+        <path id="wreath-sprig" d="M0 2V-17M0-2l-5-5M0-2l5-5M0-7l-5-5M0-7l5-5M0-12l-3.5-4M0-12l3.5-4"/>
+        <g id="wreath-tuft">
+          <use class="preloader__sprig preloader__sprig--dark" href="#wreath-sprig" transform="rotate(13) translate(0 -33) rotate(122)"/>
+          <use class="preloader__sprig" href="#wreath-sprig" transform="translate(0 -39) rotate(64)"/>
+        </g>
+      </defs>
+      <g class="preloader__needles"><use href="#wreath-tuft" transform="rotate(0)"/><use href="#wreath-tuft" transform="rotate(25.7)"/><use href="#wreath-tuft" transform="rotate(51.4)"/><use href="#wreath-tuft" transform="rotate(77.1)"/><use href="#wreath-tuft" transform="rotate(102.9)"/><use href="#wreath-tuft" transform="rotate(128.6)"/><use href="#wreath-tuft" transform="rotate(154.3)"/><use href="#wreath-tuft" transform="rotate(180)"/><use href="#wreath-tuft" transform="rotate(205.7)"/><use href="#wreath-tuft" transform="rotate(231.4)"/><use href="#wreath-tuft" transform="rotate(257.1)"/><use href="#wreath-tuft" transform="rotate(282.9)"/><use href="#wreath-tuft" transform="rotate(308.6)"/><use href="#wreath-tuft" transform="rotate(334.3)"/></g>
+      <g class="preloader__berry">
+        <circle cx="-27" cy="-25" r="3.4"/><circle cx="-21" cy="-30" r="3.4"/><circle cx="-28" cy="-32" r="3"/>
+        <circle cx="34" cy="-9" r="3.4"/><circle cx="37" cy="-2" r="3"/>
+        <circle cx="-36" cy="12" r="3.4"/><circle cx="-33" cy="19" r="3"/>
+        <path d="M0 36c-6-9-19-10-18 0s12 7 18 0ZM0 36c6-9 19-10 18 0s-12 7-18 0ZM-2 38l-8 16 5-2 2 5 5-17ZM2 38l8 16-5-2-2 5-5-17Z"/>
+        <circle class="preloader__knot" cx="0" cy="36" r="4"/>
+      </g>
+    </svg>
   </div>
 
   <header class="header">
