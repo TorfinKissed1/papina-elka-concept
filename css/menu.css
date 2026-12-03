@@ -10,12 +10,21 @@
   background: transparent;
 }
 
+/* Длительность и кривые те же, что у корзины (.dialog--side в chrome.css). */
 .dialog--menu[open] {
-  animation-name: left-in;
+  animation: left-in 0.45s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .dialog--menu.dialog--closing[open] {
-  animation-name: left-out;
+  animation: left-out 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.dialog--menu::backdrop {
+  animation: fade-in 0.45s ease-out;
+}
+
+.dialog--menu.dialog--closing::backdrop {
+  animation: fade-out 0.3s ease-in-out forwards;
 }
 
 .menu {
