@@ -390,8 +390,9 @@
     display: none;
   }
 
-  /* Шапка непрозрачная и выше по слою, поэтому спрятанная полоса уходит под неё.
-     Сдвиг с запасом на высоту шапки: полоса скрыта при любой её высоте. */
+  /* Шапка непрозрачная и выше по слою, поэтому спрятанная полоса уходит под неё. Прилипшая полоса стоит
+     ровно под шапкой (top из тех же переменных), поэтому сдвига на свою высоту хватает при любой высоте шапки.
+     Лишний путь под шапкой съедал начало перехода, и полоса выскакивала из-под неё уже на полной скорости. */
   .catalog__top {
     position: sticky;
     top: calc(var(--header-height) + var(--header-search-height, 0px));
@@ -401,11 +402,13 @@
     margin-inline: calc(-1 * var(--gutter));
     padding: var(--space-s) var(--gutter);
     background: var(--color-paper);
-    transition: transform 0.3s var(--ease-out);
+    transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   .catalog__top--hidden {
-    transform: translateY(calc(-100% - var(--header-height) - var(--header-search-height, 0px)));
+    transform: translateY(-100%);
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   /* Липкая панель создаёт свой слой: без подъёма лист сортировки и его подложка уходят под шапку. */
